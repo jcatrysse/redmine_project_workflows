@@ -275,6 +275,19 @@ describe Issue, type: :model do
       # call sites in Issue are project-aware instead (claude F02).
       expect(Tracker.find(feature.id).issue_status_ids).to include(project_status.id)
     end
+
+    # Core clears the tracker a safe_attributes= call rejected whenever a
+    # tracker is set afterwards (Redmine 7.0-stable, r25650); without that the
+    # issue keeps failing validation on a tracker it no longer has. On a Redmine
+    # that does not remember rejected trackers this passes either way.
+    it 'forgets a rejected tracker once another one is set' do
+      project.trackers.delete(feature)
+      issue = Issue.new(project: project, author: user, subject: 'Second try')
+      issue.send(:safe_attributes=, { 'tracker_id' => feature.id.to_s }, user)
+      issue.tracker = tracker
+
+      expect(issue.valid?).to be(true), issue.errors.full_messages.inspect
+    end
   end
 
   describe '#new_statuses_allowed_to after a tracker change (claude F02)' do
