@@ -1,0 +1,3 @@
+$ bundle exec rake redmine_project_workflows:uninstall CONFIRM=yes
+redmine_project_workflows: FILE= is required (where to read or write the backup)
+[exit 1]

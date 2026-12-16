@@ -1,0 +1,92 @@
+$ bundle exec rake redmine:plugins:migrate NAME=redmine_project_workflows
+== 1 AddProjectIdToWorkflows: migrating =======================================
+-- add_column(:workflows, :project_id, :integer)
+   -> 0.0021s
+-- add_index(:workflows, [:project_id, :role_id, :tracker_id, :old_status_id, :type], {:name=>"index_workflows_on_project_role_tracker_old_status_type"})
+   -> 0.0030s
+-- add_index(:workflows, [:project_id, :tracker_id, :role_id, :type], {:name=>"index_workflows_on_project_tracker_role_type"})
+   -> 0.0017s
+== 1 AddProjectIdToWorkflows: migrated (0.0071s) ==============================
+
+== 2 AddWorkflowCompositeIndexes: migrating ===================================
+-- index_exists?(:workflows, [:project_id, :tracker_id, :role_id, :old_status_id, :type], {:name=>"index_workflows_on_project_tracker_role_old_status_type"})
+   -> 0.0034s
+-- add_index(:workflows, [:project_id, :tracker_id, :role_id, :old_status_id, :type], {:name=>"index_workflows_on_project_tracker_role_old_status_type"})
+   -> 0.0015s
+-- index_exists?(:workflows, [:project_id, :tracker_id, :role_id, :old_status_id, :field_name, :type], {:name=>"index_workflows_on_project_tracker_role_old_status_field_type"})
+   -> 0.0015s
+-- add_index(:workflows, [:project_id, :tracker_id, :role_id, :old_status_id, :field_name, :type], {:name=>"index_workflows_on_project_tracker_role_old_status_field_type"})
+   -> 0.0019s
+== 2 AddWorkflowCompositeIndexes: migrated (0.0085s) ==========================
+
+== 3 AddWorkflowsProjectForeignKey: migrating =================================
+-- column_exists?(:workflows, :project_id)
+   -> 0.0035s
+-- foreign_key_exists?(:workflows, :projects, {:column=>:project_id})
+   -> 0.0019s
+-- Deleting workflow rows that name a project which no longer exists
+   -> 0.0013s
+   -> 0 rows
+-- add_foreign_key(:workflows, :projects, {:column=>:project_id, :on_delete=>:cascade})
+   -> 0.0016s
+== 3 AddWorkflowsProjectForeignKey: migrated (0.0084s) ========================
+
+== 4 CreateProjectWorkflowScopes: migrating ===================================
+-- create_table(:project_workflow_scopes)
+   -> 0.0034s
+-- add_index(:project_workflow_scopes, [:project_id, :tracker_id, :role_id, :rule_type], {:unique=>true, :name=>"index_project_workflow_scopes_unique"})
+   -> 0.0017s
+-- add_index(:project_workflow_scopes, [:project_id, :rule_type], {:name=>"index_project_workflow_scopes_on_project_and_rule_type"})
+   -> 0.0015s
+-- add_index(:project_workflow_scopes, [:tracker_id, :role_id, :rule_type], {:name=>"index_project_workflow_scopes_on_tracker_role_rule_type"})
+   -> 0.0018s
+-- add_foreign_key(:project_workflow_scopes, :projects, {:column=>:project_id, :on_delete=>:cascade})
+   -> 0.0014s
+-- add_foreign_key(:project_workflow_scopes, :trackers, {:column=>:tracker_id, :on_delete=>:cascade})
+   -> 0.0014s
+-- add_foreign_key(:project_workflow_scopes, :roles, {:column=>:role_id, :on_delete=>:cascade})
+   -> 0.0014s
+-- add_foreign_key(:project_workflow_scopes, :users, {:column=>:created_by_id, :on_delete=>:nullify})
+   -> 0.0016s
+-- add_foreign_key(:project_workflow_scopes, :users, {:column=>:updated_by_id, :on_delete=>:nullify})
+   -> 0.0014s
+-- Backfilling transitions scopes
+-- execute("INSERT INTO project_workflow_scopes (project_id, tracker_id, role_id, rule_type, created_at, updated_at) SELECT d.project_id, d.tracker_id, d.role_id, 'transitions', '2026-12-16 21:24:33.186002', '2026-12-16 21:24:33.186002' FROM (SELECT DISTINCT w.project_id, w.tracker_id, w.role_id FROM workflows w WHERE w.project_id IS NOT NULL AND w.type = 'WorkflowTransition' AND EXISTS (SELECT 1 FROM projects p WHERE p.id = w.project_id) AND EXISTS (SELECT 1 FROM trackers t WHERE t.id = w.tracker_id) AND EXISTS (SELECT 1 FROM roles r WHERE r.id = w.role_id)) d")
+   -> 0.0018s
+   -> 0.0019s
+-- Backfilling permissions scopes
+-- execute("INSERT INTO project_workflow_scopes (project_id, tracker_id, role_id, rule_type, created_at, updated_at) SELECT d.project_id, d.tracker_id, d.role_id, 'permissions', '2026-12-16 21:24:33.186002', '2026-12-16 21:24:33.186002' FROM (SELECT DISTINCT w.project_id, w.tracker_id, w.role_id FROM workflows w WHERE w.project_id IS NOT NULL AND w.type = 'WorkflowPermission' AND EXISTS (SELECT 1 FROM projects p WHERE p.id = w.project_id) AND EXISTS (SELECT 1 FROM trackers t WHERE t.id = w.tracker_id) AND EXISTS (SELECT 1 FROM roles r WHERE r.id = w.role_id)) d")
+   -> 0.0011s
+   -> 0.0011s
+== 4 CreateProjectWorkflowScopes: migrated (0.0191s) ==========================
+
+== 5 DropRedundantWorkflowIndexes: migrating ==================================
+-- index_exists?(:workflows, [:project_id, :tracker_id, :role_id, :old_status_id, :type], {:name=>"index_workflows_on_project_tracker_role_old_status_type"})
+   -> 0.0025s
+-- index_exists?(:workflows, [:project_id, :role_id, :tracker_id, :old_status_id, :type], {:name=>"index_workflows_on_project_role_tracker_old_status_type"})
+   -> 0.0019s
+-- remove_index(:workflows, {:name=>"index_workflows_on_project_role_tracker_old_status_type"})
+   -> 0.0009s
+-- index_exists?(:workflows, [:project_id, :tracker_id, :role_id, :type], {:name=>"index_workflows_on_project_tracker_role_type"})
+   -> 0.0018s
+-- remove_index(:workflows, {:name=>"index_workflows_on_project_tracker_role_type"})
+   -> 0.0008s
+== 5 DropRedundantWorkflowIndexes: migrated (0.0082s) =========================
+
+== 6 RenameProjectWorkflowPermissions: migrating ==============================
+-- view_project_workflow -> view_project_workflow_rules on 2 role(s)
+-- manage_project_workflow -> manage_project_workflow_rules on 1 role(s)
+== 6 RenameProjectWorkflowPermissions: migrated (0.0478s) =====================
+
+== 7 CreateProjectWorkflowWriteLocks: migrating ===============================
+-- create_table(:project_workflow_write_locks)
+   -> 0.0031s
+-- add_index(:project_workflow_write_locks, [:rule_type, :tracker_id, :role_id], {:unique=>true, :name=>"index_project_workflow_write_locks_unique"})
+   -> 0.0019s
+-- add_foreign_key(:project_workflow_write_locks, :trackers, {:column=>:tracker_id, :on_delete=>:cascade})
+   -> 0.0019s
+-- add_foreign_key(:project_workflow_write_locks, :roles, {:column=>:role_id, :on_delete=>:cascade})
+   -> 0.0014s
+== 7 CreateProjectWorkflowWriteLocks: migrated (0.0085s) ======================
+
+[exit 0]

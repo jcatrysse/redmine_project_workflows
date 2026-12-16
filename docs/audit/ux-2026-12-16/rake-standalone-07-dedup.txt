@@ -1,0 +1,3 @@
+$ bundle exec rake redmine_project_workflows:deduplicate_workflow_rules
+redmine_project_workflows: deleted 0 duplicate workflow rows
+[exit 0]

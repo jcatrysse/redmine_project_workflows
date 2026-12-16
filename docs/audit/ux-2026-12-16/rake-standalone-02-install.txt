@@ -1,0 +1,2 @@
+$ bundle exec rake redmine:plugins:migrate NAME=redmine_project_workflows
+[exit 0]

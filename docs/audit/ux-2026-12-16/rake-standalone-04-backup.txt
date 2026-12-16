@@ -1,0 +1,5 @@
+$ bundle exec rake redmine_project_workflows:backup FILE=/tmp/tmp.PJTNinggeq/project-workflows.json
+redmine_project_workflows: wrote /tmp/wt/project-workflows.json
+5 project workflows, 26 rules
+across 2 projects
+[exit 0]

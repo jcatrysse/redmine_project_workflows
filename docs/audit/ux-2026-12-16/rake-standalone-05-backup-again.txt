@@ -1,0 +1,10 @@
+$ bundle exec rake redmine_project_workflows:backup FILE=/tmp/tmp.PJTNinggeq/project-workflows.json
+rake aborted!
+RedmineProjectWorkflows::Services::WorkflowBackup::Error: /tmp/wt/project-workflows.json already exists; pass FORCE=1 to overwrite it (RedmineProjectWorkflows::Services::WorkflowBackup::Error)
+<redmine>/plugins/redmine_project_workflows/lib/redmine_project_workflows/services/workflow_backup.rb:124:in `write'
+<redmine>/plugins/redmine_project_workflows/lib/tasks/redmine_project_workflows.rake:13:in `block (2 levels) in <top (required)>'
+/opt/rbenv/versions/3.3.6/bin/bundle:25:in `load'
+/opt/rbenv/versions/3.3.6/bin/bundle:25:in `<main>'
+Tasks: TOP => redmine_project_workflows:backup
+(See full trace by running task with --trace)
+[exit 1]

@@ -1,0 +1,8 @@
+$ bundle exec rake redmine_project_workflows:restore FILE=/tmp/tmp.PJTNinggeq/project-workflows.json
+redmine_project_workflows: restoring from /tmp/wt/project-workflows.json
+0 project workflows restored, 0 rules read from the backup
+0 values refused by validation and not written
+5 left alone: the project already has a workflow there
+  of those, 0 differ from the backup; OVERWRITE=1 replaces those and keeps their decisions
+0 rules not restored: no recorded decision in the backup names them
+[exit 0]

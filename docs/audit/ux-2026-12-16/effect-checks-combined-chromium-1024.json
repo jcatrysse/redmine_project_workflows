@@ -1,0 +1,214 @@
+[
+  {
+    "id": "E01-status",
+    "what": "Beta Bug New, Developer: statuses offered",
+    "expected": [
+      "New",
+      "In Progress"
+    ],
+    "actual": [
+      "New",
+      "In Progress"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E01-due",
+    "what": "Due date read-only (no input)",
+    "expected": false,
+    "actual": false,
+    "ok": true
+  },
+  {
+    "id": "E02-panel-targets",
+    "what": "Panel lists exactly the offered targets",
+    "expected": [
+      "In Progress"
+    ],
+    "actual": [
+      "In Progress"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E03-cf-required",
+    "what": "WT Customer ref required after choosing In Progress",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "id": "E04-status",
+    "what": "Beta Bug In Progress, Developer",
+    "expected": [
+      "In Progress",
+      "Resolved",
+      "Feedback"
+    ],
+    "actual": [
+      "In Progress",
+      "Resolved",
+      "Feedback"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E05-status",
+    "what": "After tracker change to Bug",
+    "expected": [
+      "New",
+      "In Progress"
+    ],
+    "actual": [
+      "New",
+      "In Progress"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E05-due",
+    "what": "Due date read-only after tracker change",
+    "expected": false,
+    "actual": false,
+    "ok": true
+  },
+  {
+    "id": "E06-status",
+    "what": "New Bug in Beta, Developer",
+    "expected": [
+      "New"
+    ],
+    "actual": [
+      "New"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E07-cm",
+    "what": "Context menu statuses, one New Bug",
+    "expected": [
+      "In Progress"
+    ],
+    "actual": [
+      "In Progress"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E09-due",
+    "what": "Bulk edit offers no Due date (read-only for Developer)",
+    "expected": false,
+    "actual": false,
+    "ok": true
+  },
+  {
+    "id": "E11-panel-vs-select",
+    "what": "Panel targets equal the status list (minus current)",
+    "expected": [
+      "In Progress",
+      "Closed"
+    ],
+    "actual": [
+      "In Progress",
+      "Closed"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E12-status",
+    "what": "Own empty workflow: no status select",
+    "expected": false,
+    "actual": false,
+    "ok": true
+  },
+  {
+    "id": "E13-panel-link",
+    "what": "Panel link present where the status list is not",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "id": "E14-status",
+    "what": "Alpha Bug New, Developer after walk 2",
+    "expected": [
+      "New",
+      "In Progress",
+      "Feedback",
+      "Closed"
+    ],
+    "actual": [
+      "New",
+      "In Progress",
+      "Feedback",
+      "Closed"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E14-due",
+    "what": "Due date read-only",
+    "expected": false,
+    "actual": false,
+    "ok": true
+  },
+  {
+    "id": "E14-cf",
+    "what": "WT Customer ref required in New",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "id": "E16-status",
+    "what": "Subproject follows generic",
+    "expected": [
+      "New",
+      "In Progress",
+      "Resolved",
+      "Feedback",
+      "Closed"
+    ],
+    "actual": [
+      "New",
+      "In Progress",
+      "Resolved",
+      "Feedback",
+      "Closed"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E16-due",
+    "what": "Due date editable in subproject",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "id": "E18-status",
+    "what": "Generic WT workflow manager (copy of Developer) from New",
+    "expected": [
+      "New",
+      "In Progress",
+      "Resolved",
+      "Feedback",
+      "Closed"
+    ],
+    "actual": [
+      "New",
+      "In Progress",
+      "Resolved",
+      "Feedback",
+      "Closed"
+    ],
+    "ok": true
+  },
+  {
+    "id": "E18-due",
+    "what": "Due date editable after the role change",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  }
+]

@@ -1,0 +1,441 @@
+{
+  "walk": "effect",
+  "install": "standalone",
+  "browser": "firefox",
+  "width": 1024,
+  "base": "http://127.0.0.1:3000",
+  "steps": [
+    {
+      "id": "E01-dev-beta-new",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Beta upload rejected\" (Bug, New) in Beta",
+      "expected": "Status: New, In Progress only; Due date read-only",
+      "url": "/issues/130",
+      "title": "Bug #130: Beta upload rejected - Beta - Redmine",
+      "h2": "Bug #130",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E01-dev-beta-new-firefox-1024.jpg"
+    },
+    {
+      "id": "E01-status",
+      "note": "OK   Beta Bug New, Developer: statuses offered: expected [\"In Progress\",\"New\"], got [\"In Progress\",\"New\"]"
+    },
+    {
+      "id": "E01-due",
+      "note": "OK   Due date read-only (no input): expected false, got false"
+    },
+    {
+      "id": "E01-cf",
+      "note": "WT Customer ref field id: issue_custom_field_values_1"
+    },
+    {
+      "id": "E02-panel",
+      "user": "wt-dev",
+      "did": "Open \"Workflow for this issue\" next to Status",
+      "expected": "Own workflow; New -> In Progress, available",
+      "url": "/issues/130",
+      "title": "Bug #130: Beta upload rejected - Beta - Redmine",
+      "h2": "Bug #130",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E02-panel-firefox-1024.jpg"
+    },
+    {
+      "id": "E02-panel-rows",
+      "note": "{\"rows\":[[\"In Progress\",\"Anyone with this role\",\"Yes\"]],\"scope\":\"\"}"
+    },
+    {
+      "id": "E02-panel-targets",
+      "note": "OK   Panel lists exactly the offered targets: expected [\"In Progress\"], got [\"In Progress\"]"
+    },
+    {
+      "id": "E03-cf-required",
+      "note": "OK   WT Customer ref required after choosing In Progress: expected true, got true"
+    },
+    {
+      "id": "E03-save-without-cf",
+      "user": "wt-dev",
+      "did": "Choose In Progress and submit without WT Customer ref",
+      "expected": "Refused: WT Customer ref cannot be blank; input kept",
+      "url": "/issues/130",
+      "title": "Beta - Redmine",
+      "h2": "Bug #130",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": "Wt customer ref cannot be blank",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E03-save-without-cf-firefox-1024.jpg"
+    },
+    {
+      "id": "E04-dev-beta-inprogress",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Beta timeout in search\" (Bug, In Progress)",
+      "expected": "In Progress, Resolved, Feedback",
+      "url": "/issues/131",
+      "title": "Bug #131: Beta timeout in search - Beta - Redmine",
+      "h2": "Bug #131",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E04-dev-beta-inprogress-firefox-1024.jpg"
+    },
+    {
+      "id": "E04-status",
+      "note": "OK   Beta Bug In Progress, Developer: expected [\"Feedback\",\"In Progress\",\"Resolved\"], got [\"Feedback\",\"In Progress\",\"Resolved\"]"
+    },
+    {
+      "id": "E05-support-options",
+      "note": "{\"select\":true,\"options\":[\"New\",\"In Progress\",\"Resolved\",\"Feedback\",\"Closed\"]}"
+    },
+    {
+      "id": "E05-tracker-change",
+      "user": "wt-dev",
+      "did": "Change tracker Support -> Bug on \"Beta access request\"",
+      "expected": "Statuses follow Beta Bug x Developer: New, In Progress",
+      "url": "/issues/133",
+      "title": "Support #133: Beta access request - Beta - Redmine",
+      "h2": "Support #133",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E05-tracker-change-firefox-1024.jpg"
+    },
+    {
+      "id": "E05-status",
+      "note": "OK   After tracker change to Bug: expected [\"In Progress\",\"New\"], got [\"In Progress\",\"New\"]"
+    },
+    {
+      "id": "E05-due",
+      "note": "OK   Due date read-only after tracker change: expected false, got false"
+    },
+    {
+      "id": "E06-new-issue",
+      "user": "wt-dev",
+      "did": "New issue in Beta, tracker Bug",
+      "expected": "Status New only (the own New issue rule)",
+      "url": "/projects/wt-beta/issues/new",
+      "title": "New issue - Beta - Redmine",
+      "h2": "New issue",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E06-new-issue-firefox-1024.jpg"
+    },
+    {
+      "id": "E06-status",
+      "note": "OK   New Bug in Beta, Developer: expected [\"New\"], got [\"New\"]"
+    },
+    {
+      "id": "E07-context-menu",
+      "user": "wt-dev",
+      "did": "Right-click \"Beta upload rejected\", hover Status",
+      "expected": "In Progress only (and current status shown as such)",
+      "url": "/projects/wt-beta/issues",
+      "title": "Issues - Beta - Redmine",
+      "h2": "Issues",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E07-context-menu-firefox-1024.jpg"
+    },
+    {
+      "id": "E07-cm",
+      "note": "OK   Context menu statuses, one New Bug: expected [\"In Progress\"], got [\"In Progress\"]"
+    },
+    {
+      "id": "E07-cm-raw",
+      "note": "[\"(disabled) New\",\"In Progress\"]"
+    },
+    {
+      "id": "E08-cm-two",
+      "note": "[\"In Progress\"]"
+    },
+    {
+      "id": "E08-context-menu-two",
+      "user": "wt-dev",
+      "did": "Select the New and the In Progress Bug, right-click, Status",
+      "expected": "Only statuses both may move to",
+      "url": "/projects/wt-beta/issues",
+      "title": "Issues - Beta - Redmine",
+      "h2": "Issues",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E08-context-menu-two-firefox-1024.jpg"
+    },
+    {
+      "id": "E08-cm-due",
+      "note": "due date folder in context menu: 0"
+    },
+    {
+      "id": "E09-bulk-edit",
+      "user": "wt-dev",
+      "did": "Bulk edit from the context menu",
+      "expected": "Status choices allowed for both; no Due date field",
+      "url": "/issues/bulk_edit?ids%5B%5D=130&ids%5B%5D=131",
+      "title": "Beta - Redmine",
+      "h2": "Bulk edit selected issues",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E09-bulk-edit-firefox-1024.jpg"
+    },
+    {
+      "id": "E09-bulk-status",
+      "note": "{\"select\":true,\"options\":[\"(No change)\",\"In Progress\"]}"
+    },
+    {
+      "id": "E09-due",
+      "note": "OK   Bulk edit offers no Due date (read-only for Developer): expected false, got false"
+    },
+    {
+      "id": "E10-dual",
+      "user": "wt-dual",
+      "did": "wt-dual (Developer + Reporter) edits \"Beta upload rejected\"",
+      "expected": "Union: own Developer + generic Reporter",
+      "url": "/issues/130",
+      "title": "Bug #130: Beta upload rejected - Beta - Redmine",
+      "h2": "Bug #130",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E10-dual-firefox-1024.jpg"
+    },
+    {
+      "id": "E10-dual-status",
+      "note": "{\"select\":true,\"options\":[\"New\",\"In Progress\",\"Closed\"]}"
+    },
+    {
+      "id": "E10-dual-due",
+      "note": "{\"present\":true,\"required\":false}"
+    },
+    {
+      "id": "E11-dual-panel",
+      "user": "wt-dual",
+      "did": "Open the panel as wt-dual",
+      "expected": "One line per role, union explained",
+      "url": "/issues/130",
+      "title": "Bug #130: Beta upload rejected - Beta - Redmine",
+      "h2": "Bug #130",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E11-dual-panel-firefox-1024.jpg"
+    },
+    {
+      "id": "E11-dual-panel",
+      "note": "{\"rows\":[[\"In Progress\",\"Anyone with this role\",\"Developer\",\"Yes\"],[\"Closed\",\"Anyone with this role\",\"Reporter\",\"Yes\"]],\"scope\":\"Developer: Own workflow Reporter: Follows the generic workflow\"}"
+    },
+    {
+      "id": "E11-panel-vs-select",
+      "note": "OK   Panel targets equal the status list (minus current): expected [\"Closed\",\"In Progress\"], got [\"Closed\",\"In Progress\"]"
+    },
+    {
+      "id": "E12-own-empty",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Beta CSV import\" (Feature; own empty workflow for Developer)",
+      "expected": "Status as plain text, panel link next to it",
+      "url": "/issues/132",
+      "title": "Feature #132: Beta CSV import - Beta - Redmine",
+      "h2": "Feature #132",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E12-own-empty-firefox-1024.jpg"
+    },
+    {
+      "id": "E12-status",
+      "note": "OK   Own empty workflow: no status select: expected false, got false"
+    },
+    {
+      "id": "E13-own-empty-panel",
+      "user": "wt-dev",
+      "did": "Open the panel next to the plain-text status",
+      "expected": "Explains own empty workflow",
+      "url": "/issues/132",
+      "title": "Feature #132: Beta CSV import - Beta - Redmine",
+      "h2": "Feature #132",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E13-own-empty-panel-firefox-1024.jpg"
+    },
+    {
+      "id": "E13-panel-link",
+      "note": "OK   Panel link present where the status list is not: expected true, got true"
+    },
+    {
+      "id": "E13-panel",
+      "note": "{\"rows\":[],\"scope\":\"\"}"
+    },
+    {
+      "id": "E14-alpha-dev",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Alpha login fails\" (Bug, New)",
+      "expected": "Resolved no longer offered; Due date read-only; Customer ref required",
+      "url": "/issues/123",
+      "title": "Bug #123: Alpha login fails - Alpha - Redmine",
+      "h2": "Bug #123",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E14-alpha-dev-firefox-1024.jpg"
+    },
+    {
+      "id": "E14-status",
+      "note": "OK   Alpha Bug New, Developer after walk 2: expected [\"Closed\",\"Feedback\",\"In Progress\",\"New\"], got [\"Closed\",\"Feedback\",\"In Progress\",\"New\"]"
+    },
+    {
+      "id": "E14-due",
+      "note": "OK   Due date read-only: expected false, got false"
+    },
+    {
+      "id": "E14-cf",
+      "note": "OK   WT Customer ref required in New: expected true, got true"
+    },
+    {
+      "id": "E15-alpha-submit",
+      "user": "wt-dev",
+      "did": "Submit the unchanged issue",
+      "expected": "Refused while WT Customer ref is empty: an existing issue is now blocked",
+      "url": "/issues/123",
+      "title": "Alpha - Redmine",
+      "h2": "Bug #123",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": "Wt customer ref cannot be blank",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E15-alpha-submit-firefox-1024.jpg"
+    },
+    {
+      "id": "E16-alpha-sub",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Alpha Sub sync error\" (subproject)",
+      "expected": "Generic: Resolved offered, Due date editable",
+      "url": "/issues/129",
+      "title": "Bug #129: Alpha Sub sync error - Alpha Sub - Redmine",
+      "h2": "Bug #129",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E16-alpha-sub-firefox-1024.jpg"
+    },
+    {
+      "id": "E16-status",
+      "note": "OK   Subproject follows generic: expected [\"Closed\",\"Feedback\",\"In Progress\",\"New\",\"Resolved\"], got [\"Closed\",\"Feedback\",\"In Progress\",\"New\",\"Resolved\"]"
+    },
+    {
+      "id": "E16-due",
+      "note": "OK   Due date editable in subproject: expected true, got true"
+    },
+    {
+      "id": "E17-role-change",
+      "user": "wt-manager",
+      "did": "wt-manager changes Dana (wt-dev) from Developer to WT workflow manager in Beta",
+      "expected": "Member saved",
+      "url": "/projects/wt-beta/settings/members",
+      "title": "Settings - Beta - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E17-role-change-firefox-1024.jpg"
+    },
+    {
+      "id": "E18-after-role-change",
+      "user": "wt-dev",
+      "did": "wt-dev opens the same issue as WT workflow manager",
+      "expected": "Generic rules of that role now; Due date editable",
+      "url": "/issues/130",
+      "title": "Bug #130: Beta upload rejected - Beta - Redmine",
+      "h2": "Bug #130",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E18-after-role-change-firefox-1024.jpg"
+    },
+    {
+      "id": "E18-status",
+      "note": "OK   Generic WT workflow manager (copy of Developer) from New: expected [\"Closed\",\"Feedback\",\"In Progress\",\"New\",\"Resolved\"], got [\"Closed\",\"Feedback\",\"In Progress\",\"New\",\"Resolved\"]"
+    },
+    {
+      "id": "E18-due",
+      "note": "OK   Due date editable after the role change: expected true, got true"
+    },
+    {
+      "id": "E19-nl-panel",
+      "user": "wt-beheerder",
+      "did": "wt-beheerder (Dutch) opens the panel on an Alpha issue",
+      "expected": "Panel in Dutch",
+      "url": "/issues/123",
+      "title": "Bug #123: Alpha login fails - Alpha - Redmine",
+      "h2": "Bug #123",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-effect-E19-nl-panel-firefox-1024.jpg"
+    },
+    {
+      "id": "CHECKS",
+      "note": "20/20 ok"
+    }
+  ]
+}

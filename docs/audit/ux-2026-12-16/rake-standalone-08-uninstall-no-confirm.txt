@@ -1,0 +1,11 @@
+$ bundle exec rake redmine_project_workflows:uninstall FILE=/tmp/tmp.PJTNinggeq/u.json
+redmine_project_workflows: refusing to reverse the migrations without CONFIRM=yes
+redmine_project_workflows: reversing every migration will
+  * delete every workflow rule that names a project
+  * drop project_workflow_scopes, and with it every own EMPTY workflow
+  * drop project_workflow_write_locks and the project_id column on workflows
+  * leave the generic workflow -- the one every project shares -- untouched
+about to be discarded:
+  5 project workflows, 26 rules
+  across 2 projects
+[exit 1]
