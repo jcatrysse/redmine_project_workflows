@@ -15,13 +15,14 @@ These are Playwright scripts, not specs: `rspec` never loads them (it reads
 
 | File | What it walks |
 |---|---|
-| `seed.rb` | Synthetic users, roles, four projects (one a subproject, one without issue tracking), custom fields, issues; resets the walkthrough projects on every run |
+| `seed.rb` | Synthetic users, roles, five projects (one a subproject, one without issue tracking, one with a hub-shaped workflow on a tracker of its own), custom fields, issues; resets the walkthrough projects on every run |
 | `01_admin.mjs` | Administration: finding the area, its screens, getting back, plugin settings, the two permissions on the role form |
 | `02_project.mjs` | Project settings, Workflow tab: as manager (take over, edit, compare, diagram, empty, return), as viewer, refused for the others, in Dutch, at 1024 and 400 px |
 | `03_effect.mjs` | The issue form, the panel, the context menu and bulk edit, a tracker change and a role change, checked against what the screens promise; writes `effect-checks-*.json` |
 | `04_admin_edits.mjs` | The copy screen with its default target, a matrix over several projects with the row actions and Undo, the state actions there |
 | `05_rake.sh` | The rake tasks, transcripts to `rake-*.txt`. **Destructive**: runs uninstall and migrates back up |
 | `06_neighbours.mjs` | Combined installation only: redmine_itil_priority's Impact and Urgency, redmine_custom_workflows' settings tab |
+| `07_diagram.mjs` | The workflow diagram on a hub-shaped workflow (project Delta, tracker WT Hub): reached by the visible controls, then measured (shared arrowheads, arrows through boxes, two-way pairs, empty area); saves the SVG |
 | `summary.mjs` | Reads every log and prints what differs between runs |
 | `run.sh` | Seeds, then runs the walks in order |
 

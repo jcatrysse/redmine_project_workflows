@@ -50,6 +50,7 @@ Browsers: Chromium (Playwright 1243) and Firefox (Playwright 1543). Widths: 1366
 | 04 Administration edits | Chromium 1366; Firefox 1366 | Chromium 1366 |
 | 05 Rake tasks | shell | — (same code; not repeated on the shared host) |
 | 06 Neighbours | — (needs the neighbours) | Chromium 1366; Firefox 1366 |
+| 07 Diagram (hub shape, added for UX-25) | Chromium 1366, 1024; Firefox 1366, 1024 | Chromium 1366, 1024; Firefox 1366 |
 
 Roles (seed `test/walkthrough/seed.rb`, synthetic data only): an administrator;
 `wt-manager` (Manager + *WT workflow manager*, which holds *Manage the project's
@@ -80,7 +81,7 @@ where a finding is visual it was seen in both.
 | Severity | Count |
 |---|---|
 | Blocker | 0 |
-| Major | 5 |
+| Major | 6 |
 | Minor | 16 |
 | Proposal | 3 |
 
@@ -286,6 +287,33 @@ screen walked.
 - **Fix (S–M):** clamp edge control points above the separator, or draw the band as a labelled box behind its statuses only.
 - **Test:** a layout unit test: no control point of an edge between reachable statuses lies below the separator.
 
+### UX-25 The workflow diagram is unreadable on a hub-shaped workflow — major
+
+Added after the first round, from a report on a production workflow; reproduced
+with synthetic names (`seed.rb`, project *Delta*, tracker *WT Hub*, role
+Developer, 31 rules) and walked by `07_diagram.mjs`.
+
+- **Page:** Project → Settings → Workflow → *Workflow diagram* on WT Hub × Developer.
+- **Shape:** New issue → New; New → In Review, Active; In Review → Active, Side 1, Side 2; **Active is a hub**: Active ⇄ Side 1…6 in both directions, every Side → Closed; Active ⇄ Assigned, Assigned → Closed, Active → Closed; Closed → Reopened, Reopened → Closed, Reopened → Active.
+- **Seen**, identical in Chromium and Firefox and in both installations (the layout is computed on the server): the six side statuses stacked in one column right of Active; every return Side *i* → Active is its own curve that leaves the bottom of its box, bows under the next box and crosses it on the way to the bottom of Active; the arrowheads into Active and into Closed land on the same points, so they cannot be told apart; each two-way pair is two separate curves; lines run through boxes, which are drawn hollow; Closed and Reopened sit far down-right with a large empty area to the left; Reopened → Active is a long arc under everything. At 1366 px the 1420 px drawing does not fit and Reopened is cut off at the right of its scroll box; at 1024 px Closed and Reopened are both outside the visible part, with nothing saying there is more.
+- **Measured** on the drawn SVG (`diagram-*.json`, step D02): 31 arrows, 13 boxes; **22 of the 31 arrowheads share an end point with another, 8 on a single point**; 5 arrows pass through a box they do not belong to (In Review → Side 1 through Active, Active → Closed through Side 5 and Side 6, Assigned → Active through Side 1, Reopened → Active through Side 4); **8 two-way pairs drawn as 16 curves**; the boxes cover 9 % of the drawing.
+- **Not folded:** the page folds a workflow that permits nearly everything (`workflow_graph_query.rb:129–137`, 90 % of all possible moves among at least 4 statuses); this one has 31 of 132 possible moves, so it is drawn straight away.
+- **Screenshots:** `standalone-diagram-D04-drawing-chromium-1366.png` (the whole SVG), `standalone-diagram-D03-figure-chromium-1366.png` (what the scroll box shows at 1366), `standalone-diagram-D02-diagram-chromium-1366.png` (the page), `standalone-diagram-D02-diagram-firefox-1366.jpg`, `standalone-diagram-D02-diagram-firefox-1024.jpg`, `combined-diagram-D02-diagram-chromium-1366.png`; the SVG itself in `standalone-diagram-D04-drawing.svg`.
+- **Core does it right:** core has no diagram; the nearest native view is its own workflow grid, a status × status matrix, which stays readable at any density (and the page's own table under the drawing is correct and readable here).
+- **Cause in the code**, `lib/redmine_project_workflows/services/`:
+  - *Layers:* `workflow_graph_ranking.rb:137` (`assign_layers`, longest path) puts every successor of Active that has no other forward predecessor in the same layer, so the six side statuses and Assigned form one column of seven; `order_rows` (`:179`, median sweeps) only orders within it.
+  - *Return arcs:* an edge is "back" when it closes a cycle, joins the band or points leftwards (`workflow_graph_layout.rb:290–292`), and every back edge is drawn by `bow_points` (`:329–334`): down out of the bottom centre of the source, across at a depth of `BOW_DEPTH + span × BOW_STEP` (`:53–54`, 26 + 9 px per layer) below the lower of the two boxes, and up into the bottom centre of the target. The depth knows nothing about the boxes it passes, so with `ROW_GAP` 26 (`:39`) the bow of Side *i* runs through the space of Side *i*+1. Every bow into Active ends on the same point.
+  - *Ports:* forward edges leave the right-middle of the source and arrive at the left-middle of the target (`forward_points`, `:316–317`); there is no spreading of several edges over a side, so the arrows into Closed (from six sides, Active, Assigned and Reopened) converge on two points.
+  - *Two-way pairs and bundling:* `route` (`:270–287`) handles each edge on its own; nothing pairs A → B with B → A or bundles parallel edges. The straightening pass (`:226`) lets only forward edges pull, by design.
+  - *Drawing:* the edges group is drawn before the nodes and every box is `fill="none"` (`app/views/project_workflows/_graph_svg.html.erb:56`, `:87–89`), so a line under a box is seen through it. The SVG has its natural width inside `div.autoscroll` (`:27–28`), with no fit-to-width.
+- **Why the specs and e2e did not catch it:** `spec/services/workflow_graph_layout_spec.rb` asserts structural properties — layers of a chain, a single cycle, the band, the extent, determinism, integer path data, one routing rule each — on graphs of three to five statuses; no example has a node with more than two neighbours, and no example asserts a readability property (no edge through a box it does not touch, distinct arrival points, one line per two-way pair, a width limit). `test/e2e/diagram.mjs` draws a five-arrow chain and checks that Redmine's default everything-to-everything workflow is folded. This walk's own first seed had the same blind spot: its largest drawing was the six-status Bug workflow (UX-16 is the small version of this).
+- **Options:**
+  - **(a) Improve the plugin's own layout — M to L, about 300–500 lines with specs.** One line with an arrowhead at each end for a two-way pair (half the curves here); ports spread over a box side, ordered by the other end's position, so arrowheads land apart; return arcs routed in the gap beside a column or below the layer, with a check against every box in between instead of a fixed depth; boxes filled and drawn above the edges; a column of more than four siblings split in two; the SVG scaled down to the content width with a "full size" link. Keeps everything the WP9 design chose: server-side, deterministic, integer, no JavaScript, no dependency, the existing spec style. Cost: still a home-grown heuristic, and every new shape can find a new weakness.
+  - **(b) A proven layout engine, vendored.** *ELK* (`elkjs` 0.12.2, licence EPL-2.0 OR GPL-3.0-or-later, so usable under this plugin's GPL-3.0; `lib/elk.bundled.js` 1.6 MB) has ports, orthogonal edge routing and a layered algorithm built for exactly this; *dagre* (`@dagrejs/dagre` 3.1.5, MIT, `dist/dagre.min.js` 51 KB, maintained again since 2026) does layering, crossing reduction and routes reversed edges through the layers, but has no ports or orthogonal routing (releases again in 2026 after a long pause). Both run in the browser, so the plugin would ship its first layout JavaScript as an asset (works offline, no CDN), draw the SVG client-side from the data it already computes, and lose the server-side determinism the WP9 specs pin. Graphviz (`@viz-js/viz` 3.32, MIT wrapper around Graphviz, which is EPL; 1.2 MB WebAssembly, or the `dot` binary on the server as a host dependency) gives the best-known drawings but carries the licence question and a dependency outside Ruby. Size: M for dagre, M–L for ELK.
+  - **(c) A different presentation for dense or hub-shaped workflows — S to M.** Above a threshold (for instance a status with more than six neighbours, or more than 25 arrows), open on the table the page already has, grouped by current status, or on a read-only status × status grid like core's own matrix, with the drawing behind *Show the diagram anyway* as the dense case already is. Optionally a per-status view: pick a status, see what leads in and out, which is the issue panel's local view (Jan's WP8 decision C, 2026-08-26). No dependency; the drawing stays as it is.
+- **Recommendation:** (c) first, because it is small and makes the page useful today on exactly the workflows that fail, and the threshold rule already exists for the dense case; then the part of (a) that removes most of the noise for the least code — two-way pairs as one line, spread ports, filled boxes above the edges, fit to width — which would turn the 16 curves of the two-way pairs into 8 here and give the 22 arrowheads that now share a point places of their own. (b) only if Jan wants the diagram to become a product of its own: ELK is the one engine that solves ports and routing, and it costs a 1.6 MB asset and the WP9 determinism.
+- **Test that would have caught it:** a layout spec over this hub shape asserting that no edge passes through a box it does not touch, that no two arrowheads share a point, that a two-way pair is one path, and that the drawing fits in the content width or says it does not; the shape is in `test/walkthrough/seed.rb`.
+
 ### UX-17 Field permissions with two roles are explained nowhere — proposal
 
 - **Seen:** `wt-dual` (Developer + Reporter) in Beta can edit *Due date* although Beta's Developer matrix says *Read-only*: core makes a field read-only only when every role says so. Correct, core's rule, and the plugin applies it exactly; but nothing on the matrix or the panel says it, while the panel does explain the union for transitions.
@@ -431,6 +459,7 @@ Within Redmine's own look, no new styling:
 - **One action menu per header** instead of three words beside every status (UX-12), using core's `…` drop-down.
 - **The panel as the form's explanation** (UX-18, UX-19): a labelled link where the status cannot be chosen, and the field rules of the current status.
 - **Say who else is affected after a generic change** (UX-21): one flash line and a link to the filtered inventory.
+- **A diagram that chooses its form** (UX-25): the table or a grid when the workflow is hub-shaped or dense, the drawing when it helps, one line per two-way move.
 - **Breadcrumbs everywhere** (UX-11, UX-15): every screen names its section, its item and its parent, in the heading and in the browser title.
 
 ## Prioritised fix list
@@ -442,6 +471,7 @@ Within Redmine's own look, no new styling:
 | 3 | UX-06 one-project admin matrix switches into the project frame | major | S–M | the user is moved out of Administration by a selector |
 | 4 | UX-18 panel entry unlabelled where the status is plain text | major | S | the only explanation of an own empty workflow is undiscoverable |
 | 5 | UX-13 + UX-14 the Workflow tab | major + minor | M | the daily screen of a project manager |
+| 5b | UX-25 the diagram on a hub-shaped workflow: option (c), then the cheap part of (a) | major | S, then M | reported from production; the page is unusable there today |
 | 6 | UX-01, UX-02, UX-03, UX-11, UX-15 menus, contextual links, titles | minor | S each | getting back; cheap |
 | 7 | UX-04 admin menu position | minor | S | one keyword |
 | 8 | UX-12 header actions | minor | M | presentation of a decided feature |

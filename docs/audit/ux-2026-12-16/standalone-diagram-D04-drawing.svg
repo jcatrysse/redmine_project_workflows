@@ -1,0 +1,204 @@
+<svg viewBox="0 0 1420 610" width="1420" height="610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of this workflow: 12 statuses and 31 transitions. The same information is in the table below." class="project-workflow-graph-svg" font-size="12">
+    <defs>
+        <marker id="project-workflow-graph-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+          <path d="M 0 0 L 9 4 L 0 8 z" fill="currentColor"></path>
+        </marker>
+        <marker id="project-workflow-graph-arrow-conditional" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+          <path d="M 0 0 L 9 4 L 0 8 z" fill="#2E86C1"></path>
+        </marker>
+        <marker id="project-workflow-graph-arrow-fallback" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+          <path d="M 0 0 L 9 4 L 0 8 z" fill="#C0651A"></path>
+        </marker>
+    </defs>
+
+
+    <g class="project-workflow-graph-edges" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M 146 36 C 185 36 185 36 224 36" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>New issue → New — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 356 36 C 395 36 395 36 434 36" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>New → In Review — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 356 36 C 428 36 428 106 500 106 C 572 106 572 106 644 106" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>New → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 1196 386 C 1235 386 1235 386 1274 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Closed → Reopened — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 566 36 C 605 36 605 106 644 106" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>In Review → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 566 36 C 638 36 638 176 710 176 C 782 176 782 176 854 176" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>In Review → Side 1 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 566 36 C 638 36 638 246 710 246 C 782 246 782 246 854 246" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>In Review → Side 2 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 848 106 848 596 920 596 C 992 596 992 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 106 854 106" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Assigned — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 176 854 176" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Side 1 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 246 854 246" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Side 2 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 316 854 316" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Side 3 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 386 854 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Side 4 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 456 854 456" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Side 5 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 776 106 C 815 106 815 526 854 526" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Active → Side 6 — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 106 C 1025 106 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Assigned → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 128 C 920 172 710 172 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Assigned → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 1340 408 C 1340 452 1130 452 1130 408" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Reopened → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 1340 408 C 1340 470 710 470 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Reopened → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 176 C 1025 176 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Side 1 → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 198 C 920 242 710 242 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Side 1 → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 246 C 1025 246 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Side 2 → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 268 C 920 312 710 312 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Side 2 → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 316 C 1025 316 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Side 3 → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 338 C 920 382 710 382 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Side 3 → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 386 C 1025 386 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Side 4 → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 408 C 920 452 710 452 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Side 4 → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 456 C 1025 456 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Side 5 → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 478 C 920 522 710 522 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Side 5 → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 986 526 C 1025 526 1025 386 1064 386" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge">
+          <title>Side 6 → Closed — Anyone with this role — Roles: Developer</title>
+        </path>
+        <path d="M 920 548 C 920 592 710 592 710 128" marker-end="url(#project-workflow-graph-arrow)" class="project-workflow-graph-edge returning">
+          <title>Side 6 → Active — Anyone with this role — Roles: Developer</title>
+        </path>
+    </g>
+
+    <g class="project-workflow-graph-nodes">
+        <g class="project-workflow-graph-node entry">
+          <title>New issue</title>
+          <rect x="14" y="14" width="132" height="44" rx="22" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="80" y="40" text-anchor="middle" fill="currentColor">
+              <tspan x="80" y="40">New issue</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>New</title>
+          <rect x="224" y="14" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="290" y="40" text-anchor="middle" fill="currentColor">
+              <tspan x="290" y="40">New</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Closed</title>
+          <rect x="1064" y="364" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="1130" y="390" text-anchor="middle" fill="currentColor">
+              <tspan x="1130" y="390">Closed</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>In Review</title>
+          <rect x="434" y="14" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="500" y="40" text-anchor="middle" fill="currentColor">
+              <tspan x="500" y="40">In Review</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Active</title>
+          <rect x="644" y="84" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="710" y="110" text-anchor="middle" fill="currentColor">
+              <tspan x="710" y="110">Active</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Assigned</title>
+          <rect x="854" y="84" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="110" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="110">Assigned</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Reopened</title>
+          <rect x="1274" y="364" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="1340" y="390" text-anchor="middle" fill="currentColor">
+              <tspan x="1340" y="390">Reopened</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Side 1</title>
+          <rect x="854" y="154" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="180" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="180">Side 1</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Side 2</title>
+          <rect x="854" y="224" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="250" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="250">Side 2</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Side 3</title>
+          <rect x="854" y="294" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="320" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="320">Side 3</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Side 4</title>
+          <rect x="854" y="364" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="390" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="390">Side 4</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Side 5</title>
+          <rect x="854" y="434" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="460" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="460">Side 5</tspan>
+          </text>
+        </g>
+        <g class="project-workflow-graph-node">
+          <title>Side 6</title>
+          <rect x="854" y="504" width="132" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <text x="920" y="530" text-anchor="middle" fill="currentColor">
+              <tspan x="920" y="530">Side 6</tspan>
+          </text>
+        </g>
+    </g>
+  </svg>

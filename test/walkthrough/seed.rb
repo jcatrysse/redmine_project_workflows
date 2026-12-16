@@ -87,9 +87,19 @@ users = {
   beheerder: wt_user('wt-beheerder', 'Bert', password, language: 'nl')
 }
 
-trackers = Tracker.sorted.to_a
+trackers = Tracker.where.not(name: 'WT Hub').sorted.to_a
 bug, feature, support = %w[Bug Feature Support].map { |n| Tracker.find_by!(name: n) }
 status = IssueStatus.all.index_by(&:name)
+core_statuses = IssueStatus.where(name: ['New', 'In Progress', 'Resolved', 'Feedback', 'Closed', 'Rejected'])
+
+# Walk 7: a hub-shaped workflow, in a project and tracker of its own so that the
+# other walks do not see it. Synthetic status names: Active is the hub, six side
+# statuses go out of it and back, each side status can close, and Closed can be
+# reopened.
+hub_names = ['In Review', 'Active', 'Assigned', 'Reopened'] + (1..6).map { |i| "Side #{i}" }
+hub_names.each { |name| status[name] ||= IssueStatus.create!(name: name, is_closed: false) }
+hub = Tracker.find_by(name: 'WT Hub') ||
+      Tracker.create!(name: 'WT Hub', default_status: status['New'], is_in_roadmap: false)
 
 def wt_cf(klass, name, attrs)
   cf = klass.find_by(name: name) || klass.new(name: name)
@@ -103,14 +113,14 @@ wt_cf(IssueCustomField, 'WT Severity', field_format: 'list', possible_values: %w
                                                  is_for_all: true, trackers: [bug], visible: true)
 
 modules = %w[issue_tracking time_tracking wiki]
-def wt_project(identifier, name, modules, parent: nil)
+def wt_project(identifier, name, modules, parent: nil, trackers: Tracker.where.not(name: 'WT Hub').sorted.to_a)
   project = Project.find_by(identifier: identifier) || Project.new(identifier: identifier, name: name)
   project.name = name
   project.description = "#{name}, synthetic project for the workflow walkthrough."
   project.is_public = false
   project.status = Project::STATUS_ACTIVE
   project.enabled_module_names = modules
-  project.trackers = Tracker.sorted.to_a
+  project.trackers = trackers
   project.save!
   project.set_parent!(parent) if parent && project.parent_id != parent.id
   project
@@ -120,7 +130,8 @@ alpha = wt_project('wt-alpha', 'Alpha', modules)
 alpha_sub = wt_project('wt-alpha-sub', 'Alpha Sub', modules, parent: alpha)
 beta = wt_project('wt-beta', 'Beta', modules)
 gamma = wt_project('wt-gamma', 'Gamma', %w[wiki])
-wt_projects = [alpha, alpha_sub, beta, gamma]
+delta = wt_project('wt-delta', 'Delta', modules, trackers: [hub])
+wt_projects = [alpha, alpha_sub, beta, gamma, delta]
 
 memberships = {
   alpha => { manager: [manager_role, wf_manager], viewer: [wf_viewer], dev: [developer], dual: [developer, reporter],
@@ -128,7 +139,8 @@ memberships = {
   alpha_sub => { manager: [manager_role, wf_manager], dev: [developer] },
   beta => { manager: [manager_role, wf_manager], viewer: [wf_viewer], dev: [developer], dual: [developer, reporter],
             reporter: [reporter] },
-  gamma => { manager: [manager_role, wf_manager] }
+  gamma => { manager: [manager_role, wf_manager] },
+  delta => { manager: [manager_role, wf_manager], dev: [developer] }
 }
 wt_projects.each { |p| Member.where(project_id: p.id).destroy_all }
 memberships.each do |project, by_user|
@@ -159,12 +171,27 @@ PW::ScopeWriter.enable(project_ids: [beta.id], tracker_ids: [bug.id], role_ids: 
                        rule_type: ProjectWorkflowScope::PERMISSIONS, copy_generic: false, user: admin)
 PW::PermissionWriter.replace_permissions(
   beta, [bug], [developer],
-  IssueStatus.all.to_h do |s|
+  core_statuses.to_h do |s|
     [s.id.to_s, { 'due_date' => 'readonly', customer_ref.id.to_s => (s.name == 'In Progress' ? 'required' : '') }]
   end
 )
 PW::ScopeWriter.enable(project_ids: [beta.id], tracker_ids: [feature.id], role_ids: [developer.id],
                        rule_type: ProjectWorkflowScope::TRANSITIONS, copy_generic: false, user: admin)
+
+sides = (1..6).map { |i| status["Side #{i}"].id }
+active, closed, reopened, assigned = status.values_at('Active', 'Closed', 'Reopened', 'Assigned').map(&:id)
+PW::ScopeWriter.enable(project_ids: [delta.id], tracker_ids: [hub.id], role_ids: [developer.id],
+                       rule_type: ProjectWorkflowScope::TRANSITIONS, copy_generic: false, user: admin)
+PW::TransitionWriter.replace_transitions(
+  delta, [hub], [developer],
+  t.call({ 0 => [status['New'].id],
+           status['New'].id => [status['In Review'].id, active],
+           status['In Review'].id => [active, sides[0], sides[1]],
+           active => sides + [assigned, closed],
+           assigned => [active, closed],
+           closed => [reopened],
+           reopened => [closed, active] }.merge(sides.to_h { |side| [side, [active, closed]] }))
+)
 
 # Issues: several trackers and statuses, some assigned.
 Issue.where(project_id: ids).order(id: :desc).each(&:destroy)

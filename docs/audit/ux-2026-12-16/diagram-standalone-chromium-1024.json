@@ -1,0 +1,82 @@
+{
+  "walk": "diagram",
+  "install": "standalone",
+  "browser": "chromium",
+  "width": 1024,
+  "base": "http://127.0.0.1:3000",
+  "steps": [
+    {
+      "id": "D01-tab",
+      "user": "wt-manager",
+      "did": "Projects > Delta > Settings > Workflow",
+      "expected": "WT Hub x Developer: own workflow, 31 rules",
+      "url": "/projects/wt-delta/settings/project_workflows",
+      "title": "Settings - Delta - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-diagram-D01-tab-chromium-1024.jpg"
+    },
+    {
+      "id": "D02-metrics",
+      "note": "{\"viewBox\":\"1420x610\",\"rendered\":\"1420x610\",\"boxes\":13,\"paths\":31,\"arrowheadsSharingAPoint\":22,\"largestPileOfArrowheads\":8,\"pathBoxCrossings\":5,\"crossed\":[\"In Review>Side 1 through Active\",\"Active>Closed through Side 5, Side 6\",\"Assigned>Active through Side 1\",\"Reopened>Active through Side 4\"],\"twoWayPairsDrawnAsTwoCurves\":8,\"boxAreaPercentOfDrawing\":9,\"columns\":7,\"layout\":[\"New issue@14,14\",\"New@224,14\",\"Closed@1064,364\",\"In Review@434,14\",\"Active@644,84\",\"Assigned@854,84\",\"Reopened@1274,364\",\"Side 1@854,154\",\"Side 2@854,224\",\"Side 3@854,294\",\"Side 4@854,364\",\"Side 5@854,434\",\"Side 6@854,504\"]}"
+    },
+    {
+      "id": "D02-diagram",
+      "user": "wt-manager",
+      "did": "Click \"Workflow diagram\" on the WT Hub x Developer row",
+      "expected": "A drawing in which each move can be followed",
+      "url": "/projects/wt-delta/workflow/graph?role_id%5B%5D=4&tracker_id=4",
+      "title": "Workflow diagram - Delta - Redmine",
+      "h2": "Workflow diagram",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-diagram-D02-diagram-chromium-1024.jpg",
+      "metrics": {
+        "viewBox": "1420x610",
+        "rendered": "1420x610",
+        "boxes": 13,
+        "paths": 31,
+        "arrowheadsSharingAPoint": 22,
+        "largestPileOfArrowheads": 8,
+        "pathBoxCrossings": 5,
+        "crossed": [
+          "In Review>Side 1 through Active",
+          "Active>Closed through Side 5, Side 6",
+          "Assigned>Active through Side 1",
+          "Reopened>Active through Side 4"
+        ],
+        "twoWayPairsDrawnAsTwoCurves": 8,
+        "boxAreaPercentOfDrawing": 9,
+        "columns": 7,
+        "layout": [
+          "New issue@14,14",
+          "New@224,14",
+          "Closed@1064,364",
+          "In Review@434,14",
+          "Active@644,84",
+          "Assigned@854,84",
+          "Reopened@1274,364",
+          "Side 1@854,154",
+          "Side 2@854,224",
+          "Side 3@854,294",
+          "Side 4@854,364",
+          "Side 5@854,434",
+          "Side 6@854,504"
+        ]
+      }
+    },
+    {
+      "id": "D03-figure",
+      "note": "the drawing alone, as it renders"
+    }
+  ]
+}

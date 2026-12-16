@@ -12,7 +12,7 @@ root="$(cd "$here/../.." && pwd)"
 : "${REDMINE_DIR:?set REDMINE_DIR to the Redmine root}"
 (cd "$REDMINE_DIR" && bundle exec rails runner "$here/seed.rb")
 cd "$root"
-for w in "${@:-01_admin 02_project 03_effect 04_admin_edits}"; do
+for w in "${@:-01_admin 02_project 03_effect 04_admin_edits 07_diagram}"; do
   for f in $w; do
     echo "== $f (${WT_INSTALL:-standalone}, ${WT_BROWSER:-chromium}, ${WT_WIDTH:-1366})"
     if [ -f "$here/$f.mjs" ]; then node "$here/$f.mjs"
