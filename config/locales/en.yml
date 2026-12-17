@@ -166,7 +166,7 @@ en:
   label_project_workflow_diagnostics_ok: 'In order'
   label_project_workflow_diagnostics_not_ok: 'Needs attention'
   text_project_workflow_diagnostics_description: 'What this plugin looks like on this server. Everything here is read; nothing on this page changes anything.'
-  text_project_workflow_diagnostics_verified: 'Redmine %{version} is a version this plugin is tested against, on every change, with three databases.'
+  text_project_workflow_diagnostics_verified: 'Redmine %{version} is a version this plugin is tested against, with PostgreSQL, MySQL and MariaDB, in a test run started by hand. Measured on this server just now: every part of Redmine it replaces is one this plugin was tested with.'
   text_project_workflow_diagnostics_unverified: 'Nobody has tested this plugin against Redmine %{version}. Every part of Redmine it replaces is nevertheless identical to Redmine %{newest}, the newest version it was tested against.'
   text_project_workflow_diagnostics_drifted: 'Nobody has tested this plugin against Redmine %{version}, and %{methods} of the parts of Redmine it replaces have changed since Redmine %{newest}, the newest version it was tested against. The plugin goes on working; read the differences below before trusting it.'
   text_project_workflow_diagnostics_drift_help: 'This plugin does not extend these parts of Redmine, it replaces them, so a change here is a change it has not followed. The comparison shows that the text of each one is unchanged. It cannot show that Redmine still uses them in the same way.'
@@ -215,3 +215,4 @@ en:
   label_project_workflow_tab: 'Project-specific workflows'
   label_project_workflow_bulk_row_menu: 'Set the whole row "%{name}"…'
   label_project_workflow_bulk_column_menu: 'Set the whole column "%{name}"…'
+  text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} is a version this plugin is tested against, but measured on this server just now, %{methods} of the parts of Redmine it replaces are not one it was tested with. The plugin goes on working; read the differences below before trusting it.'

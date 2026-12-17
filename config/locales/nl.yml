@@ -166,7 +166,7 @@ nl:
   label_project_workflow_diagnostics_ok: 'In orde'
   label_project_workflow_diagnostics_not_ok: 'Vraagt aandacht'
   text_project_workflow_diagnostics_description: 'Hoe deze plug-in er op deze server uitziet. Alles hier wordt gelezen; niets op deze pagina wijzigt iets.'
-  text_project_workflow_diagnostics_verified: 'Redmine %{version} is een versie waartegen deze plug-in getest wordt, bij elke wijziging, met drie databases.'
+  text_project_workflow_diagnostics_verified: 'Redmine %{version} is een versie waartegen deze plug-in getest wordt, met PostgreSQL, MySQL en MariaDB, in een testrun die met de hand gestart wordt. Zonet op deze server gemeten: elk onderdeel van Redmine dat ze vervangt, is er een waarmee ze getest is.'
   text_project_workflow_diagnostics_unverified: 'Niemand heeft deze plug-in tegen Redmine %{version} getest. Toch is elk onderdeel van Redmine dat ze vervangt identiek aan Redmine %{newest}, de nieuwste versie waartegen ze getest is.'
   text_project_workflow_diagnostics_drifted: 'Niemand heeft deze plug-in tegen Redmine %{version} getest, en %{methods} van de onderdelen van Redmine die ze vervangt zijn gewijzigd sinds Redmine %{newest}, de nieuwste versie waartegen ze getest is. De plug-in blijft werken; lees de verschillen hieronder voor u erop vertrouwt.'
   text_project_workflow_diagnostics_drift_help: 'Deze plug-in breidt deze onderdelen van Redmine niet uit, ze vervangt ze, dus een wijziging hier is een wijziging die ze niet gevolgd heeft. De vergelijking toont dat de tekst van elk onderdeel ongewijzigd is. Ze kan niet tonen dat Redmine ze nog op dezelfde manier gebruikt.'
@@ -215,3 +215,4 @@ nl:
   label_project_workflow_tab: 'Projectspecifieke workflows'
   label_project_workflow_bulk_row_menu: 'De hele rij "%{name}" zetten…'
   label_project_workflow_bulk_column_menu: 'De hele kolom "%{name}" zetten…'
+  text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} is een versie waartegen deze plug-in getest wordt, maar zonet op deze server gemeten zijn %{methods} van de onderdelen van Redmine die ze vervangt niet een waarmee ze getest is. De plug-in blijft werken; lees de verschillen hieronder voor u erop vertrouwt.'

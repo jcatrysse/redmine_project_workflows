@@ -166,7 +166,7 @@ es:
   label_project_workflow_diagnostics_ok: 'Correcto'
   label_project_workflow_diagnostics_not_ok: 'Requiere atención'
   text_project_workflow_diagnostics_description: 'Cómo se ve este plugin en este servidor. Todo aquí es de lectura; nada en esta página cambia nada.'
-  text_project_workflow_diagnostics_verified: 'Redmine %{version} es una versión con la que este plugin se prueba, en cada cambio y con tres bases de datos.'
+  text_project_workflow_diagnostics_verified: 'Redmine %{version} es una versión con la que este plugin se prueba, con PostgreSQL, MySQL y MariaDB, en una ejecución de pruebas iniciada a mano. Medido ahora mismo en este servidor: cada parte de Redmine que sustituye es una con la que se probó.'
   text_project_workflow_diagnostics_unverified: 'Nadie ha probado este plugin con Redmine %{version}. Aun así, cada parte de Redmine que sustituye es idéntica a la de Redmine %{newest}, la versión más reciente con la que se probó.'
   text_project_workflow_diagnostics_drifted: 'Nadie ha probado este plugin con Redmine %{version}, y %{methods} de las partes de Redmine que sustituye han cambiado desde Redmine %{newest}, la versión más reciente con la que se probó. El plugin sigue funcionando; lea las diferencias más abajo antes de confiar en él.'
   text_project_workflow_diagnostics_drift_help: 'Este plugin no amplía estas partes de Redmine, las sustituye, así que un cambio aquí es un cambio que no ha seguido. La comparación muestra que el texto de cada una no ha cambiado. No puede mostrar que Redmine las siga usando de la misma manera.'
@@ -215,3 +215,4 @@ es:
   label_project_workflow_tab: 'Flujos de trabajo específicos del proyecto'
   label_project_workflow_bulk_row_menu: 'Poner toda la fila "%{name}"…'
   label_project_workflow_bulk_column_menu: 'Poner toda la columna "%{name}"…'
+  text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} es una versión con la que este plugin se prueba, pero medido ahora mismo en este servidor, %{methods} de las partes de Redmine que sustituye no son ninguna con la que se probó. El plugin sigue funcionando; lea las diferencias más abajo antes de confiar en él.'

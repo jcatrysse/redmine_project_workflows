@@ -18,8 +18,10 @@ module ProjectWorkflowDiagnosticsHelper
     content_tag(:span, body, class: "icon-only icon-#{in_order ? 'ok' : 'error'}", title: label)
   end
 
-  # The one sentence at the top of the page: which of ADR-002's three states
-  # this host is in, in words rather than as a symbol.
+  # The one sentence at the top of the page: which of ADR-002's states this
+  # host is in, in words rather than as a symbol -- and, since UX-07, what is
+  # true about how it was found out: CI is started by hand, and the comparison
+  # with the tested bodies is measured live on this server.
   def project_workflow_diagnostics_state_sentence(manifest)
     case manifest.state
     when :verified
@@ -29,6 +31,18 @@ module ProjectWorkflowDiagnosticsHelper
     when :unverified
       l(:text_project_workflow_diagnostics_unverified, version: manifest.host_minor,
                                                        newest: manifest.newest_verified_minor)
+    else
+      project_workflow_diagnostics_drifted_sentence(manifest)
+    end
+  end
+
+  # Two drifted sentences: a minor the plugin is tested against whose bodies on
+  # this server are not the tested ones (UX-07: measured on every host since
+  # 2026-12-16), and a minor nobody has tested.
+  def project_workflow_diagnostics_drifted_sentence(manifest)
+    if manifest.verified?
+      l(:text_project_workflow_diagnostics_verified_drifted, version: manifest.host_minor,
+                                                             methods: manifest.drift.size)
     else
       # Not `count:`. Interpolating a number under that name makes I18n look for
       # `one`/`other` subkeys and answer "translation missing" for a plain

@@ -151,3 +151,32 @@ copied"** — strong evidence, offered as evidence. Not "safe".
   same reason.
 - `spec/plugin_conventions_spec.rb` gains the assertion that no version question
   is answered by `respond_to?`.
+
+## Amendment, 2026-12-16 — measure every host (UX-07, Jan)
+
+Decided by Jan on 2026-12-16, after the UX walk of that day. Changes decision
+"lazily, and only when the version is unknown" above and the *Verified* row of the
+states.
+
+- **What changed.** The diagnostics check measures the copied core bodies on
+  **every** host, a verified minor included. A verified minor is compared with its
+  **own** entry in the manifest, by membership in the list of known-good bodies
+  that entry holds (several per method since `e2bde17`, where a release and its
+  stable branch differ); an unknown minor is still compared with the newest
+  verified one.
+- **Why.** On the walk's 7.0-stable-GEOxyz host the plugin's own suite saw that
+  core's `Issue#tracker=` had moved on (#44811), while the diagnostics page showed
+  nothing but green ticks, because a verified minor was taken on trust. Being
+  tested against a *minor* says nothing about the stable branch a server runs
+  months later.
+- **The new state.** A verified minor whose body is on none of its known-good lists
+  is `:drifted`, with its own sentence ("tested against, but measured just now …"),
+  one red line per changed method on the diagnostics page, the banner on the
+  writing screens, and a log line. Still a warning, never a refusal (decision 4
+  stands).
+- **The words.** The page says what is true: CI runs when it is started by hand
+  (Jan, 2026-10-07), and the comparison is measured live on this server.
+- **The cost** rejected under *Alternatives considered* ("34.5 ms on every worker
+  start") is paid once per process, lazily, the first time anything asks; a host
+  that never opens a writing screen or the diagnostics page never pays it.
+

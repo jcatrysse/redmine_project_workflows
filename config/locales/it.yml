@@ -166,7 +166,7 @@ it:
   label_project_workflow_diagnostics_ok: 'A posto'
   label_project_workflow_diagnostics_not_ok: 'Richiede attenzione'
   text_project_workflow_diagnostics_description: 'Come si presenta questo plugin su questo server. Qui si legge soltanto; nulla in questa pagina modifica alcunché.'
-  text_project_workflow_diagnostics_verified: 'Redmine %{version} è una versione con cui questo plugin viene testato, a ogni modifica e con tre database.'
+  text_project_workflow_diagnostics_verified: 'Redmine %{version} è una versione con cui questo plugin viene testato, con PostgreSQL, MySQL e MariaDB, in un''esecuzione dei test avviata a mano. Misurato ora su questo server: ogni parte di Redmine che sostituisce è una di quelle con cui è stato testato.'
   text_project_workflow_diagnostics_unverified: 'Nessuno ha testato questo plugin con Redmine %{version}. Ogni parte di Redmine che sostituisce è comunque identica a quella di Redmine %{newest}, la versione più recente con cui è stato testato.'
   text_project_workflow_diagnostics_drifted: 'Nessuno ha testato questo plugin con Redmine %{version}, e %{methods} delle parti di Redmine che sostituisce sono cambiate rispetto a Redmine %{newest}, la versione più recente con cui è stato testato. Il plugin continua a funzionare; leggi le differenze qui sotto prima di fidartene.'
   text_project_workflow_diagnostics_drift_help: 'Questo plugin non estende queste parti di Redmine, le sostituisce: una modifica qui è quindi una modifica che non ha seguito. Il confronto mostra che il testo di ciascuna è invariato. Non può mostrare che Redmine le usi ancora allo stesso modo.'
@@ -215,3 +215,4 @@ it:
   label_project_workflow_tab: 'Flussi di lavoro specifici del progetto'
   label_project_workflow_bulk_row_menu: 'Imposta tutta la riga "%{name}"…'
   label_project_workflow_bulk_column_menu: 'Imposta tutta la colonna "%{name}"…'
+  text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} è una versione con cui questo plugin viene testato, ma misurato ora su questo server, %{methods} delle parti di Redmine che sostituisce non sono nessuna di quelle con cui è stato testato. Il plugin continua a funzionare; leggi le differenze qui sotto prima di fidartene.'

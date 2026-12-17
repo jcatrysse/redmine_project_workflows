@@ -153,11 +153,26 @@ describe RedmineProjectWorkflows::Compatibility do
   end
 
   describe 'the three states' do
-    it 'is verified on a host the manifest lists, and measures nothing to say so' do
-      expect(RedmineProjectWorkflows::Services::CoreMethodDigest).not_to receive(:digests)
+    # UX-07, Jan's decision of 2026-12-16 and ADR-002's amendment of that date.
+    # This example used to say "and measures nothing to say so": a verified
+    # minor was taken on trust. It is measured now, by membership in its own
+    # known-good list, and is verified because the measurement says so.
+    it 'is verified on a host the manifest lists, because it measured its bodies against that minor' do
+      expect(RedmineProjectWorkflows::Services::CoreMethodDigest).to receive(:digests).and_call_original
 
       expect(described_class.state).to eq(:verified)
       expect(described_class.drift).to be_empty
+      expect(described_class.reference_minor).to eq(described_class.host_minor)
+    end
+
+    it 'is drifted on a host the manifest lists when a body is on none of its known-good lists' do
+      measured = RedmineProjectWorkflows::Services::CoreMethodDigest.digests
+      described_class.data_file = manifest_file(minor: described_class.host_minor,
+                                                digests: measured.merge('Issue#new_statuses_allowed_to' => 'x' * 64))
+
+      expect(described_class.verified?).to be(true)
+      expect(described_class.state).to eq(:drifted)
+      expect(described_class.drift.map(&:method_name)).to eq(['Issue#new_statuses_allowed_to'])
     end
 
     it 'is unverified, without drift, when the minor is unknown but the bodies agree' do
@@ -262,9 +277,19 @@ describe RedmineProjectWorkflows::Compatibility do
     # through (docs/STATE.md's traps).
     let(:logger) { Logger.new(output) }
 
-    it 'says nothing at all on a verified host' do
+    it 'says nothing at all on a verified host whose bodies are the tested ones' do
       expect(described_class.announce!(logger)).to be_nil
       expect(output.string).to be_empty
+    end
+
+    it 'names the drifted methods on a verified host whose body is not a tested one' do
+      measured = RedmineProjectWorkflows::Services::CoreMethodDigest.digests
+      described_class.data_file = manifest_file(minor: described_class.host_minor,
+                                                digests: measured.merge('Issue#new_statuses_allowed_to' => 'x' * 64))
+      described_class.announce!(logger)
+
+      expect(output.string).to include('is a version this plugin has been tested against, but 1 of the core methods')
+      expect(output.string).to include('Issue#new_statuses_allowed_to')
     end
 
     it 'names the version and the absence of drift on an unverified one' do

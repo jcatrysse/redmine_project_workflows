@@ -109,6 +109,40 @@ describe ProjectWorkflowDiagnosticsController, type: :controller do
       expect(response.body).to include(project_workflow_rules_path)
     end
 
+    # UX-07 (Jan, 2026-12-16). A verified Redmine is measured as well, and a
+    # body that is on none of its known-good lists is one red line, under a
+    # sentence that says what is true: tested against, and measured just now.
+    context 'on a Redmine the manifest lists, whose body is not a tested one' do
+      let(:manifest_path) { File.join(Dir.tmpdir, "compatibility-#{SecureRandom.hex(4)}.yml") }
+
+      before do
+        measured = RedmineProjectWorkflows::Services::CoreMethodDigest.digests
+        File.write(manifest_path,
+                   YAML.dump('sprite_icons_from' => '6.0',
+                             'databases' => ['PostgreSQL'],
+                             'dependencies' => RedmineProjectWorkflows::Compatibility.dependencies,
+                             'minors' => { RedmineProjectWorkflows::Compatibility.host_minor =>
+                                             { 'ruby' => '3.3', 'rails' => '8.0',
+                                               'digests' => measured.merge('Issue#tracker=' => 'x' * 64) } }))
+        RedmineProjectWorkflows::Compatibility.data_file = manifest_path
+      end
+
+      after { RedmineProjectWorkflows::Compatibility.reset! }
+
+      it 'says it is tested against and that a part has changed, with one red line for that part' do
+        get :show
+
+        expect(response.body).to include(ERB::Util.html_escape(
+                                           I18n.t(:text_project_workflow_diagnostics_verified_drifted,
+                                                  version: RedmineProjectWorkflows::Compatibility.host_minor,
+                                                  methods: 1)
+                                         ))
+        lines = css_select('tr.project-workflow-diagnostics-drift')
+        expect(lines.map { |line| line.css('td.name').text }).to eq(['Issue#tracker='])
+        expect(lines.first.css('td.tick span.icon-error')).not_to be_empty
+      end
+    end
+
     # And the state that cannot happen on a host the manifest lists. The
     # synthetic manifest is the seam spec/compatibility_spec.rb explains: the
     # digests are really measured here, only the table is fictional.

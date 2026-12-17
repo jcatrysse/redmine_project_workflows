@@ -50,7 +50,8 @@ cover.
 
 - **Redmine 5.1, 6.1 and 7.0** are tested, each against **PostgreSQL, MySQL and
   MariaDB**, on **Ruby 3.2** (Redmine 5.1) and **Ruby 3.3** (6.1) and **Ruby 4.0** (7.0). Nine
-  combinations, all green before a change lands.
+  combinations, run in CI when it is started by hand (Jan's decision of
+  2026-10-07); the diagnostics page measures this server's Redmine live.
 - 5.1 is the declared minimum. There is no declared maximum, so the plugin
   installs on a newer Redmine and tells you whether anything it depends on has
   changed — see [Compatibility](docs/compatibility.md).

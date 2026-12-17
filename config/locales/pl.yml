@@ -169,7 +169,7 @@ pl:
   label_project_workflow_diagnostics_ok: 'W porządku'
   label_project_workflow_diagnostics_not_ok: 'Wymaga uwagi'
   text_project_workflow_diagnostics_description: 'Jak ta wtyczka wygląda na tym serwerze. Wszystko tutaj jest tylko odczytywane; nic na tej stronie niczego nie zmienia.'
-  text_project_workflow_diagnostics_verified: 'Redmine %{version} to wersja, z którą ta wtyczka jest testowana przy każdej zmianie i z trzema bazami danych.'
+  text_project_workflow_diagnostics_verified: 'Redmine %{version} to wersja, z którą ta wtyczka jest testowana, z PostgreSQL, MySQL i MariaDB, w przebiegu testów uruchamianym ręcznie. Zmierzono właśnie na tym serwerze: każda część Redmine, którą zastępuje, jest jedną z tych, z którymi była testowana.'
   text_project_workflow_diagnostics_unverified: 'Nikt nie testował tej wtyczki z Redmine %{version}. Mimo to każda część Redmine, którą zastępuje, jest identyczna jak w Redmine %{newest}, najnowszej testowanej wersji.'
   text_project_workflow_diagnostics_drifted: 'Nikt nie testował tej wtyczki z Redmine %{version}, a %{methods} spośród części Redmine, które zastępuje, zmieniło się od Redmine %{newest}, najnowszej testowanej wersji. Wtyczka nadal działa; przeczytaj różnice poniżej, zanim jej zaufasz.'
   text_project_workflow_diagnostics_drift_help: 'Ta wtyczka nie rozszerza tych części Redmine, lecz je zastępuje, więc zmiana tutaj jest zmianą, za którą nie podążyła. Porównanie pokazuje, że tekst każdej z nich jest niezmieniony. Nie może pokazać, że Redmine nadal używa ich w ten sam sposób.'
@@ -218,3 +218,4 @@ pl:
   label_project_workflow_tab: 'Przepływy pracy specyficzne dla projektu'
   label_project_workflow_bulk_row_menu: 'Ustaw cały wiersz "%{name}"…'
   label_project_workflow_bulk_column_menu: 'Ustaw całą kolumnę "%{name}"…'
+  text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} to wersja, z którą ta wtyczka jest testowana, ale według pomiaru wykonanego właśnie na tym serwerze %{methods} spośród części Redmine, które zastępuje, nie jest żadną z tych, z którymi była testowana. Wtyczka nadal działa; przeczytaj różnice poniżej, zanim jej zaufasz.'

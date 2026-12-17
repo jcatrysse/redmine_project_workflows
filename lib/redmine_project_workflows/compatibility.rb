@@ -165,13 +165,22 @@ module RedmineProjectWorkflows
       # Redmine in the manifest runs CRuby), which is exactly why the claim
       # would go unchallenged if it were made.
       #
-      # Digests are computed lazily and only when the running minor is unknown,
-      # so a verified host pays nothing at all -- the measurement is 34.5 ms for
-      # nineteen methods on a 5.1 host, and a verified host already knows the
-      # answer.
+      # **Measured on every host, a verified minor included** (UX-07, Jan
+      # 2026-12-16, ADR-002's amendment of that date). A verified minor used to
+      # be taken on trust and never measured, and a 7.0-stable host whose
+      # Issue#tracker= had moved on showed nothing but green ticks while the
+      # plugin's own suite saw the change. A verified host is now :verified only
+      # when every body it holds is on the known-good list for its own minor,
+      # and :drifted when one is not. The measurement is once per process (34.5
+      # ms for nineteen methods on a 5.1 host when it was first timed).
+      #
+      # A verified host on a Ruby that cannot read core's bodies stays
+      # :verified: CI measured that minor, and nothing on this host says
+      # otherwise.
       def state
-        return :verified if verified?
+        return :verified if verified? && !measurable?
         return :unmeasured unless measurable?
+        return(drift.empty? ? :verified : :drifted) if verified?
 
         drift.empty? ? :unverified : :drifted
       end
@@ -182,12 +191,18 @@ module RedmineProjectWorkflows
         Services::CoreMethodDigest.available?
       end
 
-      # Every body the plugin depends on that is not what the newest verified
-      # Redmine holds. Empty on a verified host without measuring anything.
+      # Every body the plugin depends on that is not on the known-good list:
+      # the host's own minor's list on a verified host, the newest verified
+      # minor's on any other (UX-07).
       def drift
         return @drift if defined?(@drift)
 
-        @drift = verified? ? [] : measure_drift
+        @drift = measure_drift
+      end
+
+      # The minor this host's bodies are compared with.
+      def reference_minor
+        verified? ? host_minor : newest_verified_minor
       end
 
       # One line in the log, once per process, and only when there is something
@@ -236,6 +251,8 @@ module RedmineProjectWorkflows
         case state
         when :verified
           nil
+        when :drifted
+          drifted_log_message
         when :unmeasured
           "Redmine #{host_minor} is not a version this plugin has been tested against " \
           "(#{verified_minors.join(', ')}), and this Ruby cannot read Redmine's own source, so no " \
@@ -243,23 +260,31 @@ module RedmineProjectWorkflows
         when :unverified
           "Redmine #{host_minor} is not a version this plugin has been tested against " \
           "(#{verified_minors.join(', ')}), but no drift was detected in what it copied from core."
-        else
-          "Redmine #{host_minor} is not a version this plugin has been tested against " \
-          "(#{verified_minors.join(', ')}), and #{drift.size} of the core methods it depends on " \
-          "differ from Redmine #{newest_verified_minor}: #{drift.map(&:method_name).join(', ')}. " \
-          'See Administration > Project workflow diagnostics.'
         end
       end
 
-      # Compared against the NEWEST verified minor rather than against all of
-      # them. An unknown minor is almost always a newer one, and "identical to
-      # the newest Redmine we tested" is the sentence worth being able to say;
-      # matching some older entry instead would be a weaker claim reported as
-      # the same one.
+      def drifted_log_message
+        prefix = if verified?
+                   "Redmine #{host_minor} is a version this plugin has been tested against, but"
+                 else
+                   "Redmine #{host_minor} is not a version this plugin has been tested against " \
+                     "(#{verified_minors.join(', ')}), and"
+                 end
+        "#{prefix} #{drift.size} of the core methods it depends on differ from what it was tested with on " \
+          "Redmine #{reference_minor}: #{drift.map(&:method_name).join(', ')}. " \
+          'See Administration > Project workflows > Project workflow diagnostics.'
+      end
+
+      # An unknown minor is compared against the NEWEST verified minor rather
+      # than against all of them. An unknown minor is almost always a newer one,
+      # and "identical to the newest Redmine we tested" is the sentence worth
+      # being able to say; matching some older entry instead would be a weaker
+      # claim reported as the same one. A verified minor is compared against its
+      # own list (UX-07).
       def measure_drift
         return [] unless Services::CoreMethodDigest.available?
 
-        drift_against(newest_verified_minor)
+        drift_against(reference_minor)
       end
 
       # A nil digest on this host means core has no definition under the

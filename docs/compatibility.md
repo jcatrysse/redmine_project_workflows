@@ -7,7 +7,7 @@ and a spec fails if the two disagree.
 ## Tested combinations
 
 - **Redmine 5.1, 6.1 and 7.0**, each against **PostgreSQL, MySQL and MariaDB**.
-  Nine combinations, all of them green before a change lands.
+  Nine combinations, run in CI when it is started by hand (since 2026-10-07).
 - **Ruby 3.2** for Redmine 5.1, **Ruby 3.3** for 6.1, **Ruby 4.0** for 7.0 — the versions CI
   uses.
 
@@ -23,7 +23,10 @@ refuses to boot until somebody deletes the plugin directory.
 What it does instead is measure. The plugin reimplements more than twenty of
 Redmine's own methods — there is no `super` to call, because core's workflow
 queries carry no project column — so it records a fingerprint of each of them for
-every Redmine it has been tested against, and compares on an unknown one. It does
+every Redmine it has been tested against, often several per method where a
+release and its stable branch differ, and compares on every Redmine it runs on,
+one of those included (since 2026-12-16: a 7.0-stable server had moved on from
+7.0.4 in one method and said nothing). It does
 the same for the five places it adds something to one of Redmine's own screens,
 checking that each still finds the markup it attaches to. When one does not,
 Redmine says nothing at all and the screen simply comes out missing a control.
@@ -33,11 +36,14 @@ on the diagnostics page:
 
 | Answer | What it means |
 |---|---|
-| **Verified** | This Redmine is one the plugin is tested against. Nothing is measured and nothing is said. |
+| **Verified** | This Redmine is one the plugin is tested against, and every method it copied is one of the bodies it was tested with. Nothing is said. |
+| **Verified, differences found** | This Redmine is one the plugin is tested against, but a method it copied is none of the bodies it was tested with — a stable branch that has moved on, or a local patch. The diagnostics page names it, one red line each. |
 | **Not verified, no differences found** | Nobody has tested this Redmine, but every method the plugin copied is identical to the newest one that was. |
 | **Not verified, differences found** | One or more of those methods has changed. The diagnostics page names them and says where Redmine defines them. |
 
-The third is a warning, not a refusal. The plugin keeps working and so do the
+The measurement runs once per Redmine process, when it is first asked, and costs a
+few tens of milliseconds. Both "differences found" answers are a warning, not a
+refusal. The plugin keeps working and so do the
 screens an administrator would use to put it right. What the check proves is
 precise and worth stating plainly: that the *bodies* the plugin copied are
 unchanged. It does not prove Redmine still calls them the same way. It is

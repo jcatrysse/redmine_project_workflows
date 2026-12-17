@@ -61,14 +61,18 @@
         <th><%= l(:field_name) %></th>
         <th><%= l(:label_details) %></th>
         <th><%= l(:label_project_workflow_diagnostics_source) %></th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
+      <%# One line per changed piece of Redmine, each with core's red tick
+          (UX-07), the way Administration -> Information marks what is wrong. %>
       <% @diagnostics.drift.each do |entry| %>
-        <tr>
+        <tr class="project-workflow-diagnostics-drift">
           <td class="name"><%= entry.method_name %></td>
           <td><%= project_workflow_diagnostics_drift_status(entry.status) %></td>
           <td><%= entry.source %></td>
+          <td class="tick"><%= project_workflow_diagnostics_tick(false) %></td>
         </tr>
       <% end %>
     </tbody>
