@@ -37,6 +37,20 @@ describe SettingsController, type: :controller do
       )
     end
 
+    # UX-08 of the 2026-12-16 walk: labels that wrapped under themselves and
+    # three-line help texts. The unit now follows the field, as on core's Issue
+    # tracking settings, and the label is short enough not to wrap.
+    it 'puts the unit after each number field and keeps every label short' do
+      get :plugin, params: { id: 'redmine_project_workflows' }
+
+      %w[bulk_confirm_threshold bulk_save_confirm_threshold bulk_write_ceiling graph_edge_ceiling].each do |key|
+        paragraph = css_select("input#settings_#{key}").first.parent
+        unit = key == 'graph_edge_ceiling' ? :label_project_workflow_unit_arrows : :label_project_workflow_unit_rules
+        expect(paragraph.text).to include(I18n.t(unit))
+        expect(paragraph.css('label').text.squish.length).to be <= 45
+      end
+    end
+
     # Redmine's plugin settings have no validation hook -- SettingsController
     # assigns the submitted hash as it arrives -- so a value that is not a run
     # of digits is accepted, stored, and then silently ignored by the helper,

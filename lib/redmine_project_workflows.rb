@@ -57,6 +57,7 @@ require_relative 'redmine_project_workflows/patches/workflow_transition_patch'
 require_relative 'redmine_project_workflows/patches/workflow_permission_patch'
 require_relative 'redmine_project_workflows/patches/workflow_rule_patch'
 require_relative 'redmine_project_workflows/patches/workflows_controller_helper_patch'
+require_relative 'redmine_project_workflows/patches/generic_save_notice_patch'
 require_relative 'redmine_project_workflows/patches/project_patch'
 require_relative 'redmine_project_workflows/patches/projects_helper_patch'
 require_relative 'redmine_project_workflows/patches/role_patch'
@@ -106,6 +107,9 @@ module RedmineProjectWorkflows
     # workflow controller's chain, which core's own workflows/_form needs since
     # the row and column actions of WP5 are rendered into it. See the patch.
     Patches::WorkflowsControllerHelperPatch.apply!
+    # Nor a prepend: one line after core's own generic save, naming the projects
+    # that run their own workflow there and are not reached by it (UX-21).
+    Patches::GenericSaveNoticePatch.apply!
     # Warns when a status deletion has left a project's own workflow with no
     # rules at all (audit F03). A prepend rather than a hook because core's
     # #destroy has no extension point, and the count has to be taken before

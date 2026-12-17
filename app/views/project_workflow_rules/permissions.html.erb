@@ -12,6 +12,8 @@
 <% if @trackers && @roles && @statuses.any? %>
   <%= render partial: 'project_workflow_rules/scope_panel',
              locals: { rule_type: ProjectWorkflowScope::PERMISSIONS } %>
+  <%# UX-17: see the project matrix header. %>
+  <p class="project-workflow-several-roles"><em><%= l(:text_project_workflow_permissions_several_roles) %></em></p>
 
   <% if @project_workflow_readonly_generic %>
     <%# UX-10: see the transitions matrix. %>

@@ -50,11 +50,18 @@ per-project workflows just make it reachable more often. The comparison screen i
 the fastest way to see it coming, and the workflow diagram names dead ends
 outright.
 
-## A save that changes nothing says so
+## A save that changes nothing says so — on the administration matrices
 
 Redmine reports *Successful update* for a matrix save where every control was
-left at *(No change)*. This plugin tells you nothing was saved, because the same
-message has to cover the case where the values you sent were not accepted.
+left at *(No change)*. On the plugin's administration matrices a save like that
+tells you nothing was saved, because the same message has to cover the case
+where the values you sent were not accepted.
+
+A project's own matrix has no *(No change)* cell — every cell is a plain yes or
+no and every one is submitted — so pressing *Save* there without touching
+anything rewrites the same rules and says *Successful update* (UX-24 of the
+2026-12-16 walk; whether it should say "Nothing changed" instead is open for a
+decision).
 
 ## Deleting an issue status can leave a project's workflow empty
 

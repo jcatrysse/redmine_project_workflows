@@ -189,6 +189,42 @@ describe WorkflowsController, type: :controller do
     end
   end
 
+  # UX-21 of the 2026-12-16 walk: core's generic save said nothing about the
+  # projects it does not reach. One line under core's notice now names how many
+  # run their own workflow there, with a link to exactly those in the inventory.
+  describe 'what a generic save says about the projects it does not reach' do
+    let(:matrix) { { old_status.id.to_s => { new_status.id.to_s => { 'always' => '1' } } } }
+
+    it 'counts the projects running their own transitions there, and links to them' do
+      give_own_workflow(project, tracker, role)
+
+      patch :update, params: selection.merge(transitions: matrix)
+
+      expect(flash[:notice]).to eq(I18n.t(:notice_successful_update))
+      expect(flash[:warning]).to include(I18n.t(:notice_project_workflow_generic_not_reached_transitions, count: 1))
+      link = Nokogiri::HTML.fragment(flash[:warning]).css('a').first
+      expect(link['href']).to include('/project_workflow_inventories?')
+      expect(CGI.unescape(link['href'])).to include("tracker_id[]=#{tracker.id}", "role_id[]=#{role.id}",
+                                                    'rule_type=transitions', 'deviations_only=1')
+    end
+
+    it 'counts field permissions apart from transitions' do
+      give_own_workflow(project, tracker, role)
+
+      patch :update_permissions,
+            params: selection.merge(permissions: { old_status.id.to_s => { 'subject' => 'readonly' } })
+
+      expect(flash[:warning]).to be_nil
+    end
+
+    it 'says nothing when every project follows the generic workflow there' do
+      patch :update, params: selection.merge(transitions: matrix)
+
+      expect(flash[:notice]).to eq(I18n.t(:notice_successful_update))
+      expect(flash[:warning]).to be_nil
+    end
+  end
+
   # Core's own copy screen, unpatched since ADR-003. It copies between trackers
   # and roles of the generic workflow; WorkflowRule.copy is routed through the
   # plugin's copier, and what that must not do is reach a project's rules.

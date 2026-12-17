@@ -14,6 +14,24 @@ module RedmineProjectWorkflows
         File.expand_path(path)
       end
 
+      # A refusal the operator can act on, in one line, the way a missing FILE=
+      # already is: WorkflowBackup's errors ("already exists; pass FORCE=1", "not
+      # a readable backup") are messages for a person, and a backtrace under them
+      # reads like a crash (UX-22).
+      def plainly
+        yield
+      rescue Services::WorkflowBackup::Error => e
+        abort "redmine_project_workflows: #{e.message}"
+      end
+
+      # The backup task, here for the same reason the other two are.
+      def backup
+        path = required_file
+        document = plainly { Services::WorkflowBackup.write(path, force: ENV['FORCE'].present?) }
+        puts "redmine_project_workflows: wrote #{path}"
+        puts summary(document).join("\n")
+      end
+
       def summary(document)
         [
           "#{document['scopes'].size} project #{'workflow'.pluralize(document['scopes'].size)}, " \
@@ -66,10 +84,11 @@ module RedmineProjectWorkflows
         document = Services::WorkflowBackup.document
         announce(document)
         confirm!
-        path = write_backup(document)
+        path = plainly { write_backup(document) }
         refuse_if_changed!(document)
         reverse_migrations
-        puts 'redmine_project_workflows: every migration reversed; the plugin directory can now be removed.'
+        # UX-23: the last thing the operator reads says the last two things to do.
+        puts 'redmine_project_workflows: every migration reversed. Remove the plugin directory and restart Redmine.'
         puts restore_recipe(path) if path
       end
 

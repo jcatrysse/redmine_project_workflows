@@ -57,6 +57,7 @@ module RedmineProjectWorkflows
       # missing from this list, so a new patch cannot be added without appearing
       # on this page.
       ATTACHMENTS = [
+        ['GenericSaveNoticePatch', :after_action, %w[WorkflowsController]],
         ['IssuePatch', :prepend, %w[Issue]],
         ['IssueStatusesControllerPatch', :prepend, %w[IssueStatusesController]],
         ['IssuesControllerPatch', :helper, %w[IssuesController], 'ProjectWorkflowMapsHelper'],
@@ -253,7 +254,7 @@ module RedmineProjectWorkflows
         when :prepend, :included then owner.ancestors.include?(patch)
         when :singleton then owner.singleton_class.ancestors.include?(patch)
         when :helper then owner._helpers.ancestors.include?(patch)
-        when :around_action then patch.attached?(owner)
+        when :around_action, :after_action then patch.attached?(owner)
         else false
         end
       end

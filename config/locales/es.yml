@@ -78,13 +78,13 @@ es:
   text_project_workflow_bulk_selection: 'Una celda de esta matriz representa %{count} flujo(s) de trabajo: %{trackers} tipo(s) × %{roles} perfil(es) × %{scopes} ámbito(s) de flujo de trabajo.'
   text_project_workflow_bulk_legend: '"%{no_change}" significa que los flujos de trabajo que representa una celda no dicen todos lo mismo; al guardar, cada uno queda como está.'
   text_project_workflow_bulk_legend_actions: 'Una acción de fila o de columna puesta en "%{no_change}" devuelve cada celda de esa fila o columna al valor con el que se abrió la página.'
-  label_project_workflow_bulk_confirm_threshold: 'Pedir confirmación cuando una acción de fila o de columna cambie más de'
-  text_project_workflow_bulk_confirm_threshold: 'Número de reglas de flujo de trabajo. Una acción de fila o de columna que cambiaría más que esto pide confirmación primero. 0 pregunta siempre.'
+  label_project_workflow_bulk_confirm_threshold: 'Confirmar una acción de fila o columna por encima de'
+  text_project_workflow_bulk_confirm_threshold: 'Una acción de fila o columna que cambia más pregunta antes. 0: preguntar siempre.'
   text_project_workflow_save_confirm: 'Guardar esta matriz reescribe %{count} regla(s) de flujo de trabajo. ¿Continuar?'
-  label_project_workflow_bulk_save_confirm_threshold: 'Pedir confirmación cuando Guardar reescriba más de'
-  text_project_workflow_bulk_save_confirm_threshold: 'Número de reglas de flujo de trabajo. Guardar una matriz de administración que abarca más de un flujo de trabajo pide confirmación en cuanto reescribiría más que esto. Guardar un único flujo de trabajo no pregunta nunca. 0 pregunta siempre.'
-  label_project_workflow_bulk_write_ceiling: 'Rechazar un guardado de la matriz que reescriba más de'
-  text_project_workflow_bulk_write_ceiling: 'Número de reglas de flujo de trabajo. Un guardado de la matriz de administración mayor que esto se rechaza antes de escribir nada, para que un solo guardado no bloquee las tablas de flujo de trabajo durante minutos. 0 significa sin límite.'
+  label_project_workflow_bulk_save_confirm_threshold: 'Confirmar el guardado de una matriz por encima de'
+  text_project_workflow_bulk_save_confirm_threshold: 'Solo pregunta una matriz que abarca varios flujos de trabajo. 0: preguntar siempre.'
+  label_project_workflow_bulk_write_ceiling: 'Rechazar el guardado de una matriz por encima de'
+  text_project_workflow_bulk_write_ceiling: 'Se rechaza antes de escribir nada. 0: sin límite.'
   error_project_workflow_save_too_large: 'Este guardado reescribiría %{count} regla(s) de flujo de trabajo, más que el límite de %{ceiling}. No se ha cambiado nada. Seleccione menos proyectos, tipos de petición o perfiles, o aumente el límite en la configuración del plugin.'
   label_project_workflow_compare: Comparar con el flujo de trabajo genérico
   label_project_workflow_copy_item: Flujos de trabajo del proyecto
@@ -187,10 +187,10 @@ es:
     one: "%{count} flujo de trabajo de proyecto ya no contiene ninguna regla: todas las que tenía nombraban el estado que se acaba de eliminar. El proyecto conserva ahí su flujo de trabajo propio, y un flujo de trabajo propio sin reglas no permite ningún cambio de estado. Revíselo en %{link} y añada reglas o vuelva al flujo de trabajo genérico."
     other: "%{count} flujos de trabajo de proyecto ya no contienen ninguna regla: todas las que tenían nombraban el estado que se acaba de eliminar. Esos proyectos conservan ahí su flujo de trabajo propio, y un flujo de trabajo propio sin reglas no permite ningún cambio de estado. Revíselos en %{link} y añada reglas o vuelva al flujo de trabajo genérico."
   # WP14: the workflow drawing as a switchable feature with a size ceiling.
-  label_project_workflow_graph_enabled: 'Ofrecer el diagrama del flujo de trabajo'
-  text_project_workflow_graph_enabled: 'El diagrama es una pantalla de solo lectura a la que se llega desde la configuración del flujo de trabajo de un proyecto, desde sus matrices y desde el formulario de petición. Si lo desactiva, no se ofrece ningún enlace en ninguna parte y la pantalla responde «no encontrado»; todo lo demás sigue igual.'
-  label_project_workflow_graph_edge_ceiling: 'No dibujar un flujo de trabajo con más de'
-  text_project_workflow_graph_edge_ceiling: 'Número de flechas, que es lo que cuesta decidir dónde dibujarlas: un flujo de trabajo de 400 estados y 800 flechas se dibuja en unos 50 ms, y uno de 60 estados en el que casi todo cambio está permitido tarda unos 1,5 s. Por encima de esto el flujo de trabajo se muestra como tabla en lugar de dibujarse. 0 significa sin límite.'
+  label_project_workflow_graph_enabled: 'Diagrama del flujo de trabajo'
+  text_project_workflow_graph_enabled: 'Desactivado: ningún enlace a él, y su página responde "no encontrado".'
+  label_project_workflow_graph_edge_ceiling: 'Dibujar un flujo de trabajo de hasta'
+  text_project_workflow_graph_edge_ceiling: 'Por encima, el flujo de trabajo solo se muestra como tabla. 0: sin límite.'
   text_project_workflow_graph_too_large: 'Este flujo de trabajo tiene %{count} cambio(s) de estado, más de los %{ceiling} que dibuja esta instalación, así que no se dibuja ni se enumeran sus diagnósticos. La tabla de abajo es el flujo de trabajo completo. Un administrador puede subir el límite en la configuración del plugin.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Dar a estos proyectos su propio flujo de trabajo copiaría %{count} regla(s) de flujo de trabajo, más que el límite de %{ceiling}. No se ha cambiado nada. Seleccione menos proyectos, tipos de petición o perfiles, dé un flujo de trabajo propio vacío, o suba el límite en la configuración del plugin.'
@@ -216,3 +216,12 @@ es:
   label_project_workflow_bulk_row_menu: 'Poner toda la fila "%{name}"…'
   label_project_workflow_bulk_column_menu: 'Poner toda la columna "%{name}"…'
   text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} es una versión con la que este plugin se prueba, pero medido ahora mismo en este servidor, %{methods} de las partes de Redmine que sustituye no son ninguna con la que se probó. El plugin sigue funcionando; lea las diferencias más abajo antes de confiar en él.'
+  label_project_workflow_unit_rules: 'reglas de flujo de trabajo'
+  label_project_workflow_unit_arrows: 'flechas'
+  notice_project_workflow_generic_not_reached_transitions:
+    one: "%{count} proyecto tiene sus propias transiciones de estado para estos tipos y perfiles, y este cambio no le afecta."
+    other: "%{count} proyectos tienen sus propias transiciones de estado para estos tipos y perfiles, y este cambio no les afecta."
+  notice_project_workflow_generic_not_reached_permissions:
+    one: "%{count} proyecto tiene sus propios permisos de campo para estos tipos y perfiles, y este cambio no le afecta."
+    other: "%{count} proyectos tienen sus propios permisos de campo para estos tipos y perfiles, y este cambio no les afecta."
+  text_project_workflow_permissions_several_roles: 'Un usuario con varios perfiles: un campo es de solo lectura solo si cada uno de esos perfiles lo hace de solo lectura, y obligatorio si alguno de ellos lo hace obligatorio.'

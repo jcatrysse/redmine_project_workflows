@@ -78,13 +78,13 @@ de:
   text_project_workflow_bulk_selection: 'Eine Zelle dieser Matrix steht für %{count} Workflow(s): %{trackers} Tracker × %{roles} Rolle(n) × %{scopes} Workflow-Bereich(e).'
   text_project_workflow_bulk_legend: '"%{no_change}" bedeutet, dass die Workflows, für die eine Zelle steht, nicht alle dasselbe sagen; beim Speichern bleibt jeder davon unverändert.'
   text_project_workflow_bulk_legend_actions: 'Eine Zeilen- oder Spaltenaktion mit "%{no_change}" setzt jede Zelle dieser Zeile oder Spalte auf den Wert zurück, mit dem die Seite geöffnet wurde.'
-  label_project_workflow_bulk_confirm_threshold: 'Bestätigung verlangen, wenn eine Zeilen- oder Spaltenaktion mehr ändert als'
-  text_project_workflow_bulk_confirm_threshold: 'Anzahl der Workflow-Regeln. Eine Zeilen- oder Spaltenaktion, die mehr als dies ändern würde, fragt zuerst nach einer Bestätigung. 0 fragt immer.'
+  label_project_workflow_bulk_confirm_threshold: 'Zeilen- oder Spaltenaktion bestätigen lassen ab'
+  text_project_workflow_bulk_confirm_threshold: 'Eine Zeilen- oder Spaltenaktion, die mehr ändert, fragt zuerst. 0: immer fragen.'
   text_project_workflow_save_confirm: 'Das Speichern dieser Matrix schreibt %{count} Workflow-Regel(n) neu. Fortfahren?'
-  label_project_workflow_bulk_save_confirm_threshold: 'Bestätigung verlangen, wenn Speichern mehr neu schreibt als'
-  text_project_workflow_bulk_save_confirm_threshold: 'Anzahl der Workflow-Regeln. Das Speichern einer Verwaltungsmatrix, die mehr als einen Workflow umfasst, fragt nach einer Bestätigung, sobald mehr als dies neu geschrieben würde. Das Speichern eines einzelnen Workflows fragt nie. 0 fragt immer.'
-  label_project_workflow_bulk_write_ceiling: 'Ein Speichern der Matrix ablehnen, das mehr neu schreibt als'
-  text_project_workflow_bulk_write_ceiling: 'Anzahl der Workflow-Regeln. Ein Speichern der Verwaltungsmatrix, das größer ist als dies, wird abgelehnt, bevor etwas geschrieben wird, damit ein einzelner Vorgang die Workflow-Tabellen nicht minutenlang blockiert. 0 bedeutet keine Grenze.'
+  label_project_workflow_bulk_save_confirm_threshold: 'Speichern einer Matrix bestätigen lassen ab'
+  text_project_workflow_bulk_save_confirm_threshold: 'Nur eine Matrix über mehrere Workflows fragt. 0: immer fragen.'
+  label_project_workflow_bulk_write_ceiling: 'Speichern einer Matrix verweigern ab'
+  text_project_workflow_bulk_write_ceiling: 'Verweigert, bevor etwas geschrieben wird. 0: keine Grenze.'
   error_project_workflow_save_too_large: 'Dieser Vorgang würde %{count} Workflow-Regel(n) neu schreiben und liegt damit über der Grenze von %{ceiling}. Es wurde nichts geändert. Wählen Sie weniger Projekte, Tracker oder Rollen aus oder erhöhen Sie die Grenze in den Plugin-Einstellungen.'
   label_project_workflow_compare: Mit dem allgemeinen Workflow vergleichen
   label_project_workflow_copy_item: Projekt-Workflows
@@ -187,10 +187,10 @@ de:
     one: "%{count} Projekt-Workflow enthält jetzt keine einzige Regel mehr: Jede Regel, die er hatte, nannte den soeben gelöschten Status. Das Projekt behält dort seinen eigenen Workflow, und ein eigener Workflow ohne Regeln erlaubt keinen Statuswechsel. Prüfen Sie ihn in %{link} und fügen Sie Regeln hinzu oder kehren Sie zum allgemeinen Workflow zurück."
     other: "%{count} Projekt-Workflows enthalten jetzt keine einzige Regel mehr: Jede Regel, die sie hatten, nannte den soeben gelöschten Status. Diese Projekte behalten dort ihren eigenen Workflow, und ein eigener Workflow ohne Regeln erlaubt keinen Statuswechsel. Prüfen Sie sie in %{link} und fügen Sie Regeln hinzu oder kehren Sie zum allgemeinen Workflow zurück."
   # WP14: the workflow drawing as a switchable feature with a size ceiling.
-  label_project_workflow_graph_enabled: 'Das Workflow-Diagramm anbieten'
-  text_project_workflow_graph_enabled: 'Das Diagramm ist eine reine Leseansicht, erreichbar aus den Workflow-Einstellungen eines Projekts, aus den Matrizen und aus dem Ticketformular. Schalten Sie es aus, wird nirgends mehr darauf verwiesen und die Ansicht selbst antwortet „nicht gefunden“; alles andere bleibt unverändert.'
-  label_project_workflow_graph_edge_ceiling: 'Workflows nicht zeichnen ab mehr als'
-  text_project_workflow_graph_edge_ceiling: 'Anzahl der Pfeile, denn deren Platzierung ist der Aufwand: Ein Workflow mit 400 Status und 800 Pfeilen wird in etwa 50 ms gezeichnet, einer mit 60 Status, in dem fast jeder Übergang erlaubt ist, braucht etwa 1,5 s. Darüber wird der Workflow als Tabelle gezeigt statt gezeichnet. 0 bedeutet keine Grenze.'
+  label_project_workflow_graph_enabled: 'Workflow-Diagramm'
+  text_project_workflow_graph_enabled: 'Aus: nirgends ein Link darauf, und die Seite antwortet "nicht gefunden".'
+  label_project_workflow_graph_edge_ceiling: 'Einen Workflow zeichnen bis'
+  text_project_workflow_graph_edge_ceiling: 'Darüber wird der Workflow nur als Tabelle gezeigt. 0: keine Grenze.'
   text_project_workflow_graph_too_large: 'Dieser Workflow hat %{count} Statuswechsel, mehr als die %{ceiling}, die diese Installation zeichnet — er wird daher nicht gezeichnet und seine Hinweise werden nicht aufgeführt. Die Tabelle unten ist der vollständige Workflow. Ein Administrator kann die Grenze in den Plugin-Einstellungen ändern.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Diesen Projekten einen eigenen Workflow zu geben würde %{count} Workflow-Regel(n) kopieren, mehr als die Grenze von %{ceiling}. Es wurde nichts geändert. Wählen Sie weniger Projekte, Tracker oder Rollen, geben Sie stattdessen einen eigenen leeren Workflow, oder erhöhen Sie die Grenze in den Plugin-Einstellungen.'
@@ -216,3 +216,12 @@ de:
   label_project_workflow_bulk_row_menu: 'Ganze Zeile "%{name}" setzen…'
   label_project_workflow_bulk_column_menu: 'Ganze Spalte "%{name}" setzen…'
   text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} ist eine Version, gegen die dieses Plugin getestet wird, aber soeben auf diesem Server gemessen sind %{methods} der Teile von Redmine, die es ersetzt, keiner, mit dem es getestet wurde. Das Plugin arbeitet weiter; lesen Sie die Unterschiede unten, bevor Sie ihm vertrauen.'
+  label_project_workflow_unit_rules: 'Workflow-Regeln'
+  label_project_workflow_unit_arrows: 'Pfeile'
+  notice_project_workflow_generic_not_reached_transitions:
+    one: "%{count} Projekt hat eigene Statusübergänge für diese Tracker und Rollen und ist von dieser Änderung nicht betroffen."
+    other: "%{count} Projekte haben eigene Statusübergänge für diese Tracker und Rollen und sind von dieser Änderung nicht betroffen."
+  notice_project_workflow_generic_not_reached_permissions:
+    one: "%{count} Projekt hat eigene Feldberechtigungen für diese Tracker und Rollen und ist von dieser Änderung nicht betroffen."
+    other: "%{count} Projekte haben eigene Feldberechtigungen für diese Tracker und Rollen und sind von dieser Änderung nicht betroffen."
+  text_project_workflow_permissions_several_roles: 'Ein Benutzer mit mehreren Rollen: Ein Feld ist nur dann schreibgeschützt, wenn jede dieser Rollen es schreibgeschützt macht, und erforderlich, wenn eine von ihnen es erforderlich macht.'

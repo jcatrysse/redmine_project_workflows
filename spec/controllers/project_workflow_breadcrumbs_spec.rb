@@ -53,6 +53,16 @@ describe ProjectWorkflowsController, type: :controller do
     expect(heading).to end_with("#{item} » #{I18n.t(:label_fields_permissions)}")
   end
 
+  # UX-17: core's rule for a user with several roles, said where field
+  # permissions are set, and only there.
+  it 'explains on the field permissions matrix how several roles combine' do
+    get :permissions, params: { project_id: project.id, tracker_id: tracker.id, role_id: role.id }
+    expect(response.body).to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_permissions_several_roles)))
+
+    get :transitions, params: { project_id: project.id, tracker_id: tracker.id, role_id: role.id }
+    expect(response.body).not_to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_permissions_several_roles)))
+  end
+
   it 'names the comparison, and leads to the matrix and the drawing' do
     get :compare, params: { project_id: project.id, tracker_id: tracker.id, role_id: role.id,
                             rule_type: ProjectWorkflowScope::TRANSITIONS }

@@ -1,11 +1,11 @@
 # Using it
 
 The plugin adds two things: an administration area for editing many projects'
-workflows at once, and a **Workflow** tab in project settings so a project can
+workflows at once, and a **Project-specific workflows** tab in project settings so a project can
 manage its own without an administrator.
 
 - [The three states](#the-three-states)
-- [Project settings → Workflow](#project-settings--workflow)
+- [Project settings → Project-specific workflows](#project-settings--project-specific-workflows)
 - [Administration → Project workflows](#administration--project-workflows)
 - [Editing several workflows at once](#editing-several-workflows-at-once)
 - [Filling a matrix in fewer clicks](#filling-a-matrix-in-fewer-clicks)
@@ -38,13 +38,21 @@ starts from a copy of the generic one. The empty variant is a separate action,
 and it is deliberate: an own empty transitions workflow means no issue in that
 project can change status for that role.
 
-## Project settings → Workflow
+Redmine's own **Administration → Workflow** links to the plugin's screens from
+its edit and field-permissions pages (*Project workflows*, in the contextual
+menu). Its **Summary** page does not: Redmine renders no contextual menu there,
+and the plugin adds nothing to a screen without a place to hang it on that it can
+test (UX-05 of the 2026-12-16 walk). From that summary, use **Administration →
+Project workflows**, directly below *Workflow* in the menu; its own summary
+counts per project.
+
+## Project settings → Project-specific workflows
 
 Anyone with one of the plugin's two permissions gets this tab. It is an
 overview, grouped by tracker the project has enabled, with one line per role
 somebody holds in it.
 
-![The Workflow tab in project settings](images/project-workflow-tab.png)
+![The Project-specific workflows tab in project settings](images/project-workflow-tab.png)
 
 Each line shows, for status transitions and for field permissions, the state in
 words and, for a workflow of the project's own, how many rules it holds; then
@@ -152,7 +160,7 @@ and restores the value each cell held before that action.
 
 ## Comparing with the generic workflow
 
-From the Workflow tab, from either project matrix, and from the inventory,
+From the *Project-specific workflows* tab, from either project matrix, and from the inventory,
 **Compare with the generic workflow** lists exactly which rules differ for one
 tracker, one role and one kind of rule.
 
@@ -173,7 +181,7 @@ changed, so re-saving a matrix does not look like a fresh decision.
 
 ## The workflow diagram
 
-**Workflow diagram**, from the Workflow tab, the top of both matrices and the
+**Workflow diagram**, from the *Project-specific workflows* tab, the top of both matrices and the
 issue-form panel, draws a project's status transitions for one tracker.
 
 ![The workflow diagram](images/workflow-diagram.png)

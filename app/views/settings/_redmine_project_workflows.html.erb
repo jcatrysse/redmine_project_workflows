@@ -12,6 +12,9 @@
 
   The field shows the number that is actually in force, not an empty box, so an
   administrator who saves this page without touching it keeps what was there.
+
+  Short labels, the unit after the field and one line of help (UX-08), the way
+  core's Administration -> Settings -> Issue tracking writes its own.
 %>
 <p>
   <label for="settings_bulk_confirm_threshold">
@@ -28,6 +31,7 @@
                        RedmineProjectWorkflows::BulkActionsHelper::DEFAULT_BULK_CONFIRM_THRESHOLD,
                      id: 'settings_bulk_confirm_threshold', size: 6,
                      type: 'number', min: 0, step: 1 %>
+  <%= l(:label_project_workflow_unit_rules) %>
   <em class="info"><%= l(:text_project_workflow_bulk_confirm_threshold) %></em>
 </p>
 
@@ -44,6 +48,7 @@
                        RedmineProjectWorkflows::Services::WriteBudget::DEFAULT_SAVE_CONFIRM_THRESHOLD,
                      id: 'settings_bulk_save_confirm_threshold', size: 8,
                      type: 'number', min: 0, step: 1 %>
+  <%= l(:label_project_workflow_unit_rules) %>
   <em class="info"><%= l(:text_project_workflow_bulk_save_confirm_threshold) %></em>
 </p>
 
@@ -60,6 +65,7 @@
                        RedmineProjectWorkflows::Services::WriteBudget::DEFAULT_WRITE_CEILING,
                      id: 'settings_bulk_write_ceiling', size: 8,
                      type: 'number', min: 0, step: 1 %>
+  <%= l(:label_project_workflow_unit_rules) %>
   <em class="info"><%= l(:text_project_workflow_bulk_write_ceiling) %></em>
 </p>
 
@@ -94,5 +100,6 @@
                        RedmineProjectWorkflows::Services::GraphBudget::DEFAULT_EDGE_CEILING,
                      id: 'settings_graph_edge_ceiling', size: 8,
                      type: 'number', min: 0, step: 1 %>
+  <%= l(:label_project_workflow_unit_arrows) %>
   <em class="info"><%= l(:text_project_workflow_graph_edge_ceiling) %></em>
 </p>

@@ -195,4 +195,62 @@ describe RedmineProjectWorkflows::Tasks do
       expect(output).to include(path)
     end
   end
+
+  # UX-22 of the 2026-12-16 walk: a refused backup printed a stack trace under
+  # its message, while a missing FILE= got one clean line. Both are refusals
+  # the operator acts on, so both are one line and a non-zero exit.
+  describe '.backup' do
+    it 'refuses an existing file in one line, with no backtrace' do
+      File.write(path, '{}')
+      ENV['FILE'] = path
+
+      output, exited, refusal = capture { described_class.backup }
+
+      expect(exited).to be(true)
+      expect(output).to be_empty
+      expect(refusal.strip.lines.size).to eq(1)
+      expect(refusal).to include('already exists; pass FORCE=1 to overwrite it')
+      expect(File.read(path)).to eq('{}')
+    end
+
+    it 'writes the file and says what is in it' do
+      ENV['FILE'] = path
+
+      output, exited = capture { described_class.backup }
+
+      expect(exited).to be(false)
+      expect(output).to include("wrote #{path}")
+      expect(File).to exist(path)
+    end
+  end
+
+  describe '.plainly' do
+    it 'turns an unreadable backup into one line too' do
+      File.write(path, 'not json')
+
+      _output, exited, refusal = capture { described_class.plainly { RedmineProjectWorkflows::Services::WorkflowBackup.read(path) } }
+
+      expect(exited).to be(true)
+      expect(refusal.strip.lines.size).to eq(1)
+      expect(refusal).to include('is not a readable backup')
+    end
+  end
+
+  # UX-23: the last line of an uninstall says the last two things to do.
+  it 'ends an uninstall by saying to remove the directory and restart Redmine' do
+    ENV['FILE'] = path
+    ENV['CONFIRM'] = 'yes'
+
+    output, = capture { described_class.uninstall }
+
+    expect(output).to include('Remove the plugin directory and restart Redmine.')
+  end
+
+  it 'describes its tasks without references only this repository understands' do
+    rakefile = File.read(File.expand_path('../lib/tasks/redmine_project_workflows.rake', __dir__))
+    descriptions = rakefile.scan(/^\s*desc '([^']*)'/).flatten
+
+    expect(descriptions.size).to eq(4)
+    expect(descriptions.join(' ')).not_to match(/\bF\d{2}\b|external/)
+  end
 end

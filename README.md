@@ -9,7 +9,7 @@ are the generic workflow and behave exactly as before; rows with one belong to
 that project and **replace** the generic rules for the tracker and role they
 cover.
 
-![The Workflow tab in project settings](docs/images/project-workflow-tab.png)
+![The Project-specific workflows tab in project settings](docs/images/project-workflow-tab.png)
 
 > **Please read this before installing.** This plugin is new. Every supported
 > combination of Redmine version and database can be tested in CI (started by hand), with a
@@ -28,7 +28,7 @@ cover.
 ## What you get
 
 - Per-project **status transitions** and **field permissions**.
-- A **Workflow** tab in project settings, so a project manager can run their own
+- A **Project-specific workflows** tab in project settings, so a project manager can run their own
   workflow without an administrator. Behind two permissions.
 - An **inventory** answering which projects have taken a workflow over, and a
   **comparison** screen showing exactly how one differs from the generic workflow.
@@ -82,7 +82,7 @@ to expect on a large MySQL installation.
    project's workflow* and *Manage the project's workflow*. Skip this if only
    administrators will use the plugin.
 
-2. **Open a project's Workflow tab.** Project settings now has one. It lists
+2. **Open a project's *Project-specific workflows* tab.** Project settings now has one. It lists
    every tracker and role combination the project can decide for, and each starts
    out following the generic workflow.
 

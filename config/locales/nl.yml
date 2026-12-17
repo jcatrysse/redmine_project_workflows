@@ -78,13 +78,13 @@ nl:
   text_project_workflow_bulk_selection: 'Eén cel van deze matrix staat voor %{count} workflow(s): %{trackers} tracker(s) × %{roles} rol(len) × %{scopes} workflowbereik(en).'
   text_project_workflow_bulk_legend: '"%{no_change}" betekent dat de workflows waarvoor een cel staat niet allemaal hetzelfde zeggen; bij opslaan blijft elk ervan zoals het is.'
   text_project_workflow_bulk_legend_actions: 'Een rij- of kolomactie op "%{no_change}" zet elke cel in die rij of kolom terug naar de waarde waarmee de pagina is geopend.'
-  label_project_workflow_bulk_confirm_threshold: 'Vraag bevestiging wanneer een rij- of kolomactie meer wijzigt dan'
-  text_project_workflow_bulk_confirm_threshold: 'Aantal workflowregels. Een rij- of kolomactie die meer dan dit zou wijzigen, vraagt eerst om bevestiging. 0 vraagt altijd.'
+  label_project_workflow_bulk_confirm_threshold: 'Bevestiging vragen voor een rij- of kolomactie boven'
+  text_project_workflow_bulk_confirm_threshold: 'Een rij- of kolomactie die meer wijzigt, vraagt eerst. 0: altijd vragen.'
   text_project_workflow_save_confirm: 'Deze matrix opslaan herschrijft %{count} workflowregel(s). Doorgaan?'
-  label_project_workflow_bulk_save_confirm_threshold: 'Vraag bevestiging wanneer Opslaan meer herschrijft dan'
-  text_project_workflow_bulk_save_confirm_threshold: 'Aantal workflowregels. Het opslaan van een beheermatrix die meer dan één workflow omvat, vraagt om bevestiging zodra er meer dan dit herschreven zou worden. Eén workflow opslaan vraagt nooit. 0 vraagt altijd.'
-  label_project_workflow_bulk_write_ceiling: 'Weiger een matrixopslag die meer herschrijft dan'
-  text_project_workflow_bulk_write_ceiling: 'Aantal workflowregels. Een beheermatrix die groter is dan dit wordt geweigerd voordat er iets wordt geschreven, zodat één opslagactie de workflowtabellen niet minutenlang vasthoudt. 0 betekent geen limiet.'
+  label_project_workflow_bulk_save_confirm_threshold: 'Bevestiging vragen voor een matrixopslag boven'
+  text_project_workflow_bulk_save_confirm_threshold: 'Alleen een matrix die meer dan één workflow omvat, vraagt. 0: altijd vragen.'
+  label_project_workflow_bulk_write_ceiling: 'Een matrixopslag weigeren boven'
+  text_project_workflow_bulk_write_ceiling: 'Geweigerd voordat er iets wordt geschreven. 0: geen limiet.'
   error_project_workflow_save_too_large: 'Deze opslagactie zou %{count} workflowregel(s) herschrijven, meer dan de limiet van %{ceiling}. Er is niets gewijzigd. Selecteer minder projecten, trackers of rollen, of verhoog de limiet in de plugininstellingen.'
   label_project_workflow_compare: Vergelijken met de algemene workflow
   label_project_workflow_copy_item: Projectworkflows
@@ -187,10 +187,10 @@ nl:
     one: "%{count} projectworkflow bevat nu geen enkele regel meer: elke regel die hij bevatte, noemde de status die zojuist verwijderd is. Het project behoudt daar zijn eigen workflow, en een eigen workflow zonder regels laat geen enkele statuswijziging toe. Bekijk hem in %{link} en voeg regels toe of ga terug naar de algemene workflow."
     other: "%{count} projectworkflows bevatten nu geen enkele regel meer: elke regel die ze bevatten, noemde de status die zojuist verwijderd is. Die projecten behouden daar hun eigen workflow, en een eigen workflow zonder regels laat geen enkele statuswijziging toe. Bekijk ze in %{link} en voeg regels toe of ga terug naar de algemene workflow."
   # WP14: the workflow drawing as a switchable feature with a size ceiling.
-  label_project_workflow_graph_enabled: 'Het workflowdiagram aanbieden'
-  text_project_workflow_graph_enabled: 'Het diagram is een alleen-lezen scherm dat bereikbaar is vanuit de workflowinstellingen van een project, de matrices en het issueformulier. Zet u het uit, dan wordt er nergens nog naar verwezen en antwoordt het scherm zelf "niet gevonden"; de rest blijft ongewijzigd.'
-  label_project_workflow_graph_edge_ceiling: 'Teken geen workflow met meer dan'
-  text_project_workflow_graph_edge_ceiling: 'Aantal pijlen, want dat is wat het bepalen van hun plaats kost: een workflow met 400 statussen en 800 pijlen wordt in ongeveer 50 ms uitgetekend, een met 60 statussen waarin bijna elke overgang is toegestaan duurt ongeveer 1,5 s. Daarboven wordt de workflow als tabel getoond in plaats van getekend. 0 betekent geen limiet.'
+  label_project_workflow_graph_enabled: 'Workflowdiagram'
+  text_project_workflow_graph_enabled: 'Uit: nergens nog een verwijzing, en de pagina antwoordt "niet gevonden".'
+  label_project_workflow_graph_edge_ceiling: 'Een workflow tekenen tot'
+  text_project_workflow_graph_edge_ceiling: 'Daarboven wordt de workflow alleen als tabel getoond. 0: geen limiet.'
   text_project_workflow_graph_too_large: 'Deze workflow bevat %{count} statuswijziging(en), meer dan de %{ceiling} die deze installatie tekent, dus wordt hij niet getekend en worden zijn bevindingen niet opgesomd. De tabel hieronder is de volledige workflow. Een beheerder kan de limiet aanpassen in de plug-in-instellingen.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Deze projecten een eigen workflow geven zou %{count} workflowregel(s) kopiëren, meer dan de limiet van %{ceiling}. Er is niets gewijzigd. Selecteer minder projecten, trackers of rollen, geef een eigen lege workflow, of verhoog de limiet in de plug-in-instellingen.'
@@ -216,3 +216,12 @@ nl:
   label_project_workflow_bulk_row_menu: 'De hele rij "%{name}" zetten…'
   label_project_workflow_bulk_column_menu: 'De hele kolom "%{name}" zetten…'
   text_project_workflow_diagnostics_verified_drifted: 'Redmine %{version} is een versie waartegen deze plug-in getest wordt, maar zonet op deze server gemeten zijn %{methods} van de onderdelen van Redmine die ze vervangt niet een waarmee ze getest is. De plug-in blijft werken; lees de verschillen hieronder voor u erop vertrouwt.'
+  label_project_workflow_unit_rules: 'workflowregels'
+  label_project_workflow_unit_arrows: 'pijlen'
+  notice_project_workflow_generic_not_reached_transitions:
+    one: "%{count} project heeft eigen statusovergangen voor deze trackers en rollen, en verandert niet mee."
+    other: "%{count} projecten hebben eigen statusovergangen voor deze trackers en rollen, en veranderen niet mee."
+  notice_project_workflow_generic_not_reached_permissions:
+    one: "%{count} project heeft eigen veldrechten voor deze trackers en rollen, en verandert niet mee."
+    other: "%{count} projecten hebben eigen veldrechten voor deze trackers en rollen, en veranderen niet mee."
+  text_project_workflow_permissions_several_roles: 'Een gebruiker met meerdere rollen: een veld is alleen-lezen alleen als elk van die rollen het alleen-lezen maakt, en verplicht als een ervan het verplicht maakt.'
