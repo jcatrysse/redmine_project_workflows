@@ -30,7 +30,10 @@ module RedmineProjectWorkflows
         action: TAB_ACTION,
         module: :issue_tracking,
         partial: 'project_workflows/settings_tab',
-        label: :label_workflow
+        # Not core's *Workflow* (UX-20, Jan 2026-12-16): beside
+        # redmine_custom_workflows' *Custom workflows* tab the two read as the
+        # same thing, and the walk's own first version clicked the wrong one.
+        label: :label_project_workflow_tab
       }.freeze
 
       class << self

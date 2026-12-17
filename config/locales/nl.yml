@@ -212,3 +212,4 @@ nl:
   label_project_workflow_graph_full_size: Ware grootte
   label_project_workflow_graph_fit: Passend op de pagina
   text_project_workflow_graph_needs_script: De tekening heeft JavaScript nodig. De tabel hieronder is de hele workflow.
+  label_project_workflow_tab: 'Projectspecifieke workflows'

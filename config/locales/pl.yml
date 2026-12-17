@@ -215,3 +215,4 @@ pl:
   label_project_workflow_graph_full_size: Pełny rozmiar
   label_project_workflow_graph_fit: Dopasuj do strony
   text_project_workflow_graph_needs_script: Diagram wymaga JavaScriptu. Tabela poniżej to cały przepływ pracy.
+  label_project_workflow_tab: 'Przepływy pracy specyficzne dla projektu'

@@ -291,6 +291,16 @@ module ProjectWorkflowsHelper
     )
   end
 
+  # The heading and browser title of a project workflow screen (UX-15): the
+  # way back -- Settings, then the tab -- and what this screen is about, the
+  # way core's administration pages name section and item.
+  # `Settings » Project-specific workflows » Bug · Developer`.
+  def project_workflow_project_title(*items)
+    title([l(:label_settings), settings_project_path(@project, tab: 'project_workflows')],
+          [l(:label_project_workflow_tab), settings_project_path(@project, tab: 'project_workflows')],
+          *items)
+  end
+
   # One state cell of the Workflow tab (UX-13, UX-14): the state in words,
   # linking into the matrix of that kind of rule, and the number of rules the
   # project holds itself as text beside it -- never a bare 0 as the way in. An

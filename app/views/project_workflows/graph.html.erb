@@ -35,10 +35,17 @@
 <% multiple_roles = @graph.role_states.size > 1 %>
 
 <div class="contextual">
+  <%# UX-15: with one role drawn, the drawing leads to its matrix and its
+      comparison as they lead to it. %>
+  <% if @graph.role_states.one? %>
+    <% only = @graph.role_states.first %>
+    <%= project_workflow_graph_matrix_link(@project, @tracker, only.role) %>
+    <%= project_workflow_compare_link(@project, @tracker, only.role, ProjectWorkflowScope::TRANSITIONS, only.state) %>
+  <% end %>
   <%= link_to l(:label_settings), settings_project_path(@project, tab: 'project_workflows') %>
 </div>
 
-<%= title l(:label_project_workflow_graph) %>
+<%= project_workflow_project_title @tracker.name, l(:label_project_workflow_graph) %>
 
 <p>
   <strong><%= l(:label_project) %>:</strong> <%= @project.name %>

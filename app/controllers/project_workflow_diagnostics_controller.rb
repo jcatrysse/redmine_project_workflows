@@ -13,6 +13,8 @@
 class ProjectWorkflowDiagnosticsController < ApplicationController
   layout 'admin'
   self.main_menu = false
+  # See ProjectWorkflowInventoriesController (UX-01).
+  menu_item :project_workflow_rules
   # Rails' include_all_helpers is built from the host application's helper
   # paths and does not reach a plugin's app/helpers, so the page's own helper is
   # named here (the same reason Patches::IssuesControllerPatch gives).

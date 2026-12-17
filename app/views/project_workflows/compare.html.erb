@@ -18,10 +18,12 @@
   <%= link_to l(:label_project_workflow_open_matrix),
               project_workflow_matrix_path(@project, @tracker, @role, @rule_type,
                                            used_statuses_only: params[:used_statuses_only]) %>
+  <%# UX-15: the matrix, the comparison and the drawing lead to each other. %>
+  <%= project_workflow_graph_link(@project, @tracker, @role) %>
   <%= link_to l(:label_settings), settings_project_path(@project, tab: 'project_workflows') %>
 </div>
 
-<%= title l(:label_project_workflow_comparison) %>
+<%= project_workflow_project_title "#{@tracker.name} · #{@role.name}", l(:label_project_workflow_comparison) %>
 
 <p>
   <strong><%= l(:label_tracker) %>:</strong> <%= @tracker.name %>

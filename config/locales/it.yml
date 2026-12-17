@@ -212,3 +212,4 @@ it:
   label_project_workflow_graph_full_size: Dimensione reale
   label_project_workflow_graph_fit: Adatta alla pagina
   text_project_workflow_graph_needs_script: Il diagramma richiede JavaScript. La tabella qui sotto è l'intero flusso di lavoro.
+  label_project_workflow_tab: 'Flussi di lavoro specifici del progetto'

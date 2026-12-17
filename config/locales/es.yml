@@ -212,3 +212,4 @@ es:
   label_project_workflow_graph_full_size: Tamaño real
   label_project_workflow_graph_fit: Ajustar a la página
   text_project_workflow_graph_needs_script: El diagrama necesita JavaScript. La tabla de abajo es el flujo de trabajo completo.
+  label_project_workflow_tab: 'Flujos de trabajo específicos del proyecto'

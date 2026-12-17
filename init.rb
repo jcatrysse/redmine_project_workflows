@@ -117,8 +117,12 @@ Redmine::Plugin.register :redmine_project_workflows do
   # It keeps its route and its `require_admin`, and is reached from the
   # contextual menu of the screens above -- which is where somebody who has just
   # been told the host has drifted is standing.
+  # Directly after core's *Workflow* (UX-04): on an installation with many
+  # plugins the entry otherwise lands wherever its plugin loads, twenty lines
+  # from the screen it belongs beside.
   menu :admin_menu, :project_workflow_rules,
        { controller: 'project_workflow_rules', action: 'index' },
+       after: :workflows,
        caption: :label_project_workflow_rules,
        icon: 'workflows',
        html: { class: 'icon icon-workflows' }

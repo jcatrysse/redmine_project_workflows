@@ -14,6 +14,10 @@
 class ProjectWorkflowInventoriesController < ApplicationController
   layout 'admin'
   self.main_menu = false
+  # The area's one entry in the administration menu stays marked current on
+  # every screen of the area (UX-01), as core's Roles stays current on its
+  # permissions report.
+  menu_item :project_workflow_rules
   helper ProjectWorkflowInventoriesHelper
   before_action :require_admin
 

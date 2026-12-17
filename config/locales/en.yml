@@ -212,3 +212,4 @@ en:
   label_project_workflow_graph_full_size: Full size
   label_project_workflow_graph_fit: Fit to page
   text_project_workflow_graph_needs_script: The drawing needs JavaScript. The table below is the whole workflow.
+  label_project_workflow_tab: 'Project-specific workflows'
