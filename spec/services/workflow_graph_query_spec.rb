@@ -347,9 +347,9 @@ describe RedmineProjectWorkflows::Services::WorkflowGraphQuery do
       transition(new_status, assigned)
       transition(assigned, closed)
 
-      layout = RedmineProjectWorkflows::Services::WorkflowGraphLayout.new(graph_for).result
+      drawing = RedmineProjectWorkflows::Services::WorkflowGraphDrawing.new(graph_for).result
 
-      expect(layout.band_nodes).to be_empty
+      expect(drawing.outside_nodes).to be_empty
       expect(graph_for.dead_end_nodes.map(&:status_id)).to eq([closed.id])
     end
 
@@ -360,9 +360,9 @@ describe RedmineProjectWorkflows::Services::WorkflowGraphQuery do
       transition(new_status, assigned)
       transition(resolved, closed)
 
-      layout = RedmineProjectWorkflows::Services::WorkflowGraphLayout.new(graph_for).result
+      drawing = RedmineProjectWorkflows::Services::WorkflowGraphDrawing.new(graph_for).result
 
-      expect(layout.band_nodes.map { |placed| placed.node.status_id })
+      expect(drawing.outside_nodes.map { |placed| placed.node.status_id })
         .to contain_exactly(resolved.id, closed.id)
     end
 

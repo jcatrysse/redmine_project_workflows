@@ -78,7 +78,7 @@ describe RedmineProjectWorkflows do
       File.expand_path('../lib/redmine_project_workflows/overrides/issues_attributes_add_transition_map_link.rb',
                        __dir__)
     )
-    calls = source.scan(/project_workflow_map_link\(@issue\)[^%]*/)
+    calls = source.scan(/project_workflow_map_link\(@issue[^)]*\)[^%]*/)
 
     expect(calls.size).to eq(2)
     calls.each { |call| expect(call).to include('respond_to?(:project_workflow_map_link)') }

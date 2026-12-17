@@ -145,7 +145,7 @@ pt:
   text_project_workflow_graph_legend_solid: Uma seta contínua é uma alteração que qualquer pessoa com o perfil pode fazer.
   text_project_workflow_graph_legend_dashed: Uma seta tracejada é uma alteração que só o autor ou o responsável podem fazer.
   text_project_workflow_graph_legend_fallback: 'Uma seta pontilhada é o recurso do próprio Redmine e não uma regra: nenhuma regra indica com que estado começa uma tarefa nova, pelo que o Redmine a cria com o estado predefinido do tipo.'
-  text_project_workflow_graph_legend_band: Os estados abaixo da linha pontilhada não podem ser alcançados a partir de uma nova tarefa.
+  text_project_workflow_graph_legend_band: Uma caixa tracejada é um estado que não pode ser alcançado a partir de uma nova tarefa.
   label_project_workflow_diagnostics: 'Diagnóstico dos fluxos de trabalho de projeto'
   label_project_workflow_diagnostics_compatibility: 'Este Redmine'
   label_project_workflow_diagnostics_host: 'Versão instalada'
@@ -207,3 +207,8 @@ pt:
   label_project_workflow_rule_count:
     one: "%{count} regra"
     other: "%{count} regras"
+  text_project_workflow_graph_legend_both: Uma linha com uma ponta de seta em cada extremidade é uma alteração permitida nos dois sentidos.
+  text_project_workflow_graph_scaled: O diagrama está reduzido para caber na página.
+  label_project_workflow_graph_full_size: Tamanho real
+  label_project_workflow_graph_fit: Ajustar à página
+  text_project_workflow_graph_needs_script: O diagrama precisa de JavaScript. A tabela abaixo é o fluxo de trabalho completo.

@@ -148,7 +148,7 @@ pl:
   text_project_workflow_graph_legend_solid: Ciągła strzałka oznacza zmianę, której może dokonać każdy, kto ma tę rolę.
   text_project_workflow_graph_legend_dashed: Przerywana strzałka oznacza zmianę, której może dokonać tylko autor lub osoba przypisana.
   text_project_workflow_graph_legend_fallback: 'Kropkowana strzałka to własne działanie awaryjne Redmine, a nie reguła: żadna reguła nie mówi, od jakiego statusu zaczyna się nowe zagadnienie, więc Redmine zakłada je ze statusem domyślnym typu zagadnienia.'
-  text_project_workflow_graph_legend_band: Statusy poniżej linii kropkowanej są nieosiągalne z nowego zagadnienia.
+  text_project_workflow_graph_legend_band: Przerywana ramka oznacza status nieosiągalny z nowego zagadnienia.
   label_project_workflow_diagnostics: 'Diagnostyka przepływów pracy projektu'
   label_project_workflow_diagnostics_compatibility: 'Ten Redmine'
   label_project_workflow_diagnostics_host: 'Zainstalowana wersja'
@@ -210,3 +210,8 @@ pl:
   label_project_workflow_rule_count:
     one: "%{count} reguła"
     other: "reguły: %{count}"
+  text_project_workflow_graph_legend_both: Linia z grotem strzałki na każdym końcu oznacza zmianę dozwoloną w obu kierunkach.
+  text_project_workflow_graph_scaled: Diagram jest pomniejszony, aby zmieścił się na stronie.
+  label_project_workflow_graph_full_size: Pełny rozmiar
+  label_project_workflow_graph_fit: Dopasuj do strony
+  text_project_workflow_graph_needs_script: Diagram wymaga JavaScriptu. Tabela poniżej to cały przepływ pracy.

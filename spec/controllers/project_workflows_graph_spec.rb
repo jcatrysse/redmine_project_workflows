@@ -62,11 +62,16 @@ describe ProjectWorkflowsController, type: :controller do
     MemberRole.joins(:member).where(members: { project_id: project.id }, role_id: other_role.id).destroy_all
   end
 
-  # The plugin's own <svg>, cut out of the page. Redmine's layout renders its
-  # icon sprite into the same response, so every assertion about "the drawing"
-  # has to be scoped or it is an assertion about core's chrome.
-  def graph_svg
-    response.body[%r{<svg[^>]*class="project-workflow-graph-svg".*?</svg>}m]
+  # What the page hands the browser to draw (UX-25): since the drawing moved to
+  # ELK, the <svg> is built in the browser from this data, and what it looks
+  # like is dev/check-graph-js.mjs's to assert. Nil when the page draws nothing.
+  def graph_data
+    figure = css_select('div.project-workflow-graph[data-project-workflow-graph]').first
+    figure && JSON.parse(figure['data-project-workflow-graph'])
+  end
+
+  def graph_scripts?
+    response.body.include?('elk.bundled') && response.body.include?('project_workflow_graph')
   end
 
   def log_in(user_id, *permissions)
@@ -161,7 +166,8 @@ describe ProjectWorkflowsController, type: :controller do
       get :graph, params: graph_params
 
       expect(response).to have_http_status(:ok)
-      expect(graph_svg).to be_present
+      expect(graph_data).to be_present
+      expect(graph_scripts?).to be(true)
     end
 
     it 'says why it is not drawn above the ceiling, and still lists the workflow' do
@@ -174,7 +180,9 @@ describe ProjectWorkflowsController, type: :controller do
       get :graph, params: graph_params
 
       expect(response).to have_http_status(:ok)
-      expect(graph_svg).to be_nil
+      expect(graph_data).to be_nil
+      # Nothing to lay out, so the 1.6 MB engine is not loaded either.
+      expect(graph_scripts?).to be(false)
       expect(response.body).to include(ERB::Util.html_escape(
                                          I18n.t(:text_project_workflow_graph_too_large, count: 3, ceiling: 1)
                                        ))
@@ -197,7 +205,7 @@ describe ProjectWorkflowsController, type: :controller do
       get :graph, params: graph_params
 
       expect(assigns(:graph).edges.size).to eq(3)
-      expect(graph_svg).to be_present
+      expect(graph_data).to be_present
     end
 
     it 'draws anything at all with the ceiling set to 0' do
@@ -207,7 +215,7 @@ describe ProjectWorkflowsController, type: :controller do
 
       get :graph, params: graph_params
 
-      expect(graph_svg).to be_present
+      expect(graph_data).to be_present
     end
   end
 
@@ -313,7 +321,7 @@ describe ProjectWorkflowsController, type: :controller do
 
       get :graph, params: graph_params
 
-      expect(graph_svg).to include("##{doomed.id}")
+      expect(graph_data['nodes'].flat_map { |node| node['lines'] }).to include("##{doomed.id}")
     end
 
     it 'offers a role that has no member here but already holds a scope' do
@@ -372,7 +380,7 @@ describe ProjectWorkflowsController, type: :controller do
       expect(response.body).to include('<details class="project-workflow-graph-disclosure">')
       expect(response.body).to include(ERB::Util.html_escape(I18n.t(:label_project_workflow_graph_show_anyway)))
       # Folded away, not deleted: the reader who wants it is one click from it.
-      expect(graph_svg).not_to be_nil
+      expect(css_select('details.project-workflow-graph-disclosure div.project-workflow-graph')).not_to be_empty
     end
 
     it 'draws a staged workflow without folding it away' do
@@ -385,7 +393,7 @@ describe ProjectWorkflowsController, type: :controller do
       expect(assigns(:graph)).not_to be_dense
       expect(response.body).not_to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_graph_dense)))
       expect(response.body).not_to include('<details class="project-workflow-graph-disclosure">')
-      expect(graph_svg).not_to be_nil
+      expect(graph_data).not_to be_nil
     end
 
     # The legend used to name a dashed arrow whether or not the drawing held
@@ -405,15 +413,16 @@ describe ProjectWorkflowsController, type: :controller do
 
     # Colour, added on Jan's word on 2026-08-29, is a *second* signal: the line
     # style still distinguishes the three kinds and the legend still names each
-    # of them in words. These examples pin the half that is easy to lose --
-    # that an ordinary arrow is left to inherit the theme's own colour, so a
-    # theme still owns most of the drawing, and that an arrowhead is the colour
-    # of the line it ends.
+    # of them in words. Since UX-25 the <svg> is drawn in the browser, so these
+    # pin what the page hands it -- the kind of each arrow and the stroke and
+    # dash of each kind -- and dev/check-graph-js.mjs pins that the script
+    # draws an ordinary arrow in the theme colour and gives each colour an
+    # arrowhead of its own.
     describe 'the accents on the arrows' do
       let(:helper_module) { ProjectWorkflowGraphsHelper }
 
-      def paths
-        graph_svg.scan(/<path[^>]*class="project-workflow-graph-edge[^"]*"/m)
+      def kinds
+        graph_data['edges'].map { |edge| edge['kind'] }
       end
 
       it 'leaves an ordinary arrow to inherit the theme colour' do
@@ -421,10 +430,8 @@ describe ProjectWorkflowsController, type: :controller do
 
         get :graph, params: graph_params
 
-        ordinary = paths.reject { |p| p.include?('stroke-dasharray') }
-        expect(ordinary).not_to be_empty
-        expect(ordinary).to all(satisfy { |path| path.exclude?('stroke="#') })
-        expect(graph_svg).to include('stroke="currentColor"')
+        expect(kinds).to include('solid')
+        expect(graph_data['styles']).not_to have_key('solid')
       end
 
       it 'accents an arrow only the author or the assignee may make' do
@@ -434,10 +441,9 @@ describe ProjectWorkflowsController, type: :controller do
 
         get :graph, params: graph_params
 
-        dashed = paths.select { |p| p.include?('stroke-dasharray="5 3"') }
-        expect(dashed).not_to be_empty
-        expect(dashed).to all(include(%(stroke="#{helper_module::CONDITIONAL_STROKE}")))
-        expect(dashed).to all(include('project-workflow-graph-arrow-conditional'))
+        expect(kinds).to include('conditional')
+        expect(graph_data['styles']['conditional'])
+          .to eq('stroke' => helper_module::CONDITIONAL_STROKE, 'dash' => '5 3')
       end
 
       it "accents Redmine's own fallback differently again" do
@@ -445,27 +451,8 @@ describe ProjectWorkflowsController, type: :controller do
 
         get :graph, params: graph_params
 
-        dotted = paths.select { |p| p.include?('stroke-dasharray="2 3"') }
-        expect(dotted).not_to be_empty
-        expect(dotted).to all(include(%(stroke="#{helper_module::FALLBACK_STROKE}")))
-        expect(dotted).to all(include('project-workflow-graph-arrow-fallback'))
-      end
-
-      # One marker served every arrow while every arrow was the same colour. It
-      # cannot now: an arrowhead that stayed the text colour on a coloured line
-      # is the kind of thing nobody notices until it is in a screenshot.
-      it 'gives each colour an arrowhead of its own' do
-        transition(new_status, assigned)
-
-        get :graph, params: graph_params
-
-        %w[project-workflow-graph-arrow
-           project-workflow-graph-arrow-conditional
-           project-workflow-graph-arrow-fallback].each do |id|
-          expect(graph_svg).to include(%(<marker id="#{id}"))
-        end
-        expect(graph_svg).to include(%(fill="#{helper_module::CONDITIONAL_STROKE}"))
-        expect(graph_svg).to include(%(fill="#{helper_module::FALLBACK_STROKE}"))
+        expect(kinds).to include('fallback')
+        expect(graph_data['styles']['fallback']).to eq('stroke' => helper_module::FALLBACK_STROKE, 'dash' => '2 3')
       end
 
       # The legend gained a picture of each line it describes. It is decorative:
@@ -519,10 +506,8 @@ describe ProjectWorkflowsController, type: :controller do
       # layout is full of <path> elements from its icon sprite; and then to
       # +marker-end+, because the <marker> defining the arrowhead is itself a
       # <path> and lives in <defs> whether anything uses it or not.
-      drawing = graph_svg
-      expect(drawing.scan('<rect ').size).to eq(2)
-      expect(drawing.scan('marker-end=').size).to eq(1)
-      expect(drawing).to include('stroke-dasharray="2 3"')
+      expect(graph_data['nodes'].size).to eq(2)
+      expect(graph_data['edges'].map { |edge| edge['kind'] }).to eq(['fallback'])
       expect(response.body)
         .to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_graph_legend_fallback)))
     end
@@ -573,22 +558,6 @@ describe ProjectWorkflowsController, type: :controller do
       expect(response.body).not_to include(ERB::Util.html_escape(I18n.t(:label_project_workflow_graph_diagnostics)))
     end
 
-    it 'renders a viewBox that contains every path it drew' do
-      # The clipping regression, asserted on the real page rather than only on
-      # the layout: a viewBox is an attribute nothing validates, and an arc
-      # outside it disappears with no error.
-      transition(0, new_status)
-      transition(new_status, assigned)
-      transition(assigned, new_status)
-
-      get :graph, params: graph_params
-
-      view_box = response.body[/viewBox="([^"]+)"/, 1].split.map(&:to_i)
-      points = response.body.scan(/ d="M ([^"]+)"/).flatten.join(' ').scan(/-?\d+/).map(&:to_i)
-      expect(points.each_slice(2).map(&:first).max).to be <= view_box[2]
-      expect(points.each_slice(2).map(&:last).max).to be <= view_box[3]
-    end
-
     it 'names the statuses no role can reach and the ones with no way out' do
       transition(0, new_status)
       transition(new_status, closed)
@@ -605,17 +574,6 @@ describe ProjectWorkflowsController, type: :controller do
 
       expect(response.body).to include('project-workflow-graph-transitions')
       expect(response.body).to include(ERB::Util.html_escape(I18n.t(:label_project_workflow_graph_table)))
-    end
-
-    it 'puts no script, no style and no foreignObject inside the drawing' do
-      transition(new_status, assigned)
-
-      get :graph, params: graph_params
-
-      svg = graph_svg
-      expect(svg).not_to include('<script')
-      expect(svg).not_to include('<style')
-      expect(svg).not_to include('<foreignObject')
     end
 
     it 'escapes a status name into the drawing rather than letting it be markup' do
@@ -671,7 +629,7 @@ describe ProjectWorkflowsController, type: :controller do
     before { log_in(2, :view_project_workflow_rules) }
 
     def aria_label
-      graph_svg[/aria-label="([^"]*)"/, 1]
+      ERB::Util.html_escape(graph_data['aria'])
     end
 
     it 'counts statuses and configured transitions, and neither pseudo-node' do

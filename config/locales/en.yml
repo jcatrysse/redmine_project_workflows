@@ -145,7 +145,7 @@ en:
   text_project_workflow_graph_legend_solid: A solid arrow is a change anyone holding the role may make.
   text_project_workflow_graph_legend_dashed: A dashed arrow is a change only the author or the assignee may make.
   text_project_workflow_graph_legend_fallback: 'A dotted arrow is Redmine''s own fallback rather than a rule: no rule says which status a new issue starts in, so Redmine starts it on the tracker''s default status.'
-  text_project_workflow_graph_legend_band: Statuses below the dotted line cannot be reached from a new issue.
+  text_project_workflow_graph_legend_band: A dashed box is a status that cannot be reached from a new issue.
   label_project_workflow_diagnostics: 'Project workflow diagnostics'
   label_project_workflow_diagnostics_compatibility: 'This Redmine'
   label_project_workflow_diagnostics_host: 'Running'
@@ -207,3 +207,8 @@ en:
   label_project_workflow_rule_count:
     one: "%{count} rule"
     other: "%{count} rules"
+  text_project_workflow_graph_legend_both: A line with an arrowhead at each end is a change allowed in both directions.
+  text_project_workflow_graph_scaled: The drawing is scaled down to fit the page.
+  label_project_workflow_graph_full_size: Full size
+  label_project_workflow_graph_fit: Fit to page
+  text_project_workflow_graph_needs_script: The drawing needs JavaScript. The table below is the whole workflow.

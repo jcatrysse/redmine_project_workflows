@@ -33,7 +33,9 @@ cover.
 - An **inventory** answering which projects have taken a workflow over, and a
   **comparison** screen showing exactly how one differs from the generic workflow.
 - A **workflow diagram** — boxes and arrows — for any tracker and role, with the
-  unreachable statuses and the dead ends named rather than just drawn.
+  unreachable statuses and the dead ends named rather than just drawn. Laid out
+  in the browser by ELK, shipped with the plugin (no CDN); without JavaScript the
+  table under it shows the same workflow.
 
   ![The workflow diagram](docs/images/workflow-diagram.png)
 
@@ -179,3 +181,8 @@ start with [`CLAUDE.md`](CLAUDE.md) and [`docs/STATE.md`](docs/STATE.md).
 ## Licence
 
 GPL-3.0. See [LICENSE](LICENSE).
+
+NOTICE: the workflow diagram is laid out by [ELK](https://github.com/kieler/elkjs)
+(`elkjs` 0.12.2, `assets/javascripts/elk.bundled.js`, unmodified), which is
+licensed EPL-2.0 OR GPL-3.0-or-later and is used here under GPL-3.0-or-later.
+Its licence text is in [`assets/javascripts/elk.LICENSE.md`](assets/javascripts/elk.LICENSE.md).

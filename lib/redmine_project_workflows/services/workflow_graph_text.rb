@@ -11,7 +11,8 @@ module RedmineProjectWorkflows
     # is. The estimate is deliberately generous, so that a wrong guess overflows
     # into the gap between two boxes rather than into the next box.
     #
-    # A class of its own because WorkflowGraphLayout crossed Metrics/ClassLength
+    # A class of its own because the WP9 layout (since replaced by ELK, UX-25)
+    # crossed Metrics/ClassLength
     # -- relaxed to 200 in .rubocop.yml with a stated rationale, so crossing it
     # is a signal to extract -- and because "how a name is shortened" is a
     # decision worth being able to change, and to test, without a graph.

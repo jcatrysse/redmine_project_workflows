@@ -1,0 +1,123 @@
+{
+  "nodes": [
+    {
+      "id": "s0",
+      "lines": [
+        "New issue"
+      ],
+      "title": "New issue",
+      "entry": true,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s1",
+      "lines": [
+        "New"
+      ],
+      "title": "New",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s2",
+      "lines": [
+        "Assigned"
+      ],
+      "title": "Assigned",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s3",
+      "lines": [
+        "Resolved"
+      ],
+      "title": "Resolved",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s5",
+      "lines": [
+        "Closed"
+      ],
+      "title": "Closed",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s6",
+      "lines": [
+        "Orphan"
+      ],
+      "title": "Orphan",
+      "entry": false,
+      "outside": true,
+      "w": 132,
+      "h": 44
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "s0",
+      "target": "s1",
+      "kind": "fallback",
+      "both": false,
+      "title": "New issue → New"
+    },
+    {
+      "id": "e1",
+      "source": "s1",
+      "target": "s2",
+      "kind": "solid",
+      "both": true,
+      "title": "New → Assigned — Anyone with this role / Assigned → New — Anyone with this role"
+    },
+    {
+      "id": "e2",
+      "source": "s2",
+      "target": "s3",
+      "kind": "conditional",
+      "both": false,
+      "title": "Assigned → Resolved — Only when the user is the author"
+    },
+    {
+      "id": "e3",
+      "source": "s3",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Resolved → Closed — Anyone with this role"
+    },
+    {
+      "id": "e4",
+      "source": "s6",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Orphan → Closed — Anyone with this role"
+    }
+  ],
+  "styles": {
+    "conditional": {
+      "stroke": "#2E86C1",
+      "dash": "5 3"
+    },
+    "fallback": {
+      "stroke": "#C0651A",
+      "dash": "2 3"
+    }
+  },
+  "aria": "Diagram of this workflow: 5 statuses and 5 transitions. The same information is in the table below. One further arrow is Redmine's own fallback rather than a configured transition: it is where a new issue starts."
+}

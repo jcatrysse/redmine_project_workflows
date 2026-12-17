@@ -101,31 +101,19 @@ describe ProjectWorkflowsController, type: :controller do
       expect(response.body).to include(ERB::Util.html_escape(StatusNameEscapingHelpers::SCRIPT_PAYLOAD))
     end
 
-    # The three places inside the SVG that carry a name, each asserted as text
-    # rather than as markup. `<title>` is the tooltip, `<tspan>` the label drawn
-    # in the box, and `aria-label` what a screen reader is given.
-    it 'keeps it out of the SVG document as markup' do
+    # Since UX-25 the SVG is drawn in the browser, from a JSON attribute. The
+    # attribute is where a name now travels on the page: it must arrive there
+    # as data, whole, inside one attribute value -- and dev/check-graph-js.mjs
+    # asserts that the script escapes it again into the <title>, the <tspan>
+    # and the aria-label it draws.
+    it 'carries it to the drawing as data inside one attribute' do
       get :graph, params: graph_params
 
-      # The drawing's own <svg>, named by its class: on 6.0 and later the page
-      # layout is full of sprite icons that are <svg> elements too, and the
-      # first one on the page is one of those. An assertion scoped to the page
-      # rather than to the element is the near-miss this repository keeps
-      # meeting.
-      document = response.body[%r{<svg[^>]*project-workflow-graph-svg.*?</svg>}m]
-      expect(document).not_to be_nil, 'the drawing did not render'
-
-      svg = Nokogiri::XML(document)
-      # Well-formedness *is* the assertion: an unescaped `<` in a status name
-      # opens a tag inside the drawing, and a parser is what notices.
-      expect(svg.errors).to be_empty, "the drawing is not well-formed XML: #{svg.errors.first}"
-      expect(svg.css('script')).to be_empty
-      # The name reached the drawing -- as text in a title, a tspan, or both --
-      # so the two assertions above are about a document that carries it. The
-      # label in the box is truncated to fit, which is why only the title is
-      # asserted whole.
-      expect(svg.css('title').map(&:text).join(' '))
-        .to include(StatusNameEscapingHelpers::SCRIPT_PAYLOAD)
+      figure = css_select('div.project-workflow-graph[data-project-workflow-graph]').first
+      expect(figure).not_to be_nil, 'the drawing did not render'
+      data = JSON.parse(figure['data-project-workflow-graph'])
+      expect(data['nodes'].map { |node| node['title'] }).to include(StatusNameEscapingHelpers::SCRIPT_PAYLOAD)
+      expect(response.body).not_to include(StatusNameEscapingHelpers::SCRIPT_PAYLOAD)
     end
 
     it 'escapes it in the table beneath the drawing' do

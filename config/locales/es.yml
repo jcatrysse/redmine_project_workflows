@@ -145,7 +145,7 @@ es:
   text_project_workflow_graph_legend_solid: Una flecha continua es un cambio que puede hacer cualquiera que tenga el perfil.
   text_project_workflow_graph_legend_dashed: Una flecha discontinua es un cambio que solo puede hacer el autor o el asignado.
   text_project_workflow_graph_legend_fallback: 'Una flecha punteada es el recurso propio de Redmine y no una regla: ninguna regla indica con qué estado empieza una petición nueva, así que Redmine la crea con el estado predeterminado del tipo de petición.'
-  text_project_workflow_graph_legend_band: Los estados por debajo de la línea de puntos no se pueden alcanzar desde una petición nueva.
+  text_project_workflow_graph_legend_band: Un recuadro discontinuo es un estado que no se puede alcanzar desde una petición nueva.
   label_project_workflow_diagnostics: 'Diagnóstico de los flujos de trabajo de proyecto'
   label_project_workflow_diagnostics_compatibility: 'Este Redmine'
   label_project_workflow_diagnostics_host: 'Instalado'
@@ -207,3 +207,8 @@ es:
   label_project_workflow_rule_count:
     one: "%{count} regla"
     other: "%{count} reglas"
+  text_project_workflow_graph_legend_both: Una línea con una punta de flecha en cada extremo es un cambio permitido en ambos sentidos.
+  text_project_workflow_graph_scaled: El diagrama está reducido para que quepa en la página.
+  label_project_workflow_graph_full_size: Tamaño real
+  label_project_workflow_graph_fit: Ajustar a la página
+  text_project_workflow_graph_needs_script: El diagrama necesita JavaScript. La tabla de abajo es el flujo de trabajo completo.

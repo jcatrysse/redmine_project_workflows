@@ -145,7 +145,7 @@ de:
   text_project_workflow_graph_legend_solid: Ein durchgezogener Pfeil ist eine Änderung, die jeder mit dieser Rolle vornehmen darf.
   text_project_workflow_graph_legend_dashed: Ein gestrichelter Pfeil ist eine Änderung, die nur der Autor oder der Bearbeiter vornehmen darf.
   text_project_workflow_graph_legend_fallback: 'Ein gepunkteter Pfeil ist Redmines eigener Rückfall und keine Regel: keine Regel sagt, mit welchem Status ein neues Ticket beginnt, daher legt Redmine es mit dem Standardstatus des Trackers an.'
-  text_project_workflow_graph_legend_band: Status unterhalb der gepunkteten Linie sind von einem neuen Ticket aus nicht erreichbar.
+  text_project_workflow_graph_legend_band: Ein gestrichelter Rahmen ist ein Status, der von einem neuen Ticket aus nicht erreichbar ist.
   label_project_workflow_diagnostics: 'Diagnose der Projekt-Workflows'
   label_project_workflow_diagnostics_compatibility: 'Dieses Redmine'
   label_project_workflow_diagnostics_host: 'Installiert'
@@ -207,3 +207,8 @@ de:
   label_project_workflow_rule_count:
     one: "%{count} Regel"
     other: "%{count} Regeln"
+  text_project_workflow_graph_legend_both: Eine Linie mit einer Pfeilspitze an jedem Ende ist eine Änderung, die in beide Richtungen erlaubt ist.
+  text_project_workflow_graph_scaled: Das Diagramm ist verkleinert, damit es auf die Seite passt.
+  label_project_workflow_graph_full_size: Volle Größe
+  label_project_workflow_graph_fit: An Seite anpassen
+  text_project_workflow_graph_needs_script: Das Diagramm braucht JavaScript. Die Tabelle unten ist der ganze Workflow.

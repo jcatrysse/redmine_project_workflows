@@ -1,0 +1,26 @@
+<%#
+  The drawing itself (UX-25, Jan's decision of 2026-12-16): the data the server
+  built, for project_workflow_graph.js to lay out with ELK and draw as inline
+  SVG. Until then -- and for good without JavaScript -- the canvas holds a
+  sentence pointing at the table below, which is the whole workflow and the
+  drawing's readable twin.
+
+  The JSON is an attribute value, so Rails escapes it; the script escapes every
+  word again before it reaches the SVG, because status names are user input.
+
+  The size toggle and the sentence beside it stay hidden until the script knows
+  the drawing is wider than the page; a drawing that fits needs neither.
+
+  Locals: drawing.
+%>
+<div class="project-workflow-graph" data-project-workflow-graph="<%= project_workflow_graph_data(drawing).to_json %>">
+  <p class="project-workflow-graph-tools">
+    <em class="project-workflow-graph-scaled" style="display: none;"><%= l(:text_project_workflow_graph_scaled) %></em>
+    <a href="#" class="project-workflow-graph-size" role="button" aria-pressed="false" style="display: none;"
+       data-full="<%= l(:label_project_workflow_graph_full_size) %>"
+       data-fit="<%= l(:label_project_workflow_graph_fit) %>"><%= l(:label_project_workflow_graph_full_size) %></a>
+  </p>
+  <div class="autoscroll project-workflow-graph-canvas">
+    <p class="nodata"><%= l(:text_project_workflow_graph_needs_script) %></p>
+  </div>
+</div>

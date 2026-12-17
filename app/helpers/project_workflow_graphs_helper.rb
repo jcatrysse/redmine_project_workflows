@@ -67,10 +67,36 @@ module ProjectWorkflowGraphsHelper
     end
   end
 
-  def project_workflow_graph_layout(graph)
-    RedmineProjectWorkflows::Services::WorkflowGraphLayout.new(
+  # What to draw (UX-25): the boxes and the arrows, two-way pairs merged.
+  # Where they go is ELK's, in the browser -- see project_workflow_graph.js.
+  def project_workflow_graph_drawing(graph)
+    RedmineProjectWorkflows::Services::WorkflowGraphDrawing.new(
       graph, labels: project_workflow_graph_labels(graph)
     ).result
+  end
+
+  # The drawing as the JSON the browser lays out, with every word it shows
+  # already in the reader's language. The script escapes all of it.
+  def project_workflow_graph_data(drawing)
+    {
+      nodes: drawing.nodes.map { |placed| project_workflow_graph_node_data(placed) },
+      edges: drawing.edges.each_with_index.map do |drawn, index|
+        titles = [drawn.edge, drawn.back_edge].compact.map { |edge| project_workflow_graph_edge_title(edge) }
+        { id: "e#{index}", source: drawn.source, target: drawn.target, kind: drawn.kind, both: drawn.both?,
+          title: titles.join(' / ') }
+      end,
+      styles: { conditional: { stroke: CONDITIONAL_STROKE, dash: '5 3' },
+                fallback: { stroke: FALLBACK_STROKE, dash: '2 3' } },
+      aria: project_workflow_graph_aria_label(drawing)
+    }
+  end
+
+  def project_workflow_graph_node_data(placed)
+    node = placed.node
+    { id: placed.id, lines: placed.lines, title: project_workflow_status_label(node.status, node.status_id),
+      entry: node.entry?, outside: placed.outside,
+      w: RedmineProjectWorkflows::Services::WorkflowGraphDrawing::NODE_WIDTH,
+      h: RedmineProjectWorkflows::Services::WorkflowGraphDrawing::NODE_HEIGHT }
   end
 
   # One arrow, in a sentence: where it goes, what it requires, and which of the
@@ -86,14 +112,6 @@ module ProjectWorkflowGraphsHelper
     roles = Array(edge.roles).map(&:name).join(', ')
     parts << "#{l(:label_role_plural)}: #{roles}" if roles.present?
     parts.compact_blank.join(' — ')
-  end
-
-  # The baseline of each line of a node's label, so that one line sits on the
-  # middle of the box and two straddle it.
-  def project_workflow_graph_text_ys(placed)
-    step = RedmineProjectWorkflows::Services::WorkflowGraphLayout::LINE_HEIGHT
-    first = placed.center_y - (((placed.lines.size - 1) * step) / 2) + 4
-    placed.lines.each_index.map { |index| first + (index * step) }
   end
 
   # What a screen reader is told before it reaches the table. Deliberately short:
@@ -121,57 +139,17 @@ module ProjectWorkflowGraphsHelper
   # The count is interpolated as +statuses+ and not as +count+: +count+ makes
   # I18n look for one/other subkeys under the key, and a plain string then
   # answers "translation missing" in every language.
-  def project_workflow_graph_aria_label(layout)
+  #
+  # Counted off the drawing's data, where a two-way pair is one line: the count
+  # is of moves, so such a line counts twice.
+  def project_workflow_graph_aria_label(drawing)
+    moves = drawing.edges.reject { |drawn| drawn.kind == :fallback }.sum { |drawn| drawn.both? ? 2 : 1 }
     label = l(:text_project_workflow_graph_aria,
-              statuses: layout.nodes.count { |placed| !placed.node.entry? },
-              transitions: layout.edges.count { |routed| !routed.fallback })
-    return label unless layout.edges.any?(&:fallback)
+              statuses: drawing.nodes.count { |placed| !placed.node.entry? },
+              transitions: moves)
+    return label unless drawing.edges.any? { |drawn| drawn.kind == :fallback }
 
     "#{label} #{l(:text_project_workflow_graph_aria_fallback)}"
-  end
-
-  # The stroke pattern for one arrow, as an attribute or as nothing at all.
-  # Built here rather than inline in the partial so that the only +html_safe+ in
-  # the drawing stays a literal constant -- the document is assembled from
-  # user-supplied status names, and a template that reaches for +html_safe+ per
-  # branch is where that stops being obviously true.
-  #
-  # Dotted for core's fallback, dashed for a rule only the author or the assignee
-  # may use, nothing for a move anyone holding the role may make.
-  def project_workflow_graph_dash(routed)
-    return 'stroke-dasharray="2 3"'.html_safe if routed.fallback
-    return 'stroke-dasharray="5 3"'.html_safe if routed.conditional
-
-    ''.html_safe
-  end
-
-  # The accent for one arrow, and nil for an ordinary one -- which keeps
-  # `currentColor` from the group it is in, so a theme still owns most of the
-  # drawing. See the note at the top of this file for why these two values.
-  def project_workflow_graph_stroke(routed)
-    return FALLBACK_STROKE if routed.fallback
-    return CONDITIONAL_STROKE if routed.conditional
-
-    nil
-  end
-
-  # Each arrow needs an arrowhead of its own colour. One marker served every
-  # arrow while every arrow was the same colour; it cannot now, and
-  # `context-stroke` -- the keyword that would let one marker follow its line --
-  # is not safe on every browser the supported Redmine versions run on.
-  def project_workflow_graph_marker(routed)
-    return 'project-workflow-graph-arrow-fallback' if routed.fallback
-    return 'project-workflow-graph-arrow-conditional' if routed.conditional
-
-    'project-workflow-graph-arrow'
-  end
-
-  # The three arrowhead markers, as [id, fill]. `currentColor` for the ordinary
-  # one, so it follows the theme exactly as its lines do.
-  def project_workflow_graph_markers
-    [%w[project-workflow-graph-arrow currentColor],
-     ['project-workflow-graph-arrow-conditional', CONDITIONAL_STROKE],
-     ['project-workflow-graph-arrow-fallback', FALLBACK_STROKE]]
   end
 
   # A small picture of the thing each legend line is about: the same line style,
@@ -186,20 +164,22 @@ module ProjectWorkflowGraphsHelper
 
     stroke = { dashed: CONDITIONAL_STROKE, fallback: FALLBACK_STROKE }.fetch(kind, 'currentColor')
     dash = { dashed: '5 3', fallback: '2 3' }[kind]
+    start = kind == :both ? 10 : 1
+    heads = [tag.path(d: 'M 23 2 L 32 6 L 23 10 z', fill: stroke)]
+    heads << tag.path(d: 'M 10 2 L 1 6 L 10 10 z', fill: stroke) if kind == :both
     project_workflow_graph_sample_svg do
-      safe_join([tag.line(x1: 1, y1: 6, x2: 23, y2: 6, stroke: stroke, 'stroke-width': 1.5,
-                          'stroke-dasharray': dash),
-                 tag.path(d: 'M 23 2 L 32 6 L 23 10 z', fill: stroke)])
+      safe_join([tag.line(x1: start, y1: 6, x2: 23, y2: 6, stroke: stroke, 'stroke-width': 1.5,
+                          'stroke-dasharray': dash)] + heads)
     end
   end
 
-  # The band's line rather than a box: what the legend line is about is the
-  # separator, and the statuses under it are dashed because they are outside the
-  # flow rather than because of anything the separator does.
+  # A dashed box, which is how the drawing shows a status a new issue cannot
+  # reach (UX-25: there is no band below the drawing any more, so no line that
+  # an arrow can cross -- UX-16).
   def project_workflow_graph_band_sample
     project_workflow_graph_sample_svg do
-      tag.line(x1: 1, y1: 6, x2: 32, y2: 6, stroke: 'currentColor', 'stroke-width': 1,
-               'stroke-dasharray': '2 4', opacity: 0.5)
+      tag.rect(x: 1, y: 1, width: 31, height: 10, rx: 2, fill: 'none', stroke: 'currentColor',
+               'stroke-width': 1, 'stroke-dasharray': '5 3')
     end
   end
   private :project_workflow_graph_band_sample
@@ -215,13 +195,14 @@ module ProjectWorkflowGraphsHelper
   # instructions for a thing that is not there, and the third kind -- core's own
   # fallback (finding F01) -- has to be explained wherever it appears, including
   # on a workflow that holds no rule at all and therefore skips the diagnostics.
-  def project_workflow_graph_legend(layout)
+  def project_workflow_graph_legend(drawing)
+    kinds = drawing.edges.to_set(&:kind)
     [
-      [layout.edges.any? { |routed| !routed.conditional && !routed.fallback },
-       :solid, :text_project_workflow_graph_legend_solid],
-      [layout.edges.any?(&:conditional), :dashed, :text_project_workflow_graph_legend_dashed],
-      [layout.edges.any?(&:fallback), :fallback, :text_project_workflow_graph_legend_fallback],
-      [!layout.band_top.nil?, :band, :text_project_workflow_graph_legend_band]
+      [kinds.include?(:solid), :solid, :text_project_workflow_graph_legend_solid],
+      [kinds.include?(:conditional), :dashed, :text_project_workflow_graph_legend_dashed],
+      [kinds.include?(:fallback), :fallback, :text_project_workflow_graph_legend_fallback],
+      [drawing.edges.any?(&:both?), :both, :text_project_workflow_graph_legend_both],
+      [drawing.outside_nodes.any?, :band, :text_project_workflow_graph_legend_band]
     ].filter_map { |applies, kind, key| LegendEntry.new(kind, l(key)) if applies }
   end
 
@@ -234,10 +215,10 @@ module ProjectWorkflowGraphsHelper
   # used by the selected roles" says nothing the one sentence above the drawing
   # has not already said, while burying it (decided autonomously, 2026-08-28;
   # reversible by deleting this guard).
-  def project_workflow_graph_diagnostics(graph, layout)
+  def project_workflow_graph_diagnostics(graph, drawing)
     return [] if graph.empty_workflow?
 
-    unreachable = layout.band_nodes.map(&:node).select(&:mentioned)
+    unreachable = drawing.outside_nodes.map(&:node).select(&:mentioned)
     [
       [l(:label_project_workflow_graph_unreachable), unreachable],
       [l(:label_project_workflow_graph_dead_end), graph.dead_end_nodes],

@@ -145,7 +145,7 @@ fr:
   text_project_workflow_graph_legend_solid: Une flèche continue est un changement que peut faire toute personne ayant le rôle.
   text_project_workflow_graph_legend_dashed: Une flèche en pointillés est un changement que seuls l'auteur ou l'assigné peuvent faire.
   text_project_workflow_graph_legend_fallback: 'Une flèche pointillée est le repli propre à Redmine et non une règle : aucune règle n''indique avec quel statut une nouvelle demande commence, Redmine la crée donc avec le statut par défaut du tracker.'
-  text_project_workflow_graph_legend_band: Les statuts situés sous la ligne pointillée sont inaccessibles depuis une nouvelle demande.
+  text_project_workflow_graph_legend_band: Un cadre en pointillés est un statut inaccessible depuis une nouvelle demande.
   label_project_workflow_diagnostics: 'Diagnostic des workflows de projet'
   label_project_workflow_diagnostics_compatibility: 'Ce Redmine'
   label_project_workflow_diagnostics_host: 'Version installée'
@@ -207,3 +207,8 @@ fr:
   label_project_workflow_rule_count:
     one: "%{count} règle"
     other: "%{count} règles"
+  text_project_workflow_graph_legend_both: Une ligne avec une pointe de flèche à chaque bout est un changement permis dans les deux sens.
+  text_project_workflow_graph_scaled: Le diagramme est réduit pour tenir dans la page.
+  label_project_workflow_graph_full_size: Taille réelle
+  label_project_workflow_graph_fit: Ajuster à la page
+  text_project_workflow_graph_needs_script: Le diagramme a besoin de JavaScript. Le tableau ci-dessous est le workflow complet.

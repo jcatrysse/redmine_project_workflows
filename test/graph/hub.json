@@ -1,0 +1,344 @@
+{
+  "nodes": [
+    {
+      "id": "s0",
+      "lines": [
+        "New issue"
+      ],
+      "title": "New issue",
+      "entry": true,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s1",
+      "lines": [
+        "New"
+      ],
+      "title": "New",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s5",
+      "lines": [
+        "Closed"
+      ],
+      "title": "Closed",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s7",
+      "lines": [
+        "In Review"
+      ],
+      "title": "In Review",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s8",
+      "lines": [
+        "Active"
+      ],
+      "title": "Active",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s9",
+      "lines": [
+        "Assigned"
+      ],
+      "title": "Assigned",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s10",
+      "lines": [
+        "Reopened"
+      ],
+      "title": "Reopened",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s11",
+      "lines": [
+        "Side 1"
+      ],
+      "title": "Side 1",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s12",
+      "lines": [
+        "Side 2"
+      ],
+      "title": "Side 2",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s13",
+      "lines": [
+        "Side 3"
+      ],
+      "title": "Side 3",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s14",
+      "lines": [
+        "Side 4"
+      ],
+      "title": "Side 4",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s15",
+      "lines": [
+        "Side 5"
+      ],
+      "title": "Side 5",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    },
+    {
+      "id": "s16",
+      "lines": [
+        "Side 6"
+      ],
+      "title": "Side 6",
+      "entry": false,
+      "outside": false,
+      "w": 132,
+      "h": 44
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "s0",
+      "target": "s1",
+      "kind": "solid",
+      "both": false,
+      "title": "New issue → New — Anyone with this role"
+    },
+    {
+      "id": "e1",
+      "source": "s1",
+      "target": "s7",
+      "kind": "solid",
+      "both": false,
+      "title": "New → In Review — Anyone with this role"
+    },
+    {
+      "id": "e2",
+      "source": "s1",
+      "target": "s8",
+      "kind": "solid",
+      "both": false,
+      "title": "New → Active — Anyone with this role"
+    },
+    {
+      "id": "e3",
+      "source": "s5",
+      "target": "s10",
+      "kind": "solid",
+      "both": true,
+      "title": "Closed → Reopened — Anyone with this role / Reopened → Closed — Anyone with this role"
+    },
+    {
+      "id": "e4",
+      "source": "s7",
+      "target": "s8",
+      "kind": "solid",
+      "both": false,
+      "title": "In Review → Active — Anyone with this role"
+    },
+    {
+      "id": "e5",
+      "source": "s7",
+      "target": "s11",
+      "kind": "solid",
+      "both": false,
+      "title": "In Review → Side 1 — Anyone with this role"
+    },
+    {
+      "id": "e6",
+      "source": "s7",
+      "target": "s12",
+      "kind": "solid",
+      "both": false,
+      "title": "In Review → Side 2 — Anyone with this role"
+    },
+    {
+      "id": "e7",
+      "source": "s8",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Active → Closed — Anyone with this role"
+    },
+    {
+      "id": "e8",
+      "source": "s8",
+      "target": "s9",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Assigned — Anyone with this role / Assigned → Active — Anyone with this role"
+    },
+    {
+      "id": "e9",
+      "source": "s8",
+      "target": "s11",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Side 1 — Anyone with this role / Side 1 → Active — Anyone with this role"
+    },
+    {
+      "id": "e10",
+      "source": "s8",
+      "target": "s12",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Side 2 — Anyone with this role / Side 2 → Active — Anyone with this role"
+    },
+    {
+      "id": "e11",
+      "source": "s8",
+      "target": "s13",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Side 3 — Anyone with this role / Side 3 → Active — Anyone with this role"
+    },
+    {
+      "id": "e12",
+      "source": "s8",
+      "target": "s14",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Side 4 — Anyone with this role / Side 4 → Active — Anyone with this role"
+    },
+    {
+      "id": "e13",
+      "source": "s8",
+      "target": "s15",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Side 5 — Anyone with this role / Side 5 → Active — Anyone with this role"
+    },
+    {
+      "id": "e14",
+      "source": "s8",
+      "target": "s16",
+      "kind": "solid",
+      "both": true,
+      "title": "Active → Side 6 — Anyone with this role / Side 6 → Active — Anyone with this role"
+    },
+    {
+      "id": "e15",
+      "source": "s9",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Assigned → Closed — Anyone with this role"
+    },
+    {
+      "id": "e16",
+      "source": "s10",
+      "target": "s8",
+      "kind": "solid",
+      "both": false,
+      "title": "Reopened → Active — Anyone with this role"
+    },
+    {
+      "id": "e17",
+      "source": "s11",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Side 1 → Closed — Anyone with this role"
+    },
+    {
+      "id": "e18",
+      "source": "s12",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Side 2 → Closed — Anyone with this role"
+    },
+    {
+      "id": "e19",
+      "source": "s13",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Side 3 → Closed — Anyone with this role"
+    },
+    {
+      "id": "e20",
+      "source": "s14",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Side 4 → Closed — Anyone with this role"
+    },
+    {
+      "id": "e21",
+      "source": "s15",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Side 5 → Closed — Anyone with this role"
+    },
+    {
+      "id": "e22",
+      "source": "s16",
+      "target": "s5",
+      "kind": "solid",
+      "both": false,
+      "title": "Side 6 → Closed — Anyone with this role"
+    }
+  ],
+  "styles": {
+    "conditional": {
+      "stroke": "#2E86C1",
+      "dash": "5 3"
+    },
+    "fallback": {
+      "stroke": "#C0651A",
+      "dash": "2 3"
+    }
+  },
+  "aria": "Diagram of this workflow: 12 statuses and 31 transitions. The same information is in the table below."
+}

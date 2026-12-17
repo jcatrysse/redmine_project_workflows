@@ -63,6 +63,8 @@ jobs:
         run: node dev/check-bulk-js.mjs
       - name: Copy confirmation script
         run: node dev/check-copy-js.mjs
+      - name: Workflow diagram layout (ELK)
+        run: node dev/check-graph-js.mjs
 
   rspec:
     name: Redmine ${{ matrix.redmine }} / ${{ matrix.db }}
