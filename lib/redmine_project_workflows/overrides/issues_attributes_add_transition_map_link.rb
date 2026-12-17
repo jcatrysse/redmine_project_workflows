@@ -41,6 +41,13 @@ module RedmineProjectWorkflows
     # and is wrong: core preselects a project there, so the link does render.
     # It is the guard for a form whose project select has not resolved to one.
     #
+    # UX-18 (walk of 2026-12-16): the second link used to be an unlabelled icon
+    # inside core's <label>, between the word *Status* and the status, where it
+    # read as decoration -- on the one form where it is the only explanation of
+    # a control that is gone. It now goes at the end of that paragraph, after
+    # the status, and carries its words. The anchor is the same erb, reached
+    # through the <p> that holds it, which is still unique in the file.
+    #
     # INV-9: `spec/integration/deface_overrides_spec.rb` asserts each of these
     # against the real rendered issue form on every supported version, with an
     # assertion only that one can satisfy -- the first with a status select on the
@@ -67,9 +74,9 @@ module RedmineProjectWorkflows
       Deface::Override.new(
         virtual_path: 'issues/_attributes',
         name: 'redmine_project_workflows_issues_attributes_add_transition_map_link_readonly',
-        insert_after: 'erb[loud]:contains("l(:field_status)")',
+        insert_bottom: 'p:has(erb[loud]:contains("l(:field_status)"))',
         text: <<~ERB
-          <%= project_workflow_map_link(@issue) if respond_to?(:project_workflow_map_link) %>
+          <%= project_workflow_map_link(@issue, labelled: true) if respond_to?(:project_workflow_map_link) %>
         ERB
       )
     end

@@ -741,7 +741,7 @@ core renders the status control:
 | `workflows/_form` | the column header (`td[data-erb-style]`, bottom) | the column's three actions |
 | `workflows/_form` | the row header (`td.name`, bottom) | the row's three actions |
 | `issues/_attributes` | the `f.select :status_id` expression (after) | the link to the workflow panel (WP8) |
-| `issues/_attributes` | the `l(:field_status)` expression (after) | the same link, where core renders no select — the own-empty case |
+| `issues/_attributes` | the `<p>` holding the `l(:field_status)` expression (bottom) | the same link, labelled, after the status, where core renders no select — the own-empty case (UX-18) |
 
 The five hang on four distinct anchors: `workflows/_form`'s two cells serve
 core's own transitions screen and both of the plugin's matrices, and the issue

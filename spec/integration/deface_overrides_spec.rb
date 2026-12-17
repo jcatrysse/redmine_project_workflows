@@ -371,6 +371,35 @@ describe IssuesController, type: :controller do
     expect(response.body).to include(ERB::Util.html_escape(path))
   end
 
+  # UX-18 of the 2026-12-16 walk. Where core renders the status as plain text,
+  # the link is the only explanation on the form, and it used to be an
+  # unlabelled icon inside the <label>, between the word and the status. It now
+  # follows the status, with its words.
+  it 'labels the link where core renders no status select, and puts it after the status' do
+    issue = Issue.create!(project: project, tracker: tracker, status: new_status,
+                          author_id: 2, subject: 'deface override spec')
+    give_own_workflow(project, tracker, roles(:roles_001))
+
+    get :edit, params: { id: issue.id }
+
+    link = css_select('a.project-workflow-map-link').first
+    expect(link['class'].split).to include('icon')
+    expect(link['class'].split).not_to include('icon-only')
+    expect(link.text.squish).to eq(I18n.t(:label_project_workflow_map))
+    expect(css_select('label a.project-workflow-map-link')).to be_empty
+    expect(link.parent.name).to eq('p')
+    expect(link.parent.text.index(new_status.name)).to be < link.parent.text.index(I18n.t(:label_project_workflow_map))
+  end
+
+  it 'keeps the icon alone beside a status select' do
+    issue = Issue.create!(project: project, tracker: tracker, status: new_status,
+                          author_id: 2, subject: 'deface override spec')
+
+    get :edit, params: { id: issue.id }
+
+    expect(css_select('a.project-workflow-map-link').first['class'].split).to include('icon-only')
+  end
+
   # And the case that makes the second override more than a plugin corner: core
   # renders no select for **any** status with nothing leading out of it, on a
   # plain generic workflow with no plugin scope anywhere. `new_statuses_allowed_to`

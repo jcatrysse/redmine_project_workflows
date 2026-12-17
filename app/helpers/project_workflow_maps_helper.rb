@@ -35,7 +35,11 @@ module ProjectWorkflowMapsHelper
   # currently shows: core re-renders the whole form whenever it changes, so this
   # link is rebuilt with it. Nothing else is passed -- the project comes from the
   # issue, and for a saved issue so does everything else (INV-7).
-  def project_workflow_map_link(issue)
+  #
+  # +labelled+ is for the form without a status select (UX-18): there the icon
+  # is the only explanation of a control that is gone, so it carries its words
+  # as well, the way core's own icon links do.
+  def project_workflow_map_link(issue, labelled: false)
     project = issue.project
     return if project.nil? || issue.tracker_id.blank?
 
@@ -49,7 +53,7 @@ module ProjectWorkflowMapsHelper
 
     link_to(project_workflows_icon_body('workflows', label), path,
             remote: true, method: 'get', title: label,
-            class: 'icon-only icon-workflows project-workflow-map-link')
+            class: "#{labelled ? 'icon' : 'icon-only'} icon-workflows project-workflow-map-link")
   end
 
   # Where this workflow is changed, or nothing at all.
