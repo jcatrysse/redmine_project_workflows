@@ -55,7 +55,7 @@ pl:
   permission_manage_project_workflow_rules: Zarządzanie przepływem pracy projektu
   label_project_workflow_project_scope: Przepływ pracy tego projektu
   label_project_workflow_open_matrix: Otwórz ten przepływ pracy
-  text_project_workflow_tab_description: Jeden wiersz na typ zagadnienia i rolę, o których ten projekt może decydować. Liczba oznacza, ile reguł ma sam projekt; etykieta mówi, czy obowiązują te reguły, czy ogólny przepływ pracy.
+  text_project_workflow_tab_description: Jeden wiersz na typ zagadnienia i rolę, o których ten projekt może decydować. Otwórz przepływ pracy przez jego rolę lub stan; stan mówi, czy obowiązują własne reguły projektu, czy ogólny przepływ pracy. Przejęcie przepływu pracy i jego oddanie odbywa się w samym przepływie pracy.
   text_project_workflow_tab_nothing_to_configure: "Nie ma tu jeszcze nic do ustawienia: ten projekt nie ma włączonego żadnego typu zagadnienia ani żadnej roli z członkami, która bierze udział w przepływie pracy."
   text_project_workflow_project_enable_copy_confirm: Nadać temu projektowi własny przepływ pracy dla tego typu zagadnienia i roli, zaczynając od kopii ogólnego?
   text_project_workflow_project_enable_empty_confirm: Nadać temu projektowi własny, pusty przepływ pracy dla tego typu zagadnienia i roli? Nic nie będzie dozwolone, dopóki nie dodasz reguł.
@@ -206,3 +206,7 @@ pl:
   label_project_workflow_of_project: przepływ pracy projektu %{project}
   text_project_workflow_copy_generic_confirm: "Ta kopia zastępuje ogólny przepływ pracy dla wybranych typów zagadnień i ról. Liczba projektów, które go tam stosują i będą używać skopiowanych reguł: %{count}. Skopiować?"
   text_project_workflow_admin_readonly_generic: "Każdy projekt w tym wyborze stosuje ogólny przepływ pracy dla tych typów zagadnień i ról. Poniżej pokazano go dla odniesienia i nie można go tu zmienić; nadaj projektom własny przepływ pracy powyżej albo zmień sam ogólny przepływ pracy."
+  label_project_workflow_last_change: Ostatnia zmiana
+  label_project_workflow_rule_count:
+    one: "%{count} reguła"
+    other: "reguły: %{count}"

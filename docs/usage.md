@@ -40,13 +40,18 @@ project can change status for that role.
 
 ## Project settings → Workflow
 
-Anyone with one of the plugin's two permissions gets this tab. It lists one line
-per tracker the project has enabled and role somebody holds in it.
+Anyone with one of the plugin's two permissions gets this tab. It is an
+overview, grouped by tracker the project has enabled, with one line per role
+somebody holds in it.
 
 ![The Workflow tab in project settings](images/project-workflow-tab.png)
 
-Each line shows the state, how many rules the project holds itself, and the
-actions that change it. Click the number to open that combination's matrix.
+Each line shows, for status transitions and for field permissions, the state in
+words and, for a workflow of the project's own, how many rules it holds; then
+who changed it last, and at the end the diagram and the comparison as icons.
+Click the role, or a state, to open that matrix. Taking a workflow over,
+emptying it and giving it back are done at the top of the matrix itself, where
+its state is shown.
 
 Three things to know:
 

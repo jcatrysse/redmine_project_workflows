@@ -52,7 +52,7 @@ it:
   permission_manage_project_workflow_rules: Gestire il workflow del progetto
   label_project_workflow_project_scope: Workflow di questo progetto
   label_project_workflow_open_matrix: Apri questo workflow
-  text_project_workflow_tab_description: Una riga per ogni tracker e ruolo su cui questo progetto può decidere. Il numero indica quante regole possiede il progetto stesso; l'etichetta dice se sono quelle regole ad applicarsi o il workflow generico.
+  text_project_workflow_tab_description: Una riga per ogni tracker e ruolo su cui questo progetto può decidere. Apri un workflow dal suo ruolo o dal suo stato; lo stato dice se si applicano le regole proprie del progetto o il workflow generico. Prendere in carico un workflow e restituirlo si fa nel workflow stesso.
   text_project_workflow_tab_nothing_to_configure: "Qui non c'è ancora nulla da configurare: questo progetto non ha alcun tracker attivo, o nessun ruolo con membri che partecipi a un workflow."
   text_project_workflow_project_enable_copy_confirm: Dare a questo progetto un workflow proprio per questo tracker e ruolo, partendo da una copia di quello generico?
   text_project_workflow_project_enable_empty_confirm: Dare a questo progetto un workflow proprio e vuoto per questo tracker e ruolo? Nulla sarà permesso finché non aggiungi delle regole.
@@ -203,3 +203,7 @@ it:
   label_project_workflow_of_project: il workflow di %{project}
   text_project_workflow_copy_generic_confirm: "Questa copia sostituisce il workflow generico per i tracker e i ruoli scelti. Progetti che lo seguono lì e useranno le regole copiate: %{count}. Copiare?"
   text_project_workflow_admin_readonly_generic: "Ogni progetto di questa selezione segue il workflow generico per questi tracker e ruoli. È mostrato qui sotto come riferimento e qui non può essere modificato; dai ai progetti un workflow proprio qui sopra, oppure modifica il workflow generico stesso."
+  label_project_workflow_last_change: Ultima modifica
+  label_project_workflow_rule_count:
+    one: "%{count} regola"
+    other: "%{count} regole"

@@ -52,7 +52,7 @@ pt:
   permission_manage_project_workflow_rules: Gerir o fluxo de trabalho do projeto
   label_project_workflow_project_scope: Fluxo de trabalho deste projeto
   label_project_workflow_open_matrix: Abrir este fluxo de trabalho
-  text_project_workflow_tab_description: Uma linha por cada tipo e função sobre os quais este projeto pode decidir. O número indica quantas regras o próprio projeto tem; a etiqueta diz se são essas regras que se aplicam ou o fluxo de trabalho genérico.
+  text_project_workflow_tab_description: Uma linha por cada tipo e função sobre os quais este projeto pode decidir. Abra um fluxo de trabalho pela sua função ou pelo seu estado; o estado diz se se aplicam as regras próprias do projeto ou o fluxo de trabalho genérico. Assumir um fluxo de trabalho e devolvê-lo faz-se no próprio fluxo de trabalho.
   text_project_workflow_tab_nothing_to_configure: "Ainda não há nada para configurar aqui: este projeto não tem nenhum tipo ativado, nem nenhuma função com membros que participe num fluxo de trabalho."
   text_project_workflow_project_enable_copy_confirm: Dar a este projeto o seu próprio fluxo de trabalho para este tipo e esta função, a partir de uma cópia do genérico?
   text_project_workflow_project_enable_empty_confirm: Dar a este projeto o seu próprio fluxo de trabalho, vazio, para este tipo e esta função? Nada será permitido até que adicione regras.
@@ -203,3 +203,7 @@ pt:
   label_project_workflow_of_project: o fluxo de trabalho de %{project}
   text_project_workflow_copy_generic_confirm: "Esta cópia substitui o fluxo de trabalho genérico para os tipos e funções escolhidos. Projetos que o seguem aí e vão usar as regras copiadas: %{count}. Copiar?"
   text_project_workflow_admin_readonly_generic: "Cada projeto desta seleção segue o fluxo de trabalho genérico para estes tipos e funções. É mostrado abaixo como referência e não pode ser alterado aqui; dê aos projetos o seu próprio fluxo de trabalho acima, ou altere o próprio fluxo de trabalho genérico."
+  label_project_workflow_last_change: Última alteração
+  label_project_workflow_rule_count:
+    one: "%{count} regra"
+    other: "%{count} regras"

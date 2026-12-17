@@ -52,7 +52,7 @@ nl:
   permission_manage_project_workflow_rules: Workflow van het project beheren
   label_project_workflow_project_scope: Workflow van dit project
   label_project_workflow_open_matrix: Deze workflow openen
-  text_project_workflow_tab_description: Eén regel per tracker en rol waarover dit project kan beslissen. Het getal geeft aan hoeveel regels het project zelf heeft; het label zegt of die regels gelden of de algemene workflow.
+  text_project_workflow_tab_description: Eén regel per tracker en rol waarover dit project kan beslissen. Open een workflow via zijn rol of zijn toestand; de toestand zegt of de eigen regels van het project gelden of de algemene workflow. Een workflow overnemen en teruggeven doet u in de workflow zelf.
   text_project_workflow_tab_nothing_to_configure: "Er is hier nog niets in te stellen: dit project heeft geen tracker geactiveerd, of geen rol met leden die aan een workflow deelneemt."
   text_project_workflow_project_enable_copy_confirm: Dit project een eigen workflow geven voor deze tracker en rol, beginnend als een kopie van de algemene?
   text_project_workflow_project_enable_empty_confirm: Dit project een eigen, lege workflow geven voor deze tracker en rol? Er is niets toegestaan tot u regels toevoegt.
@@ -203,3 +203,7 @@ nl:
   label_project_workflow_of_project: de workflow van %{project}
   text_project_workflow_copy_generic_confirm: "Deze kopie vervangt de algemene workflow voor de gekozen trackers en rollen. Projecten die hem daar volgen en de gekopieerde regels zullen gebruiken: %{count}. Kopiëren?"
   text_project_workflow_admin_readonly_generic: "Elk project in deze selectie volgt de algemene workflow voor deze trackers en rollen. Hieronder staat die ter referentie en hij kan hier niet gewijzigd worden; geef de projecten hierboven een eigen workflow, of wijzig de algemene workflow zelf."
+  label_project_workflow_last_change: Laatste wijziging
+  label_project_workflow_rule_count:
+    one: "%{count} regel"
+    other: "%{count} regels"

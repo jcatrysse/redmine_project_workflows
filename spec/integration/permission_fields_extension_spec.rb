@@ -161,9 +161,12 @@ describe ProjectWorkflowRulesController, type: :controller do
 
   before { @request.session[:user_id] = 1 }
 
+  # With the generic workflow in the selection: a selection of one project that
+  # follows the generic workflow is shown read-only since UX-10, and a read-only
+  # grid names no inputs.
   it 'shows the registered field as a row of the administration matrix' do
     get :permissions, params: { tracker_id: [trackers(:trackers_001).id.to_s], role_id: [roles(:roles_001).id.to_s],
-                                project_id: [projects(:projects_001).id.to_s] }
+                                project_id: ['global', projects(:projects_001).id.to_s] }
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('Extension spec')

@@ -52,7 +52,7 @@ de:
   permission_manage_project_workflow_rules: Workflow des Projekts verwalten
   label_project_workflow_project_scope: Workflow dieses Projekts
   label_project_workflow_open_matrix: Diesen Workflow öffnen
-  text_project_workflow_tab_description: Eine Zeile je Tracker und Rolle, über die dieses Projekt entscheiden kann. Die Zahl gibt an, wie viele Regeln das Projekt selbst hat; die Beschriftung sagt, ob diese Regeln gelten oder der allgemeine Workflow.
+  text_project_workflow_tab_description: Eine Zeile je Tracker und Rolle, über die dieses Projekt entscheiden kann. Öffnen Sie einen Workflow über seine Rolle oder seinen Zustand; der Zustand sagt, ob die eigenen Regeln des Projekts gelten oder der allgemeine Workflow. Einen Workflow übernehmen und zurückgeben tun Sie im Workflow selbst.
   text_project_workflow_tab_nothing_to_configure: "Hier gibt es noch nichts einzustellen: dieses Projekt hat keinen Tracker aktiviert oder keine Rolle mit Mitgliedern, die an einem Workflow teilnimmt."
   text_project_workflow_project_enable_copy_confirm: Diesem Projekt einen eigenen Workflow für diesen Tracker und diese Rolle geben, beginnend als Kopie des allgemeinen?
   text_project_workflow_project_enable_empty_confirm: Diesem Projekt einen eigenen, leeren Workflow für diesen Tracker und diese Rolle geben? Es ist nichts erlaubt, bis Sie Regeln hinzufügen.
@@ -203,3 +203,7 @@ de:
   label_project_workflow_of_project: der Workflow von %{project}
   text_project_workflow_copy_generic_confirm: "Diese Kopie ersetzt den allgemeinen Workflow für die gewählten Tracker und Rollen. Projekte, die ihm dort folgen und die kopierten Regeln verwenden werden: %{count}. Kopieren?"
   text_project_workflow_admin_readonly_generic: "Jedes Projekt in dieser Auswahl folgt dem allgemeinen Workflow für diese Tracker und Rollen. Er wird unten als Referenz gezeigt und kann hier nicht geändert werden; geben Sie den Projekten oben einen eigenen Workflow, oder ändern Sie den allgemeinen Workflow selbst."
+  label_project_workflow_last_change: Letzte Änderung
+  label_project_workflow_rule_count:
+    one: "%{count} Regel"
+    other: "%{count} Regeln"

@@ -52,7 +52,7 @@ en:
   permission_manage_project_workflow_rules: Manage the project's workflow
   label_project_workflow_project_scope: This project's workflow
   label_project_workflow_open_matrix: Open this workflow
-  text_project_workflow_tab_description: One line per tracker and role this project can decide for. The number is how many rules the project holds itself; the label says whether those rules are what applies, or whether the generic workflow does.
+  text_project_workflow_tab_description: One line per tracker and role this project can decide about. Open a workflow by its role or its state; the state says whether the project's own rules apply or the generic workflow. Taking a workflow over and giving it back are done in the workflow itself.
   text_project_workflow_tab_nothing_to_configure: "There is nothing to configure here yet: this project has no tracker enabled, or no role with members that takes part in a workflow."
   text_project_workflow_project_enable_copy_confirm: Give this project its own workflow for this tracker and role, starting as a copy of the generic one?
   text_project_workflow_project_enable_empty_confirm: Give this project its own, empty workflow for this tracker and role? Nothing will be permitted until you add rules.
@@ -203,3 +203,7 @@ en:
   label_project_workflow_of_project: the workflow of %{project}
   text_project_workflow_copy_generic_confirm: "This copy replaces the generic workflow for the chosen trackers and roles. Projects that follow it there and will use the copied rules: %{count}. Copy?"
   text_project_workflow_admin_readonly_generic: "Every project in this selection follows the generic workflow for these trackers and roles. It is shown below for reference and cannot be changed here; give the projects their own workflow above, or change the generic workflow itself."
+  label_project_workflow_last_change: Last change
+  label_project_workflow_rule_count:
+    one: "%{count} rule"
+    other: "%{count} rules"

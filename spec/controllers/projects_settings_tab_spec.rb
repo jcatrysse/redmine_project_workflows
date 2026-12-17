@@ -74,74 +74,73 @@ describe ProjectsController, type: :controller do
       end)
     end
 
-    # WP19 follow-up, finding F01 of 2026-08-29-claude-browser: seen in a browser
-    # rather than in a spec, which is why it survived every other gate. The audit
-    # line, the comparison link and the drawing link were emitted into one div
-    # with nothing between them, and rendered as
-    #
-    #     Updated by Maria Manager less than a minute ago Compare with the
-    #     generic workflow Workflow diagram
-    #
-    # -- one run of text with the seams left for the reader to find. The partial
-    # next door, _scope_actions, had already solved the identical problem with a
-    # pipe and written down why.
-    describe 'the details under a cell' do
-      before do
-        log_in(2, :view_project_workflow_rules)
-        scope = give_own_workflow(project, tracker, role)
-        scope.update!(updated_by_id: users(:users_002).id)
+    # UX-13 and UX-14 of the 2026-12-16 walk. The tab rendered every action in
+    # every cell -- thirty copies of the same two long links on a project with
+    # three trackers and five roles -- and a bare 0 was the only way into a
+    # workflow that follows the generic one. It is now an overview, the way
+    # Settings -> Members is. These replace the four examples that pinned the
+    # pipes and blocks *inside* a cell (finding F01 of 2026-08-29-claude-browser):
+    # those cells no longer hold links and actions to separate.
+    describe 'as an overview' do
+      before { log_in(2, :view_project_workflow_rules, :manage_project_workflow_rules) }
+
+      def rows
+        css_select('table.project-workflow-settings tr.project-workflow-row')
       end
 
-      def cell_links
-        response.body[%r{<div class="project-workflow-cell-links">.*?</div>}m]
-      end
-
-      it 'separates the two links rather than running them into one sentence' do
+      it 'groups the lines by tracker, one line per role' do
         get :settings, params: { id: project.id }
 
-        expect(cell_links).to include('|')
-        expect(cell_links).to match(%r{</a>\s*\|\s*<a})
+        groups = css_select('table.project-workflow-settings tr.group span.name').map(&:text)
+        expect(groups).to eq(project.trackers.sorted.map(&:name))
+        expect(rows.size).to eq(rendered_pairs.size)
       end
 
-      it 'keeps the audit sentence out of the block the links are in' do
+      it 'links the role name into its transitions matrix' do
         get :settings, params: { id: project.id }
 
-        expect(cell_links).not_to include('project-workflow-scope-audit')
-        expect(response.body).to include('project-workflow-cell-details')
+        first = rows.first.css('td.name a').first
+        expect(first.text).to eq(role.name)
+        expect(first['href']).to eq(project_workflow_transitions_path(project, role_id: role.id,
+                                                                               tracker_id: tracker.id))
       end
 
-      # The regression the first version of this fix introduced, and the reason
-      # it is worth a spec: the actions used to be pushed onto their own line by
-      # an *empty* details div above them. Making that div conditional took the
-      # line break away, and on a cell with no audit line and no links -- every
-      # field-permissions cell of an inheriting row -- the actions moved up
-      # beside the state label. Nothing in the suite could see it; a browser
-      # could.
-      it 'puts the actions in a block of their own rather than beside the state label' do
-        # The actions are only rendered for somebody who may take them, so this
-        # is the one example in the group that needs the manage permission.
-        log_in(2, :manage_project_workflow_rules)
+      it 'offers no action to take over, empty or give back a workflow, which the matrix head offers' do
+        give_own_workflow(project, tracker, role)
 
         get :settings, params: { id: project.id }
 
-        expect(response.body).to include('<div class="project-workflow-cell-actions">')
-        # Every cell that offers an action wraps it, not just the first.
-        wrapped = response.body.scan('project-workflow-cell-actions').size
-        spans = response.body.scan('project-workflow-scope-actions').size
-        expect(wrapped).to eq(spans)
+        expect(response.body).not_to include('project-workflow-scope-actions')
+        expect(response.body).not_to include(ERB::Util.html_escape(I18n.t(:button_project_workflow_enable_copy)))
+        expect(response.body).not_to include(ERB::Util.html_escape(I18n.t(:button_project_workflow_inherit)))
       end
 
-      # A field-permissions cell has one link, not two, so it must not be given a
-      # separator with nothing on the other side of it.
-      it 'writes no separator where a cell offers a single link' do
+      it 'shows the rule count as text beside an own workflow, and no number for one that inherits' do
+        give_own_workflow(project, tracker, role)
+        WorkflowTransition.create!(tracker_id: tracker.id, role_id: role.id, project_id: project.id,
+                                   old_status_id: issue_statuses(:issue_statuses_001).id,
+                                   new_status_id: issue_statuses(:issue_statuses_002).id)
+
         get :settings, params: { id: project.id }
 
-        blocks = response.body.scan(%r{<div class="project-workflow-cell-links">.*?</div>}m)
-        single = blocks.reject { |b| b.scan('<a ').size > 1 }
-        # Not a vacuous assertion: the field-permissions column of every row is a
-        # single-link cell, so there are some to check.
-        expect(single).not_to be_empty
-        expect(single).to all(satisfy { |b| b.exclude?('|') })
+        own = rows.first.css('td.project-workflow-transitions').first
+        expect(own.css('a').map(&:text)).to eq([I18n.t(:label_project_workflow_state_own)])
+        expect(own.css('span.project-workflow-rule-count').text).to eq(
+          I18n.t(:label_project_workflow_rule_count, count: 1)
+        )
+        inheriting = rows.last.css('td.project-workflow-transitions').first
+        expect(inheriting.css('span.project-workflow-rule-count')).to be_empty
+      end
+
+      it 'puts the diagram and the comparison at the end of the line as icons' do
+        give_own_workflow(project, tracker, role)
+
+        get :settings, params: { id: project.id }
+
+        buttons = rows.first.css('td.buttons a')
+        expect(buttons.map { |a| a['class'].split & %w[project-workflow-graph-link project-workflow-compare-link] })
+          .to eq([['project-workflow-graph-link'], ['project-workflow-compare-link']])
+        expect(buttons.map { |a| a['title'] }).to all(be_present)
       end
     end
 
@@ -252,7 +251,8 @@ describe ProjectsController, type: :controller do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('tab-project_workflows')
-      expect(rendered_pairs).not_to be_empty
+      transitions = project_workflow_transitions_path(project, tracker_id: tracker.id, role_id: role.id)
+      expect(response.body).to include(ERB::Util.html_escape(transitions))
     end
   end
 
@@ -370,15 +370,16 @@ describe ProjectsController, type: :controller do
     end
 
     # A permission that manages but does not view still opens the tab: the entry
-    # names the action it leads to, not one of the two permissions.
-    it 'offers the actions, carrying a way back to the tab, to somebody who may manage it' do
+    # names the action it leads to, not one of the two permissions. Since UX-13
+    # the actions themselves are in the matrix head, one click away.
+    it 'opens for somebody who may only manage it, with every combination linked into its matrix' do
       log_in(2, :manage_project_workflow_rules)
 
       get :settings, params: { id: project.id }
 
       expect(response.body).to include('tab-project_workflows')
-      expect(response.body).to include(ERB::Util.html_escape(I18n.t(:button_project_workflow_enable_copy)))
-      expect(response.body).to match(/back_url=[^"']*settings/)
+      transitions = project_workflow_transitions_path(project, tracker_id: tracker.id, role_id: role.id)
+      expect(response.body).to include(ERB::Util.html_escape(transitions))
     end
 
     it 'is absent once issue tracking is switched off for the project' do

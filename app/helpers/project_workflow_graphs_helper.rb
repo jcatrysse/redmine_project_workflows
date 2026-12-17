@@ -286,14 +286,20 @@ module ProjectWorkflowGraphsHelper
   # GRAPH_ACTION gives. +role+ is optional: from a settings-tab row it names the
   # role of that row, and from a screen that has no one role in mind it is left
   # off and the drawing picks the reader's own.
-  def project_workflow_graph_link(project, tracker, role = nil, label: nil)
+  #
+  # +icon+ draws it as core draws a row's actions on Settings -> Members: the
+  # icon alone, the words in its title (the Workflow tab, UX-13).
+  def project_workflow_graph_link(project, tracker, role = nil, label: nil, icon: false)
     return if project.nil? || tracker.nil?
     return unless project_workflow_graph_offered?(project)
 
     options = { tracker_id: tracker.id }
     options[:role_id] = [role.id] if role
-    link_to(label || l(:label_project_workflow_graph),
-            project_workflow_graph_path(project, options),
-            class: 'project-workflow-graph-link')
+    label ||= l(:label_project_workflow_graph)
+    path = project_workflow_graph_path(project, options)
+    return link_to(label, path, class: 'project-workflow-graph-link') unless icon
+
+    link_to(project_workflows_icon_body('workflows', label), path,
+            title: label, class: 'icon-only icon-workflows project-workflow-graph-link')
   end
 end

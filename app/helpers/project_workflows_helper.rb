@@ -180,13 +180,15 @@ module ProjectWorkflowsHelper
   #
   # Built here so the settings tab, the matrix header and the administration
   # inventory cannot drift apart about when the link is offered.
-  def project_workflow_compare_link(project, tracker, role, rule_type, state)
+  def project_workflow_compare_link(project, tracker, role, rule_type, state, icon: false)
     return if state.to_sym == :inherits
 
-    link_to(l(:label_project_workflow_compare),
-            project_workflow_compare_path(project, tracker_id: tracker.id, role_id: role.id,
-                                                   rule_type: rule_type),
-            class: 'project-workflow-compare-link')
+    label = l(:label_project_workflow_compare)
+    path = project_workflow_compare_path(project, tracker_id: tracker.id, role_id: role.id, rule_type: rule_type)
+    return link_to(label, path, class: 'project-workflow-compare-link') unless icon
+
+    link_to(project_workflows_icon_body('history', label), path,
+            title: label, class: 'icon-only icon-history project-workflow-compare-link')
   end
 
   # One line of the comparison, labelled with the side it is on (WP6). Three
@@ -255,7 +257,7 @@ module ProjectWorkflowsHelper
   # which would read as "Updated by Anonymous" and name somebody who was not
   # there.
   def project_workflow_audit_tag(cell)
-    return if cell.updated_on.blank? || cell.updated_by.blank?
+    return if cell.nil? || cell.updated_on.blank? || cell.updated_by.blank?
 
     content_tag(:span, authoring(cell.updated_on, cell.updated_by, label: :label_updated_time_by),
                 class: 'project-workflow-scope-audit')
@@ -289,14 +291,24 @@ module ProjectWorkflowsHelper
     )
   end
 
-  # The number of rules the project holds itself, linking into the matrix that
-  # holds them. Never the generic count: an inheriting combination reads 0, and
-  # the state label beside it -- not the number -- says the generic workflow
-  # applies, so the number always matches the matrix the link opens.
-  def project_workflow_own_count_link(cell, row, rule_type)
-    link_to(cell.rule_count,
-            project_workflow_matrix_path(row.project, row.tracker, row.role, rule_type),
-            title: l(:label_project_workflow_open_matrix))
+  # One state cell of the Workflow tab (UX-13, UX-14): the state in words,
+  # linking into the matrix of that kind of rule, and the number of rules the
+  # project holds itself as text beside it -- never a bare 0 as the way in. An
+  # inheriting combination has no rules of its own, so it gets no number.
+  def project_workflow_state_link(cell, row, rule_type)
+    link = link_to(project_workflow_state_label(cell.state),
+                   project_workflow_matrix_path(row.project, row.tracker, row.role, rule_type),
+                   class: "project-workflow-scope-state #{cell.state}",
+                   title: l(:label_project_workflow_open_matrix))
+    return link if cell.state == :inherits
+
+    safe_join([link, content_tag(:span, l(:label_project_workflow_rule_count, count: cell.rule_count),
+                                 class: 'project-workflow-rule-count')], ' ')
+  end
+
+  # The cell of a row changed last, for the tab's one audit column.
+  def project_workflow_last_changed_cell(row)
+    row.cells.values.select(&:updated_on).max_by(&:updated_on)
   end
 
   private
