@@ -389,6 +389,7 @@ describe IssuesController, type: :controller do
     expect(css_select('label a.project-workflow-map-link')).to be_empty
     expect(link.parent.name).to eq('p')
     expect(link.parent.text.index(new_status.name)).to be < link.parent.text.index(I18n.t(:label_project_workflow_map))
+    expect(link.parent.text.squish).to include("#{new_status.name} #{I18n.t(:label_project_workflow_map)}")
   end
 
   it 'keeps the icon alone beside a status select' do

@@ -75,9 +75,8 @@ module RedmineProjectWorkflows
         virtual_path: 'issues/_attributes',
         name: 'redmine_project_workflows_issues_attributes_add_transition_map_link_readonly',
         insert_bottom: 'p:has(erb[loud]:contains("l(:field_status)"))',
-        text: <<~ERB
-          <%= project_workflow_map_link(@issue, labelled: true) if respond_to?(:project_workflow_map_link) %>
-        ERB
+        # The leading space separates the link from the status it follows.
+        text: ' <%= project_workflow_map_link(@issue, labelled: true) if respond_to?(:project_workflow_map_link) %>'
       )
     end
   end
