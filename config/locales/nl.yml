@@ -202,3 +202,4 @@ nl:
   label_project_workflow_generic_workflow: de algemene workflow
   label_project_workflow_of_project: de workflow van %{project}
   text_project_workflow_copy_generic_confirm: "Deze kopie vervangt de algemene workflow voor de gekozen trackers en rollen. Projecten die hem daar volgen en de gekopieerde regels zullen gebruiken: %{count}. Kopiëren?"
+  text_project_workflow_admin_readonly_generic: "Elk project in deze selectie volgt de algemene workflow voor deze trackers en rollen. Hieronder staat die ter referentie en hij kan hier niet gewijzigd worden; geef de projecten hierboven een eigen workflow, of wijzig de algemene workflow zelf."

@@ -202,3 +202,4 @@ pt:
   label_project_workflow_generic_workflow: o fluxo de trabalho genérico
   label_project_workflow_of_project: o fluxo de trabalho de %{project}
   text_project_workflow_copy_generic_confirm: "Esta cópia substitui o fluxo de trabalho genérico para os tipos e funções escolhidos. Projetos que o seguem aí e vão usar as regras copiadas: %{count}. Copiar?"
+  text_project_workflow_admin_readonly_generic: "Cada projeto desta seleção segue o fluxo de trabalho genérico para estes tipos e funções. É mostrado abaixo como referência e não pode ser alterado aqui; dê aos projetos o seu próprio fluxo de trabalho acima, ou altere o próprio fluxo de trabalho genérico."

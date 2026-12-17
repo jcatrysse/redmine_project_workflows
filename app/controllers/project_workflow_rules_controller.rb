@@ -82,10 +82,11 @@ class ProjectWorkflowRulesController < ApplicationController
     return unless @trackers.present? && @roles.present? && @statuses.any?
 
     @project_workflow_scope_state = scope_state_for(ProjectWorkflowScope::TRANSITIONS)
+    @project_workflow_readonly_generic = readonly_generic?(@project_workflow_scope_state)
     @workflows = transitions_by_condition(
       WorkflowTransition
         .where(role_id: @roles.map(&:id), tracker_id: @trackers.map(&:id),
-               project_id: workflow_project_ids)
+               project_id: displayed_workflow_project_ids)
         .preload(:old_status, :new_status)
     )
   end
@@ -107,10 +108,11 @@ class ProjectWorkflowRulesController < ApplicationController
     return unless @roles.present? && @trackers.present?
 
     @project_workflow_scope_state = scope_state_for(ProjectWorkflowScope::PERMISSIONS)
+    @project_workflow_readonly_generic = readonly_generic?(@project_workflow_scope_state)
     @fields = RedmineProjectWorkflows::Services::PermissionFields.for_trackers(@trackers)
     @custom_fields = @trackers.map(&:custom_fields).flatten.uniq.sort
     @permissions = RedmineProjectWorkflows::Services::PermissionQuery.rules_by_status_id_for_project(
-      @trackers, @roles, workflow_project_ids
+      @trackers, @roles, displayed_workflow_project_ids
     )
     @statuses.each { |status| @permissions[status.id] ||= {} }
   end

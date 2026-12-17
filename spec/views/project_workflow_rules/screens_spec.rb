@@ -180,12 +180,21 @@ describe ProjectWorkflowRulesController, type: :controller do
     # permitted here" and is the opposite of the truth. The panel is the only
     # place that can say so, and it also has to say that Save will not change
     # such a combination, because it does not (INV-3).
-    it 'says why the grid is empty for a combination that inherits' do
-      get_transitions(project_id: [project.id.to_s])
+    #
+    # Since UX-10 (Jan, 2026-12-16) this holds for a *mixed* selection only: a
+    # selection that follows the generic workflow throughout shows the generic
+    # rules read-only instead, see 'a selection that follows the generic
+    # workflow throughout' below.
+    it 'says why the grid is empty for a combination that inherits in a mixed selection' do
+      other_project = Project.find(2)
+      give_own_workflow(other_project, tracker, role)
+
+      get_transitions(project_id: [project.id.to_s, other_project.id.to_s])
 
       expect(response.body).to include(
         ERB::Util.html_escape(I18n.t(:text_project_workflow_scope_inheriting_note, count: 1))
       )
+      expect(response.body).to include('id="workflow_form"')
     end
 
     it 'says nothing of the kind once the project has taken the combination over' do
@@ -515,6 +524,76 @@ describe ProjectWorkflowRulesController, type: :controller do
 
       expect(response.body).to include('project-workflow-bulk-note')
       expect(response.body).not_to include('id="project-workflow-bulk-undo"')
+    end
+  end
+
+  # UX-10 of the 2026-12-16 walk, Jan's decision of 2026-12-16. A selection of
+  # projects that all follow the generic workflow showed an empty, editable grid
+  # and a sentence saying that saving it changes nothing, while the project's own
+  # Workflow tab showed the generic rules read-only: two screens disagreeing about
+  # what the project allows. Now both show the generic rules, read-only.
+  describe 'a selection that follows the generic workflow throughout' do
+    let(:old_status) { IssueStatus.find(1) }
+    let(:new_status) { IssueStatus.find(2) }
+
+    before do
+      WorkflowTransition.create!(tracker_id: tracker.id, role_id: role.id, project_id: nil,
+                                 old_status_id: old_status.id, new_status_id: new_status.id)
+      WorkflowPermission.create!(tracker_id: tracker.id, role_id: role.id, project_id: nil,
+                                 old_status_id: old_status.id, field_name: 'due_date', rule: 'readonly')
+    end
+
+    def enabled_inputs
+      css_select('form#workflow_form, input[name^="readonly_transitions"]:not([disabled]), ' \
+                 'input[name^="transitions"], select[name^="transitions"], select[name^="permissions"]')
+    end
+
+    it 'shows the generic transitions read-only, with no form to save' do
+      get_transitions(project_id: [project.id.to_s])
+
+      expect(enabled_inputs).to be_empty
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_admin_readonly_generic)))
+      checked = css_select("input[name='readonly_transitions[#{old_status.id}][#{new_status.id}][always]']").first
+      expect(checked['checked']).to eq('checked')
+      expect(response.body).not_to include(
+        ERB::Util.html_escape(I18n.t(:text_project_workflow_scope_inheriting_note, count: 1))
+      )
+    end
+
+    it 'still offers the actions that take the selection over' do
+      get_transitions(project_id: [project.id.to_s])
+
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t(:button_project_workflow_enable_copy)))
+    end
+
+    it 'shows the generic field permissions read-only' do
+      get_permissions(project_id: [project.id.to_s])
+
+      expect(enabled_inputs).to be_empty
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t(:label_readonly)))
+    end
+
+    it 'marks a cell the selected pairs disagree on as core marks it' do
+      get_transitions(project_id: [project.id.to_s], tracker_id: [tracker.id, other_tracker.id])
+
+      expect(enabled_inputs).to be_empty
+      expect(css_select("select[name='readonly_transitions[#{old_status.id}][#{new_status.id}][always]'][disabled]"))
+        .not_to be_empty
+    end
+
+    it 'keeps the editable grid once the generic workflow itself is in the selection' do
+      get_transitions(project_id: ['global', project.id.to_s])
+
+      expect(response.body).to include('id="workflow_form"')
+      expect(response.body).not_to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_admin_readonly_generic)))
+    end
+
+    it 'keeps the editable grid once one combination has a scope' do
+      give_own_workflow(project, tracker, role)
+
+      get_transitions(project_id: [project.id.to_s])
+
+      expect(response.body).to include('id="workflow_form"')
     end
   end
 

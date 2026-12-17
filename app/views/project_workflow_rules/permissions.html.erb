@@ -13,94 +13,105 @@
   <%= render partial: 'project_workflow_rules/scope_panel',
              locals: { rule_type: ProjectWorkflowScope::PERMISSIONS } %>
 
-  <%# The one <script> both the row and column actions and the Save button's
-      confirmation call into. Rendered here rather than left to a row header,
-      which the field permissions matrix does not have. %>
-  <%= project_workflow_bulk_script %>
-
-  <%# See the transitions matrix: the Save button asks first above the plugin
-      setting's threshold (WP13). %>
-  <%= form_tag update_permissions_project_workflow_rules_path,
-                method: :patch, id: 'workflow_form',
-                onsubmit: 'return projectWorkflowConfirmSave(this);',
-                data: project_workflow_save_confirm_data do %>
-    <%= @trackers.map { |tracker| hidden_field_tag 'tracker_id[]', tracker.id, id: nil }.join.html_safe %>
-    <%= @roles.map { |role| hidden_field_tag 'role_id[]', role.id, id: nil }.join.html_safe %>
-    <%# See edit.html.erb: the selector is in a form of its own, so these are the
-        only thing that carries the selection into the save. %>
-    <% project_workflow_selection_values.each do |project_id| %>
-      <%= hidden_field_tag 'project_id[]', project_id, id: nil %>
-    <% end %>
-    <%= hidden_field_tag 'used_statuses_only', params[:used_statuses_only], id: nil %>
+  <% if @project_workflow_readonly_generic %>
+    <%# UX-10: see the transitions matrix. %>
+    <p class="project-workflow-readonly">
+      <em><%= l(:text_project_workflow_admin_readonly_generic) %></em>
+    </p>
     <div class="autoscroll">
-      <%# Core's own grid markup, rendered here rather than reached through a
-          Deface override, because this screen is the plugin's. Unlike the
-          transitions matrix there is no core partial to render: core writes the
-          field-permissions table inline in its own view. %>
-      <table class="list workflows fields_permissions">
-        <thead>
-          <tr>
-            <th></th>
-            <th colspan="<%= @statuses.length %>"><%= l(:label_issue_status) %></th>
-          </tr>
-          <tr>
-            <td></td>
-            <% @statuses.each do |status| %>
-              <td style="width:<%= 75 / @statuses.size %>%;"><%= status.name %></td>
-            <% end %>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="group open">
-            <td colspan="<%= @statuses.size + 1 %>">
-              <%= project_workflows_row_group_expander %>
-              <%= l(:field_core_fields) %>
-            </td>
-          </tr>
-          <% @fields.each do |field, name| %>
+      <%= render partial: 'project_workflows/permissions_grid',
+                 locals: { editable: false, size: @trackers.size * @roles.size } %>
+    </div>
+  <% else %>
+    <%# The one <script> both the row and column actions and the Save button's
+        confirmation call into. Rendered here rather than left to a row header,
+        which the field permissions matrix does not have. %>
+    <%= project_workflow_bulk_script %>
+
+    <%# See the transitions matrix: the Save button asks first above the plugin
+        setting's threshold (WP13). %>
+    <%= form_tag update_permissions_project_workflow_rules_path,
+                  method: :patch, id: 'workflow_form',
+                  onsubmit: 'return projectWorkflowConfirmSave(this);',
+                  data: project_workflow_save_confirm_data do %>
+      <%= @trackers.map { |tracker| hidden_field_tag 'tracker_id[]', tracker.id, id: nil }.join.html_safe %>
+      <%= @roles.map { |role| hidden_field_tag 'role_id[]', role.id, id: nil }.join.html_safe %>
+      <%# See edit.html.erb: the selector is in a form of its own, so these are the
+          only thing that carries the selection into the save. %>
+      <% project_workflow_selection_values.each do |project_id| %>
+        <%= hidden_field_tag 'project_id[]', project_id, id: nil %>
+      <% end %>
+      <%= hidden_field_tag 'used_statuses_only', params[:used_statuses_only], id: nil %>
+      <div class="autoscroll">
+        <%# Core's own grid markup, rendered here rather than reached through a
+            Deface override, because this screen is the plugin's. Unlike the
+            transitions matrix there is no core partial to render: core writes the
+            field-permissions table inline in its own view. %>
+        <table class="list workflows fields_permissions">
+          <thead>
             <tr>
-              <td class="name">
-                <%= name %> <%= content_tag('span', '*', class: 'required') if field_required?(field) %>
-              </td>
+              <th></th>
+              <th colspan="<%= @statuses.length %>"><%= l(:label_issue_status) %></th>
+            </tr>
+            <tr>
+              <td></td>
               <% @statuses.each do |status| %>
-                <td class="<%= @permissions[status.id][field].try(:join, ' ') %>"
-                    title="<%= name %> (<%= status.name %>)">
-                  <%= field_permission_tag(@permissions, status, field, @roles) %>
-                  <% unless status == @statuses.last %>
-                    <a href="#" class="repeat-value" title="<%= l(:button_copy) %>">&#187;</a>
-                  <% end %>
-                </td>
+                <td style="width:<%= 75 / @statuses.size %>%;"><%= status.name %></td>
               <% end %>
             </tr>
-          <% end %>
-          <% if @custom_fields.any? %>
+          </thead>
+          <tbody>
             <tr class="group open">
               <td colspan="<%= @statuses.size + 1 %>">
                 <%= project_workflows_row_group_expander %>
-                <%= l(:label_custom_field_plural) %>
+                <%= l(:field_core_fields) %>
               </td>
             </tr>
-            <% @custom_fields.each do |field| %>
+            <% @fields.each do |field, name| %>
               <tr>
                 <td class="name">
-                  <%= field.name %> <%= content_tag('span', '*', class: 'required') if field_required?(field) %>
+                  <%= name %> <%= content_tag('span', '*', class: 'required') if field_required?(field) %>
                 </td>
                 <% @statuses.each do |status| %>
-                  <td class="<%= @permissions[status.id][field.id.to_s].try(:join, ' ') %>"
-                      title="<%= field.name %> (<%= status.name %>)">
+                  <td class="<%= @permissions[status.id][field].try(:join, ' ') %>"
+                      title="<%= name %> (<%= status.name %>)">
                     <%= field_permission_tag(@permissions, status, field, @roles) %>
                     <% unless status == @statuses.last %>
-                      <a href="#" class="repeat-value">&#187;</a>
+                      <a href="#" class="repeat-value" title="<%= l(:button_copy) %>">&#187;</a>
                     <% end %>
                   </td>
                 <% end %>
               </tr>
             <% end %>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
-    <%= submit_tag l(:button_save) %>
+            <% if @custom_fields.any? %>
+              <tr class="group open">
+                <td colspan="<%= @statuses.size + 1 %>">
+                  <%= project_workflows_row_group_expander %>
+                  <%= l(:label_custom_field_plural) %>
+                </td>
+              </tr>
+              <% @custom_fields.each do |field| %>
+                <tr>
+                  <td class="name">
+                    <%= field.name %> <%= content_tag('span', '*', class: 'required') if field_required?(field) %>
+                  </td>
+                  <% @statuses.each do |status| %>
+                    <td class="<%= @permissions[status.id][field.id.to_s].try(:join, ' ') %>"
+                        title="<%= field.name %> (<%= status.name %>)">
+                      <%= field_permission_tag(@permissions, status, field, @roles) %>
+                      <% unless status == @statuses.last %>
+                        <a href="#" class="repeat-value">&#187;</a>
+                      <% end %>
+                    </td>
+                  <% end %>
+                </tr>
+              <% end %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= submit_tag l(:button_save) %>
+    <% end %>
   <% end %>
 <% end %>
 

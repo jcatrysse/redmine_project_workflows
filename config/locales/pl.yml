@@ -205,3 +205,4 @@ pl:
   label_project_workflow_generic_workflow: ogólny przepływ pracy
   label_project_workflow_of_project: przepływ pracy projektu %{project}
   text_project_workflow_copy_generic_confirm: "Ta kopia zastępuje ogólny przepływ pracy dla wybranych typów zagadnień i ról. Liczba projektów, które go tam stosują i będą używać skopiowanych reguł: %{count}. Skopiować?"
+  text_project_workflow_admin_readonly_generic: "Każdy projekt w tym wyborze stosuje ogólny przepływ pracy dla tych typów zagadnień i ról. Poniżej pokazano go dla odniesienia i nie można go tu zmienić; nadaj projektom własny przepływ pracy powyżej albo zmień sam ogólny przepływ pracy."

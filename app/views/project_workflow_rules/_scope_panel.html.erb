@@ -62,7 +62,7 @@
         makes the empty grid readable, and the sentence also states that Save
         will not change such a combination: taking a workflow over is one of the
         three actions above, never a side effect of pressing Save (INV-3). %>
-    <% if state.inheriting.positive? %>
+    <% if state.inheriting.positive? && !@project_workflow_readonly_generic %>
       <p class="project-workflow-scope-inheriting">
         <em><%= l(:text_project_workflow_scope_inheriting_note, count: state.inheriting) %></em>
       </p>

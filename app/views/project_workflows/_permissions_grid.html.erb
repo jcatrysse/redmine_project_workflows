@@ -7,8 +7,10 @@
   text in both cases -- "Read-only", "Required" -- because a colour alone would
   not say which of the two a cell is.
 
-  Locals: editable.
+  Locals: editable, size (read-only only: the pairs one cell stands for, 1 by
+  default -- see _readonly_transitions).
 %>
+<% size = local_assigns[:size] || 1 %>
 <table class="list workflows fields_permissions">
 <thead>
   <tr>
@@ -44,7 +46,7 @@
             <%= field_permission_tag(@permissions, status, field, @roles) %>
             <% unless status == @statuses.last %><a href="#" class="repeat-value" title="<%= l(:button_copy) %>">&#187;</a><% end %>
           <% else %>
-            <%= project_workflow_permission_label(@permissions[status.id][key]) %>
+            <%= project_workflow_permission_label(@permissions[status.id][key], size) %>
           <% end %>
         </td>
       <% end %>

@@ -8,8 +8,14 @@
   exists because there is nothing to submit here and a form that cannot be
   saved is worse than none.
 
-  Locals: name, workflows.
+  Also the administration matrices' view of a selection that follows the
+  generic workflow throughout (UX-10), where one cell can stand for several
+  (tracker, role) pairs: a cell the pairs disagree on is shown as core's mixed
+  cell, a disabled "(No change)".
+
+  Locals: name, workflows, size (the pairs one cell stands for; 1 by default).
 %>
+<% size = local_assigns[:size] || 1 %>
 <table class="list workflows transitions transitions-<%= name %>">
 <thead>
   <tr>
@@ -38,10 +44,16 @@
       <% end %>
     </td>
     <% @statuses.each do |new_status| %>
-      <% checked = (old_status == new_status) || transition_counts[[old_status, new_status]].positive? %>
+      <% count = transition_counts[[old_status, new_status]] %>
+      <% checked = (old_status == new_status) || count >= size %>
       <td class="no-tooltip <%= 'enabled' if checked %>" title="<%= old_status_name %> &#187; <%= new_status.name %>">
-        <%= check_box_tag "readonly_transitions[#{old_status.try(:id) || 0}][#{new_status.id}][#{name}]",
-                          '1', checked, disabled: true, id: nil %>
+        <% if old_status != new_status && count.positive? && count < size %>
+          <%= select_tag "readonly_transitions[#{old_status.try(:id) || 0}][#{new_status.id}][#{name}]",
+                         options_for_select([[l(:label_no_change_option), '']]), disabled: true, id: nil %>
+        <% else %>
+          <%= check_box_tag "readonly_transitions[#{old_status.try(:id) || 0}][#{new_status.id}][#{name}]",
+                            '1', checked, disabled: true, id: nil %>
+        <% end %>
       </td>
     <% end %>
   </tr>

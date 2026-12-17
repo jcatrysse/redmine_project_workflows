@@ -148,8 +148,15 @@ module ProjectWorkflowsHelper
   # An empty cell is left empty, exactly as the editable grid's select is: the
   # field is neither read-only nor required, which is the default and needs no
   # word of its own.
-  def project_workflow_permission_label(rules)
-    case Array(rules).first
+  #
+  # +size+ is the number of (tracker, role) pairs one cell stands for on an
+  # administration matrix (UX-10); where they disagree the cell says so with
+  # core's own "(No change)", as the editable grid does.
+  def project_workflow_permission_label(rules, size = 1)
+    rules = Array(rules)
+    return l(:label_no_change_option) if rules.any? && (rules.uniq.size > 1 || rules.size < size)
+
+    case rules.first
     when 'readonly' then l(:label_readonly)
     when 'required' then l(:label_required)
     end

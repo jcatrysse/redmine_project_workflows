@@ -22,7 +22,7 @@
     "more than one workflow per cell" test below -- the actions exist whatever
     the size of the selection, so the counter and the undo have to as well --
     and only on the matrix that has them. %>
-<% if rule_type == ProjectWorkflowScope::TRANSITIONS %>
+<% if rule_type == ProjectWorkflowScope::TRANSITIONS && !@project_workflow_readonly_generic %>
   <%= render partial: 'redmine_project_workflows/bulk_undo' %>
 <% end %>
 
@@ -36,7 +36,7 @@
           scopes: project_workflow_selection_scopes) %>
     <em>
       <%= l(:text_project_workflow_bulk_legend, no_change: l(:label_no_change_option)) %>
-      <% if rule_type == ProjectWorkflowScope::TRANSITIONS %>
+      <% if rule_type == ProjectWorkflowScope::TRANSITIONS && !@project_workflow_readonly_generic %>
         <%= l(:text_project_workflow_bulk_legend_actions, no_change: l(:label_no_change_option)) %>
       <% end %>
     </em>

@@ -134,6 +134,22 @@ module RedmineProjectWorkflows
       )
     end
 
+    # Whether the matrix is a selection of projects that all follow the generic
+    # workflow for every tracker and role in it (UX-10, Jan 2026-12-16). Such a
+    # selection stores no rules, so its own grid is empty and saving it changes
+    # nothing; the screen shows the generic rules instead, read-only, as the
+    # project's own Workflow tab does. A selection that includes the generic
+    # workflow itself, or any combination with a scope, keeps the editable grid.
+    def readonly_generic?(state)
+      !@global_selected && state.state == :inherits
+    end
+
+    # The population the grid reads: the generic workflow for a read-only
+    # selection, the selection's own otherwise (INV-4 either way).
+    def displayed_workflow_project_ids
+      @project_workflow_readonly_generic ? [nil] : workflow_project_ids
+    end
+
     # Strips core's "no change" option out of a submitted matrix, at whatever depth
     # the leaves are: transitions nest status/status/rule and permissions
     # status/field.
