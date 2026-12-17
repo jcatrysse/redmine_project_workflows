@@ -180,9 +180,9 @@ module RedmineProjectWorkflows
       def state
         return :verified if verified? && !measurable?
         return :unmeasured unless measurable?
-        return(drift.empty? ? :verified : :drifted) if verified?
+        return :drifted if drift.any?
 
-        drift.empty? ? :unverified : :drifted
+        verified? ? :verified : :unverified
       end
 
       # Whether the drift half of the question can be answered on this Ruby at
