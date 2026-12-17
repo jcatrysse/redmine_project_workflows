@@ -190,6 +190,27 @@ Screenshots: `docs/audit/ux-fix-round1-2026-12-17/` — the after shots this rep
 cites, at Chromium 1366 (PNG, 256 colours), plus the diagram at Firefox 1024; the
 walk regenerates the full set.
 
+## Locale keys
+
+Every new key is in all eight files (`spec/locales_spec.rb` asserts parity). Each
+translation reuses the wording of the nearest key that already existed in the same
+file:
+
+| New key(s) | Patterned on (same file) |
+|---|---|
+| `label_project_workflow_tab` | `label_project_workflow_rules` |
+| `label_project_workflow_bulk_row_menu`, `_bulk_column_menu` | `label_project_workflow_bulk_row`, `_bulk_column` |
+| `notice_project_workflow_copied`, `label_project_workflow_copy_part` | `notice_project_workflow_enabled_copy`, `label_project_workflow_copy_item` |
+| `label_project_workflow_copy_each_own`, `_generic_workflow`, `_of_project` | `label_project_workflow_count_own`, `_count_inherits` |
+| `text_project_workflow_copy_generic_confirm`, `text_project_workflow_admin_readonly_generic` | `text_project_workflow_readonly_generic` |
+| `notice_project_workflow_generic_not_reached_transitions`, `_permissions` | `label_project_workflow_count_own`, `label_project_workflow_inventory` |
+| `text_project_workflow_diagnostics_verified_drifted` (and the new `_verified`) | `text_project_workflow_diagnostics_verified`, `_drifted` |
+| `label_project_workflow_rule_count`, `label_project_workflow_unit_rules`, `_unit_arrows` | `text_project_workflow_bulk_changed` (*workflow rule(s)*), `text_project_workflow_graph_edge_ceiling` (*arrows*) |
+| `label_project_workflow_last_change` | `label_project_workflow_diagnostics_changed` |
+| `text_project_workflow_graph_legend_both`, `_scaled`, `_needs_script`, `label_project_workflow_graph_fit`, `_full_size` | `text_project_workflow_graph_legend_solid`, `_legend_dashed`, `label_project_workflow_graph_table` |
+| `text_project_workflow_permissions_several_roles` | `label_project_workflow_count_own` and the permission matrix's own *read-only* / *required* words |
+| settings labels and texts reworded (UX-22) | the keys they replace, same file |
+
 ## Class B choices
 
 All in `docs/DECISIONS.md` under *Open — for Jan — 2026-12-17*: the copy
