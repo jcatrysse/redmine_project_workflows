@@ -66,10 +66,11 @@ module RedmineProjectWorkflows
 
       @selected_projects = @all_selected ? @projects : selection.records
       @projects_for_update = @selected_projects
-      # Only for a selection that named one project: 'all' on an installation
-      # that happens to have a single project is still a whole-installation
-      # selection, and @project drives the layout.
-      @project = @selected_projects.first if !@all_selected && @selected_projects.one?
+      # Deliberately no @project, even for a selection of one project (UX-06).
+      # Setting it made the admin layout draw that project's header and menu
+      # above an Administration page, and the frame changed under the user with
+      # the selection. The heading names the project instead; see
+      # ProjectWorkflowMatrixHelper#project_workflow_matrix_title.
     end
 
     # The copy form's target selector, which is a different control from the

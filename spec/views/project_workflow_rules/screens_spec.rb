@@ -527,6 +527,58 @@ describe ProjectWorkflowRulesController, type: :controller do
     end
   end
 
+  # UX-06 and UX-11 of the 2026-12-16 walk. A selection of one project set
+  # @project, and the admin layout then drew that project's header and project
+  # menu above an Administration page -- a click on its *Settings* left
+  # Administration. Both matrices also had one heading and one browser title.
+  describe 'the frame and the heading' do
+    def html_title
+      response.body[%r{<title>(.*?)</title>}m, 1].to_s
+    end
+
+    it 'stays in Administration for a selection of one project' do
+      get_transitions(project_id: [project.id.to_s])
+
+      expect(css_select('#main-menu')).to be_empty
+      expect(css_select('#admin-menu')).not_to be_empty
+      expect(assigns(:project)).to be_nil
+    end
+
+    it 'names the area, the project and the matrix in the heading and the title' do
+      get_transitions(project_id: [project.id.to_s])
+
+      heading = css_select('h2').first
+      expect(heading.text.squish).to eq("#{I18n.t(:label_project_workflow_rules)} » #{project.name} » " \
+                                        "#{I18n.t(:label_status_transitions)}")
+      expect(heading.css('a').first['href']).to eq('/project_workflow_rules')
+      expect(html_title).to start_with("#{I18n.t(:label_status_transitions)} - #{project.name} - " \
+                                       "#{I18n.t(:label_project_workflow_rules)}")
+    end
+
+    it 'names the field permissions matrix, and the generic workflow when that is the selection' do
+      get_permissions(project_id: ['global'])
+
+      expect(css_select('h2').first.text.squish).to eq(
+        "#{I18n.t(:label_project_workflow_rules)} » #{I18n.t(:label_project_workflows_global)} » " \
+        "#{I18n.t(:label_fields_permissions)}"
+      )
+    end
+
+    it 'names no workflow for a selection of several' do
+      get_transitions(project_id: ['global', project.id.to_s])
+
+      expect(css_select('h2').first.text.squish).to eq(
+        "#{I18n.t(:label_project_workflow_rules)} » #{I18n.t(:label_status_transitions)}"
+      )
+    end
+
+    it 'stays in Administration on the summary for a selection of one project' do
+      get :index, params: { project_id: [project.id.to_s] }
+
+      expect(css_select('#main-menu')).to be_empty
+    end
+  end
+
   # UX-10 of the 2026-12-16 walk, Jan's decision of 2026-12-16. A selection of
   # projects that all follow the generic workflow showed an empty, editable grid
   # and a sentence saying that saving it changes nothing, while the project's own

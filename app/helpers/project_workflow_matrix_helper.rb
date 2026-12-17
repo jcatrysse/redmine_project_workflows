@@ -220,4 +220,25 @@ module ProjectWorkflowMatrixHelper
       project_workflow_copy_confirm: l(:text_project_workflow_copy_generic_confirm)
     }
   end
+
+  # The heading and browser title of an administration matrix (UX-06, UX-11):
+  # the area, the workflow the selection names when it names one, and the
+  # matrix -- `Project workflows » Beta » Status transitions`. A selection of
+  # several workflows is described by the selector right below.
+  def project_workflow_matrix_title(matrix_label)
+    crumbs = [[l(:label_project_workflow_rules), project_workflow_rules_path]]
+    name = project_workflow_selection_name
+    crumbs << name if name
+    title(*crumbs, matrix_label)
+  end
+
+  # The one workflow the selection names, or nil for several.
+  def project_workflow_selection_name
+    return nil if @all_selected.present?
+
+    projects = Array(@selected_projects)
+    return l(:label_project_workflows_global) if projects.empty?
+
+    projects.first.name if projects.one? && !@global_selected
+  end
 end
