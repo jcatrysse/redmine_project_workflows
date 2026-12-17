@@ -33,13 +33,23 @@
 #
 #   1. read the diff, and decide whether the plugin's copy must follow;
 #   2. change the copy if it must, with a test;
-#   3. only then update the digest below, in the same commit.
+#   3. only then add the new digest below, in the same commit.
 #
-# Updating the digest first is the one thing that makes this file worse than
-# having no file. The spec prints the method, the host and both digests, and the
+# Adding the digest first is the one thing that makes this file worse than
+# having no file. The spec prints the method, the host and the digests, and the
 # body itself is at core's own source_location.
 #
-# The digests are QUOTED. A SHA256 that happens to be all digits is parsed as an
+# SEVERAL KNOWN-GOOD BODIES. A method's entry is one quoted digest, or a list
+# when more than one body of core is known to be right for the plugin's copy
+# within one minor -- a release and a stable branch that has moved on since, as
+# 7.0.4 and 7.0-stable since #44721 do for Issue#tracker=. Each list item is a
+# `digest` and a `from` saying which Redmine that body is (release, branch,
+# revision): a digest nobody can trace back to a body is not something the next
+# reader can check. Add to the list in step 3, with its `from`; drop an entry
+# only when no supported Redmine has that body any more. A body that is in no
+# list is drift, exactly as before.
+#
+# The digests are QUOTED, in a list as well. A SHA256 that happens to be all digits is parsed as an
 # Integer otherwise, and the comparison then fails against every host for a
 # reason that has nothing to do with core -- found while probing this gate with a
 # deliberately wrong all-zero digest.
@@ -213,7 +223,11 @@ minors:
     digests:
       'Issue#new_statuses_allowed_to': '05489777c09e44ea90d93e75f647e0b2f8ca492ae2e2bbad5050ab7e1d8c9314'
       'Issue#roles_for_workflow': '530ca77e7228e4d99f735bc625aae012657f4ecefb5f3399a2f06debb306731b'
-      'Issue#tracker=': 'd2af7b8c34ddc05a162e2e49d31bd403d744512648359a2f0ce7d72167d5940f'
+      'Issue#tracker=':
+        - digest: 'd2af7b8c34ddc05a162e2e49d31bd403d744512648359a2f0ce7d72167d5940f'
+          from: '7.0.4, and 7.0-stable before git c71c4b0'
+        - digest: '0d62b886c1fd3441321fd6025dbd7cbda0b4093000f08ea7957dbe9653c99389'
+          from: '7.0-stable since git c71c4b0 (r25616-r25637, #44721): starts with @invalid_tracker_id = nil'
       'Issue#workflow_rule_by_attribute': '27764fe9e491dd28af3ae8be77a887ce39c503541d238a755b6870bc322d5824'
       'Project#copy': '83f58b8210c24d0c802d7430746d0960d15477758976684cd2b9c23baa4e0d4c'
       'Project#rolled_up_statuses': 'ce884e465f2b2f9f3b771057be80b77385e5fce58eb2bfdf91e375acaf836161'

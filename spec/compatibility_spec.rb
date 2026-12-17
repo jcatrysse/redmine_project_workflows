@@ -222,6 +222,37 @@ describe RedmineProjectWorkflows::Compatibility do
 
       expect(added.status).to eq(:added)
     end
+
+    # Several known-good bodies for one method within one minor, each with
+    # where it comes from -- a release and a stable branch that has moved on, as
+    # 7.0.4 and 7.0-stable have for Issue#tracker=. The host's body may be any
+    # of them.
+    it 'accepts any of the known-good bodies listed for a method' do
+      measured = RedmineProjectWorkflows::Services::CoreMethodDigest.digests
+      listed = [{ 'digest' => 'z' * 64, 'from' => 'an older release' },
+                { 'digest' => measured.fetch('Issue#tracker='), 'from' => 'this branch' }]
+      described_class.data_file = manifest_file(minor: '99.9', digests: measured.merge('Issue#tracker=' => listed))
+
+      expect(described_class.drift_against('99.9')).to be_empty
+      expect(described_class.digests_for('99.9')['Issue#tracker=']).to eq(['z' * 64, measured.fetch('Issue#tracker=')])
+      expect(described_class.known_bodies_for('99.9')['Issue#tracker='].map { |body| body['from'] })
+        .to eq(['an older release', 'this branch'])
+    end
+
+    # A list is a set of known bodies, not a wildcard: a body that is in none of
+    # them is drift, and the entry says which ones it was compared with.
+    it 'still reports a body that is none of the listed ones' do
+      measured = RedmineProjectWorkflows::Services::CoreMethodDigest.digests
+      listed = [{ 'digest' => 'z' * 64, 'from' => 'one release' }, { 'digest' => 'w' * 64, 'from' => 'another' }]
+      described_class.data_file = manifest_file(minor: '99.9', digests: measured.merge('Issue#tracker=' => listed))
+
+      drifted = described_class.drift_against('99.9')
+
+      expect(drifted.map(&:method_name)).to eq(['Issue#tracker='])
+      expect(drifted.first.status).to eq(:changed)
+      expect(drifted.first.expected).to eq(['z' * 64, 'w' * 64])
+      expect(drifted.first.actual).to eq(measured.fetch('Issue#tracker='))
+    end
   end
 
   describe 'what it says in the log' do

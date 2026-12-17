@@ -43,6 +43,7 @@ module RedmineProjectWorkflows
     # is the one that raises NoMethodError rather than answering differently) or
     # +:added+ (core now defines a method the plugin only added, so the plugin's
     # version silently shadows a core method nobody compared it against).
+    # +expected+ is the list of known-good digests, empty for +:added+.
     Drift = Struct.new(:method_name, :status, :expected, :actual, :source, keyword_init: true)
 
     class << self
@@ -97,8 +98,23 @@ module RedmineProjectWorkflows
         minors.key?(minor)
       end
 
+      # "Issue#tracker=" => every digest of core's body known to be right for
+      # the plugin's copy on +minor+. The manifest holds one quoted digest or a
+      # list of { digest, from } entries (see its header); both read as a list,
+      # so every caller compares by membership.
       def digests_for(minor)
-        minors.dig(minor, 'digests') || {}
+        known_bodies_for(minor).transform_values { |bodies| bodies.map { |body| body['digest'] } }
+      end
+
+      # The same, with where each body comes from: "Issue#tracker=" =>
+      # [{ "digest" => ..., "from" => ... }]. A plain digest has no recorded
+      # origin beyond the minor it is filed under.
+      def known_bodies_for(minor)
+        (minors.dig(minor, 'digests') || {}).transform_values do |entry|
+          Array(entry).map do |body|
+            body.is_a?(Hash) ? body.slice('digest', 'from') : { 'digest' => body, 'from' => nil }
+          end
+        end
       end
 
       # "Issue#roles_for_workflow" => why the plugin depends on it. Core methods
@@ -203,9 +219,10 @@ module RedmineProjectWorkflows
         expected = digests_for(minor)
 
         (expected.keys | actual.keys).sort.filter_map do |name|
-          next if expected[name] == actual[name]
+          known = expected[name] || []
+          next if known.include?(actual[name])
 
-          drift_entry(name, expected[name], actual[name])
+          drift_entry(name, known, actual[name])
         end
       end
 
@@ -252,7 +269,7 @@ module RedmineProjectWorkflows
       # version now shadows one nobody has compared it against.
       def drift_entry(name, expected, actual)
         status = if actual.nil? then :missing
-                 elsif expected.nil? then :added
+                 elsif expected.empty? then :added
                  else :changed
                  end
         Drift.new(method_name: name, status: status, expected: expected, actual: actual,
