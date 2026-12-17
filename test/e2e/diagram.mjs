@@ -27,7 +27,9 @@ rails(`[[${S.New}, ${S['In Progress']}, false, false], [${S['In Progress']}, ${S
 end`);
 await t.go(url);
 assert(t, await t.page.locator('details.project-workflow-graph-disclosure').count() === 0, 'a workflow with a path is drawn straight away');
-const labels = await t.page.locator('#content svg text').allTextContents();
+// Drawn in the browser by ELK since UX-25: wait for the drawing itself.
+await t.page.locator('svg.project-workflow-graph-svg').waitFor({ timeout: 15000 }).catch(() => {});
+const labels = await t.page.locator('#content svg.project-workflow-graph-svg text').allTextContents();
 assert(t, ['New', 'In Progress', 'Resolved', 'Closed'].every(n => labels.some(l => l.includes(n))), `the drawing labels the statuses (${labels.slice(0, 8).join(', ')})`);
 const diag = t.page.locator('ul.project-workflow-graph-diagnostics li');
 assert(t, (await diag.filter({ hasText: 'Nothing leads out of these' }).textContent()).includes('Closed'), 'it lists Closed as a status nothing leads out of');
@@ -60,7 +62,12 @@ await t.shot('bad-tracker-404', 'Manager: a tracker id that names nothing answer
 // Viewer: may read the diagram (view permission), for their own role too.
 await t.login('viewer');
 await t.go(`/projects/e2e-project/workflow/graph?tracker_id=${BUG}&role_id[]=${VIEW}`);
-assert(t, await t.page.locator('#content svg').count() > 0, 'the viewer sees the diagram');
+// The viewer's role runs the everything-to-everything workflow, folded away; since
+// UX-25 the drawing is made when the fold is opened, as a person opens it.
+const fold = t.page.locator('details.project-workflow-graph-disclosure summary');
+if (await fold.count()) await fold.click();
+await t.page.locator('svg.project-workflow-graph-svg').waitFor({ timeout: 15000 }).catch(() => {});
+assert(t, await t.page.locator('#content svg.project-workflow-graph-svg').count() > 0, 'the viewer sees the diagram');
 await t.shot('viewer', 'Viewer: the diagram for their own role');
 
 await t.login('reporter');

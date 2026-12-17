@@ -41,11 +41,15 @@ await t.shot('copy-done', 'Admin: after Copy, the success message; e2e-private F
 await t.go('/project_workflow_rules/copy');
 await form.locator('select[name=source_tracker_id]').selectOption(`${BUG}`);
 await form.locator('select[name=source_role_id]').selectOption(`${FULL}`);
-await Promise.all([t.page.waitForLoadState('load'), form.locator('input[type=submit]').click()]);
+// Since UX-09 (Jan, 2026-12-16) the target project is required and nothing is
+// preselected, so the browser refuses before anything is sent; the server's own
+// refusal of a request with no target is spec/controllers/project_workflow_rules_controller_spec.rb's.
+await form.locator('input[type=submit]').click();
 await t.settle();
-const msg = await t.page.locator('#flash_error, #errorExplanation, .flash.error').first().textContent().catch(() => '');
-assert(t, msg.trim().length > 0, `a copy with no target is refused with a message ("${msg.trim().slice(0, 80)}")`);
-await t.shot('copy-no-target', 'Admin: a copy without a target tracker or role is refused with a message');
+const refusal = await form.locator('#project_id_target').evaluate((e) => e.validationMessage);
+assert(t, refusal.length > 0 && t.page.url().endsWith('/project_workflow_rules/copy'),
+       `a copy with no target is refused before it is sent ("${refusal.slice(0, 80)}")`);
+await t.shot('copy-no-target', 'Admin: a copy without a target project is refused by the form itself');
 const before = rails(`puts WorkflowRule.count`);
 const st = await forge(t, 'POST', '/project_workflow_rules/duplicate',
   { source_tracker_id: `${BUG}`, source_role_id: `${FULL}`, 'target_tracker_ids[]': '999999', 'target_role_ids[]': `${FULL}` });
