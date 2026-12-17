@@ -74,12 +74,13 @@ if (itil) {
   await t.clickLink('Projects', '#top-menu');
   await t.clickLink(/^Beta$/, '#content');
   await t.clickLink('Settings', '#main-menu');
-  await t.clickLink(/^Workflow$/, '.tabs');
-  const row = p().locator('table.project-workflow-settings tbody tr', { hasText: 'Developer' }).filter({ hasText: 'Bug' }).first();
+  await t.clickLink(/^Project-specific workflows$/, '.tabs');
+  // Grouped by tracker since UX-13: the Developer line under the Bug group.
+  const row = p().locator('xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="Developer"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="Bug"]]').first();
   await t.click(row.locator('td.project-workflow-permissions a').first());
   const prow = (await p().locator('td.name').allInnerTexts()).map(s => s.trim());
   t.note('N05-rows', `rows on Beta's own Fields permissions: ${prow.join(' | ')}`);
-  await t.step('N05-project-permissions', 'Beta > Settings > Workflow > Bug x Developer field permissions', 'Impact and Urgency rows, or a sentence saying they follow / do not follow the generic rule');
+  await t.step('N05-project-permissions', 'Beta > Settings > Project-specific workflows > Bug x Developer field permissions', 'Impact and Urgency rows, or a sentence saying they follow / do not follow the generic rule');
   await t.clickLink('Compare with the generic workflow', '#content .contextual');
   await t.step('N06-compare', 'Compare with the generic workflow', 'Lists Impact required for New as only in the generic workflow');
 }

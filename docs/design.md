@@ -1344,22 +1344,42 @@ visible. Three consequences:
   nobody can read and it still computes the layout, this one is a picture nobody
   should wait for.
 
-### The five objects
+### The objects
+
+> **Since UX-25 (Jan, 2026-12-16) the layout is ELK's, in the browser.** The
+> Ruby layout below the line -- `WorkflowGraphRanking`, `WorkflowGraphLayout`,
+> `WorkflowGraphExtent` -- was removed with its spec after the walk of
+> 2026-12-16 measured it on a hub-shaped workflow: 22 of 31 arrowheads on shared
+> points, arrows through boxes, every two-way pair as two curves. What the server
+> still does is everything about the *workflow*; where the boxes go is
+> `assets/javascripts/project_workflow_graph.js` driving the vendored
+> `elk.bundled.js` (elkjs 0.12.2, GPL-3.0-or-later): layered, left to right,
+> orthogonal routing, a port per line end so a box grows where many lines meet
+> it, one line with two arrowheads for a two-way pair, filled boxes above the
+> lines, fit to the page with a *Full size* toggle. `dev/check-graph-js.mjs`
+> asserts the readability properties and determinism on ELK's real output for
+> the hub shape of the walk, a chain and every arrow kind; the fixtures it reads
+> are pinned to the helper's own output by
+> `spec/services/workflow_graph_drawing_spec.rb`.
 
 | Object | What it is |
 | --- | --- |
 | `Services::WorkflowPopulations` | the two populations one project's roles resolve to, as **finished** relations. Shared with WP8's `TransitionMapQuery`, which is why it exists: **INV-4** written twice is INV-4 with two places to get it wrong. A relation cannot be built there without a `project_id` -- `nil` for the generic rows, an id for a project's own |
 | `Services::WorkflowGraphQuery` | nodes, edges and the per-role INV-3 state for one (project, tracker, role ids). A query object of its own rather than a mode on `TransitionMapQuery`, which reads the tracker, the status and the status list off one issue on purpose and has no issue here |
-| `Services::WorkflowGraphRanking` | reachability, cycle break, layers, ordering -- the graph's shape, with no coordinate anywhere in it. Run twice: once from the entry node for the main graph, and once over the band's own sub-graph with every band node a root, so that the statuses no new issue can reach get columns of their own rather than one flat row (finding F04) |
-| `Services::WorkflowGraphLayout` | coordinates, routing and the text. Plus `WorkflowGraphText`, which fits a status name into a fixed box |
-| `Services::WorkflowGraphExtent` | how far the finished drawing runs, measured over the paths as well as the boxes. A class of its own because getting it wrong clips arcs with no error anywhere |
+| `Services::WorkflowGraphDrawing` | what the browser draws: each status's name fitted into a box (`WorkflowGraphText`), which statuses a new issue cannot reach (a dashed box, and the first diagnostic), and the moves with their kind, a two-way pair of the same kind merged into one line. Pure, no I18n |
+| `project_workflow_graph.js` + `elk.bundled.js` | the layout and the SVG, in the browser (UX-25) |
+
+*Superseded by UX-25, kept for the record:* the WP9 layout ran in Ruby as
+`WorkflowGraphRanking` (reachability, cycle break, layers, ordering),
+`WorkflowGraphLayout` (coordinates, routing, text) and `WorkflowGraphExtent` (the
+drawn extent); the two properties below were its specs.
 
 **Availability -- WP8's honesty clause -- has no meaning here.** There is no issue
 and no reader identity to judge an edge against, so no edge carries whether it is
 offered right now; the drawing says what the workflow permits. The panel remains
 the place to ask about one issue, and it links here.
 
-### Two properties that carry specs of their own
+### Two properties that carried specs of their own (WP9; now asserted on ELK's output by `dev/check-graph-js.mjs`)
 
 **The `viewBox` comes from the drawn extent**, not from the node positions. The
 returning arcs bow below the rows; a `viewBox` derived from the boxes alone clips

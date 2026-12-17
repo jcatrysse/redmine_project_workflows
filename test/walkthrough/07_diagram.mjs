@@ -15,18 +15,18 @@ await t.login('wt-manager');
 await t.menu(/^Projects$/, '#top-menu');
 await t.clickLink(/^Delta$/, '#content');
 await t.menu(/^Settings$/, '#main-menu');
-await t.clickLink(/^Workflow$/, '.tabs');
-await t.step('D01-tab', 'Projects > Delta > Settings > Workflow', 'WT Hub x Developer: own workflow, 31 rules');
-const row = p().locator('table.project-workflow-settings tbody tr')
-  .filter({ has: p().locator('td.name', { hasText: /^WT Hub$/ }) })
-  .filter({ has: p().locator('td.name', { hasText: /^Developer$/ }) }).first();
-await t.click(row.locator('a', { hasText: 'Workflow diagram' }).first());
+await t.clickLink(/^Project-specific workflows$/, '.tabs');
+await t.step('D01-tab', 'Projects > Delta > Settings > Project-specific workflows', 'WT Hub x Developer: own workflow, 31 rules');
+// Grouped by tracker since UX-13; the diagram is the row's icon at its end.
+const row = p().locator('xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="Developer"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="WT Hub"]]').first();
+await t.click(row.locator('a.project-workflow-graph-link').first());
 const folded = p().locator('details summary').first();
 if (await folded.isVisible().catch(() => false)) {
   t.note('D02-folded', 'the drawing was folded behind "show anyway"');
   await t.click(folded);
 }
-await p().locator('svg').first().waitFor({ timeout: 10000 }).catch(() => {});
+// Drawn in the browser since UX-25: wait for the drawing, not for any <svg>.
+await p().locator('svg.project-workflow-graph-svg').first().waitFor({ timeout: 15000 }).catch(() => {});
 
 // Geometry, read from the SVG the page drew.
 const metrics = await p().evaluate(() => {
@@ -53,6 +53,11 @@ const metrics = await p().evaluate(() => {
     const to = boxes.find(b => near(end, b));
     const key = `${Math.round(end.x)},${Math.round(end.y)}`;
     ends[key] = (ends[key] || 0) + 1;
+    // A two-way line (UX-25) carries an arrowhead at its start too.
+    if (path.classList.contains('both')) {
+      const skey = `${Math.round(start.x)},${Math.round(start.y)}`;
+      ends[skey] = (ends[skey] || 0) + 1;
+    }
     if (from && to) pairs.add(`${from.name}>${to.name}`);
     const hit = new Set();
     for (let s = 4; s < len - 4; s += 4) {
@@ -68,6 +73,10 @@ const metrics = await p().evaluate(() => {
   const sharedEnds = Object.values(ends).filter(n => n > 1);
   return {
     viewBox: `${vb.width}x${vb.height}`, rendered: `${Math.round(svg.getBoundingClientRect().width)}x${Math.round(svg.getBoundingClientRect().height)}`,
+    container: svg.parentElement ? svg.parentElement.clientWidth : null,
+    fitsContainer: svg.parentElement ? svg.getBoundingClientRect().width <= svg.parentElement.clientWidth + 1 : null,
+    scaledNoteShown: (() => { const n = document.querySelector('.project-workflow-graph-scaled'); return n ? getComputedStyle(n).display !== 'none' : null; })(),
+    twoWayLines: svg.querySelectorAll('path.project-workflow-graph-edge.both').length,
     boxes: boxes.length, paths: paths.length,
     arrowheadsSharingAPoint: sharedEnds.reduce((a, b) => a + b, 0), largestPileOfArrowheads: Math.max(0, ...sharedEnds),
     pathBoxCrossings: crossings, crossed,
@@ -78,7 +87,7 @@ const metrics = await p().evaluate(() => {
   };
 });
 t.note('D02-metrics', JSON.stringify(metrics));
-await t.step('D02-diagram', 'Click "Workflow diagram" on the WT Hub x Developer row', 'A drawing in which each move can be followed', { extra: { metrics } });
+await t.step('D02-diagram', 'Click the diagram icon on the WT Hub x Developer row', 'A drawing in which each move can be followed', { extra: { metrics } });
 const figure = p().locator('div.project-workflow-graph').first();
 if (await figure.count()) {
   await figure.screenshot({ path: `${process.env.WT_OUT || 'docs/audit/ux-2026-12-16'}/${t.INSTALL}-diagram-D03-figure-${t.BROWSER}-${t.WIDTH}.png` });
@@ -88,5 +97,17 @@ if (await figure.count()) {
 const svgMarkup = await p().locator('svg.project-workflow-graph-svg').evaluate(e => e.outerHTML).catch(() => null);
 if (svgMarkup && t.BROWSER === 'chromium' && t.WIDTH === 1366) {
   fs.writeFileSync(`${process.env.WT_OUT || 'docs/audit/ux-2026-12-16'}/${t.INSTALL}-diagram-D04-drawing.svg`, svgMarkup);
+}
+// A small chain beside the hub: Feature x Developer in Alpha follows the
+// generic workflow, a few statuses in a row.
+await t.menu(/^Projects$/, '#top-menu');
+await t.clickLink(/^Alpha$/, '#content');
+await t.menu(/^Settings$/, '#main-menu');
+await t.clickLink(/^Project-specific workflows$/, '.tabs');
+const chainRow = p().locator('xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="Developer"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="Feature"]]').first();
+if (await chainRow.count()) {
+  await t.click(chainRow.locator('a.project-workflow-graph-link').first());
+  await p().locator('svg.project-workflow-graph-svg').first().waitFor({ timeout: 15000 }).catch(() => {});
+  await t.step('D05-chain', 'Alpha > Feature x Developer, the diagram icon', 'A small workflow, drawn at its own size');
 }
 await t.done();

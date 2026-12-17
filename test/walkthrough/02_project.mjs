@@ -1,4 +1,5 @@
-// Walk 2: project settings -> Workflow, as the manager, the viewer and the
+// Walk 2: project settings -> Project-specific workflows (the tab called
+// "Workflow" until UX-20), as the manager, the viewer and the
 // roles that must be refused. Starts on My page each time and moves by the
 // visible controls; typed addresses are only used to prove a refusal.
 import { walk } from './lib.mjs';
@@ -12,17 +13,21 @@ async function openSettingsTab(projectName) {
   const settings = p().locator('#main-menu a, .flyout-menu a', { hasText: /^Settings$|^Instellingen$/ });
   if (!(await settings.count())) return false;
   if ((await t.menu(/^Settings$|^Instellingen$/, '#main-menu')) === false) return false;
-  const tab = p().locator('.tabs a', { hasText: /^Workflow$/ }).first();
+  const tab = p().locator('.tabs a', { hasText: /^Project-specific workflows$|^Projectspecifieke workflows$/ }).first();
   if (!(await tab.count())) return false;
   await t.click(tab);
   return true;
 }
 
-// Finds the table row of a tracker and role on the Workflow tab.
-const row = (tracker, role) => p().locator('table.project-workflow-settings tbody tr')
-  .filter({ has: p().locator('td.name', { hasText: new RegExp(`^${tracker}$`) }) })
-  .filter({ has: p().locator('td.name', { hasText: new RegExp(`^${role}$`) }) }).first();
+// Finds the line of a tracker and role on the tab: since UX-13 the lines are
+// grouped under a row per tracker, and the role's name is the link.
+const row = (tracker, role) => p().locator(`xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="${role}"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="${tracker}"]]`).first();
 const cell = (tracker, role, kind) => row(tracker, role).locator(`td.project-workflow-${kind}`);
+// The INV-3 actions are in the matrix head since UX-13: open the matrix, then act.
+async function headAction(tracker, role, text) {
+  await t.click(row(tracker, role).locator('td.name a').first());
+  await t.click(p().locator('.project-workflow-scope a', { hasText: text }).first());
+}
 
 // ---------------------------------------------------------------- manager
 await t.login('wt-manager');
@@ -38,12 +43,10 @@ await t.step('P03-readonly-generic', 'Click the count of Bug x Developer before 
 await t.clickLink('Settings', '#content .contextual');
 await t.step('P04-back', 'Click Settings in the contextual menu of the matrix', 'Back on the Workflow tab');
 
-// Take over Bug x Developer transitions as a copy.
-await t.click(cell('Bug', 'Developer', 'transitions').locator('a', { hasText: 'Give own workflow' }));
-await t.step('P05-enabled-copy', 'Give own workflow (copy of the generic one) on Bug x Developer', 'Confirmation, flash, state Own workflow');
-
-await t.click(cell('Bug', 'Developer', 'transitions').locator('a').first());
-await t.step('P06-own-matrix', 'Open the own transitions matrix', 'Editable grid with the copied rules');
+// Take over Bug x Developer transitions as a copy, from the matrix head.
+await headAction('Bug', 'Developer', 'Give own workflow (copy');
+await t.step('P05-enabled-copy', 'Open Bug x Developer, Give own workflow (copy of the generic one) in its head', 'Confirmation, flash, state Own workflow');
+await t.step('P06-own-matrix', 'The own transitions matrix', 'Editable grid with the copied rules');
 // Remove New -> Rejected and New -> Resolved, as a manager making it stricter.
 const statusIds = await p().evaluate(() => {
   const ids = {};
@@ -96,11 +99,13 @@ t.note('P12-back', `links on the diagram page mentioning Settings/Workflow: ${ba
 await openSettingsTab('Alpha');
 await t.step('P13-tab-after', 'Projects > Alpha > Settings > Workflow again', 'Bug x Developer: own workflow for both kinds');
 
-// Own empty, then back to generic, on Support x Reporter.
-await t.click(cell('Support', 'Reporter', 'transitions').locator('a', { hasText: 'Give own empty workflow' }));
-await t.step('P14-own-empty', 'Give own empty workflow on Support x Reporter', 'State Own empty workflow');
-await t.click(cell('Support', 'Reporter', 'transitions').locator('a', { hasText: 'Return to the generic workflow' }));
+// Own empty, then back to generic, on Support x Reporter, from its matrix head.
+await headAction('Support', 'Reporter', 'Give own empty workflow');
+await t.step('P14-own-empty', 'Open Support x Reporter, Give own empty workflow', 'State Own empty workflow');
+await t.click(p().locator('.project-workflow-scope a', { hasText: 'Return to the generic workflow' }).first());
 await t.step('P15-returned', 'Return to the generic workflow on Support x Reporter', 'State Follows the generic workflow');
+await t.clickLink('Settings', '#content .contextual');
+await t.step('P15b-tab', 'Settings in the contextual menu', 'Back on the tab, Support x Reporter follows the generic workflow');
 
 // A save that changes nothing.
 await t.click(cell('Bug', 'Developer', 'transitions').locator('a').first());

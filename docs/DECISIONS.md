@@ -1068,3 +1068,57 @@ All Class A unless it says otherwise.
 | Date | Question | Decision | Why |
 | --- | --- | --- | --- |
 | 2026-10-14 | Grant the new permissions to the roles that held "the old ones" on an upgrade from 0.0.3 | **No data migration; documented in `docs/operations.md`** | 0.0.3 registered no permissions, so there is nothing of ours to carry over and nobody loses access (its screens were admin-only, and still are for administrators). The only role grants of `manage_project_workflow` on such a host are redmine_custom_workflows', which registers that name; mapping them would widen who may edit project workflows. Migration 006 already leaves them alone for this reason. Reversible: a grant is one tick per role. |
+
+## Decided (Jan) — 2026-12-16/17, UX fix round 1
+
+Answers to the open scenarios of `docs/audit/ux-walkthrough-2026-12-16.md`, built
+on branch `fix/ux-round1`. Report: `docs/audit/ux-fix-round1-2026-12-17.md`.
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-16 | Copy screen, target project (UX-09) | **Nothing preselected — reverses C01 (2026-08-26) to option A** | The target project control starts empty and is required; the server already refused a copy with no target (2026-08-28). After a copy the notice names the source workflow, tracker and role, the target workflows, trackers and roles, and the number of rules written. A copy whose target includes the generic workflow asks first, naming how many projects follow it for the chosen trackers and roles. |
+| 2026-12-16 | Name of the project settings tab (UX-20) | **"Project-specific workflows"** | Beside redmine_custom_workflows' *Custom workflows*, core's *Workflow* read as the same thing. Translations derived from `label_project_workflow_rules` in each file. Core's own *Workflow* wording elsewhere is unchanged. |
+| 2026-12-16 | Measure a verified Redmine on the diagnostics page (UX-07) | **Always measure — changes ADR-002** | Every host, a verified minor included, by membership in the known-good list (several bodies per method since `e2bde17`). One red line per changed core piece. The text says what is true: CI is started by hand, the measurement is live. Dated amendment in `docs/adr/ADR-002-compatibility-as-an-object.md`; README and `docs/compatibility.md` updated. |
+| 2026-12-16 | An administration matrix selection that follows the generic workflow throughout (UX-10) | **Shown read-only with the generic rules, as the project tab does — changes the autonomous decision of 2026-08-26 ("a matrix save never creates a scope", option A with a sentence) to option C for that case** | A mixed selection, or one that includes the generic workflow itself, keeps the editable grid and the sentence. Still no scope created by a save (INV-3 unchanged). |
+| 2026-12-16 | The workflow diagram (UX-25) | **Option b: ELK, in the browser — changes WP9's server-side, deterministic Ruby layout** | `elkjs` 0.12.2 vendored as `assets/javascripts/elk.bundled.js`, used under GPL-3.0-or-later, licence text beside it, NOTICE in the README, loaded offline on the diagram page only. The server keeps the graph data, the fold rule and their specs. Layered, direction right, orthogonal routing, ports spread over a side; one line with two arrowheads for a two-way pair; filled boxes above the lines; fit to the page with a *Full size* toggle; the table stays and is the fallback without JavaScript. WP9's layout specs replaced by `spec/services/workflow_graph_drawing_spec.rb` and `dev/check-graph-js.mjs`. |
+| 2026-12-16 | The core hook (study on `study/core-copies-2026-12`) | **Not in this round** | The copied core methods are unchanged by this branch. |
+| 2026-12-17 | Locale keys (appended rule 8 against `spec/locales_spec.rb`) | **Every new key in all eight files, each derived from the nearest existing key in that file** | "Never weaken a test" wins over rule 8's en+nl/fr/de/es; the coordinator records it as the same exception being confirmed for redmine_reporter_dashboards. |
+
+## Decided (autonomous) — 2026-12-17, UX fix round 1
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-17 | UX-06: a one-project selection on an administration matrix | **No `@project` on the plugin's administration screens; the heading names the project** | Class A: no core Administration page sets `@project`; `Project workflows » Beta » Status transitions`, and the browser title the same in reverse (also UX-11). |
+| 2026-12-17 | UX-01..04, UX-15 | **Core's idioms: `menu_item`, the area's contextual menu on every screen, one title, `after: :workflows`, breadcrumbs on the project screens** | Class A. |
+| 2026-12-17 | UX-18: the panel link where the status is plain text | **An icon with its words, after the status, by moving the fifth override's anchor to the `<p>` that holds the same erb** | Class A. Still five overrides in three files; the design table updated; the INV-9 example asserts the new place. |
+| 2026-12-17 | UX-22/23: rake output | **One line and a non-zero exit for every refusal; no internal references in `rake -T`; "restart Redmine" at the end of the uninstall** | Class A. |
+| 2026-12-17 | UX-08: plugin settings | **Short labels, the unit after the field, one line of help** | Class A, as core's Issue tracking settings. |
+
+## Open — for Jan — 2026-12-17, UX fix round 1
+
+Each is built on the safest reversible default; the build did not wait.
+
+- **Choice:** how the copy screen's confirmation (UX-09) asks.
+  - **Options:** A) a browser confirmation (`onsubmit`), counted in the browser from two short lists the server builds, like every other `data-confirm` in the plugin; without JavaScript the copy runs unasked. B) a server-side second step: the form comes back with a warning naming the count and a *Copy anyway* button; exact without JavaScript, one more round trip.
+  - **Recommendation:** A, which is built: it is Redmine's own idiom and the plugin's, and the count is checked by `spec/services/generic_followers_spec.rb` and `dev/check-copy-js.mjs`.
+  - **Urgent?** no — we continued with A.
+- **Choice:** the row and column actions on a matrix that is one workflow (UX-12).
+  - **Options:** A) keep them, in the new `…` drop-down per header. B) drop them there, where core's own check-all toggle does the same (the audit's suggestion; changes the scope of your 2026-08-26 decision and the INV-9 assertion's setup).
+  - **Recommendation:** A, which is built: the drop-down already removes the clutter the walk found, and B touches a decided feature.
+  - **Urgent?** no — we continued with A.
+- **Choice:** a sixth Deface override for a cross-link on core's workflow *summary* (UX-05).
+  - **Options:** A) document the way across (built: `docs/usage.md`). B) add the override, with its INV-9 assertion — which changes the override count CLAUDE.md pins in three places, and CLAUDE.md is not this build's to edit.
+  - **Recommendation:** A; B only together with a CLAUDE.md update.
+  - **Urgent?** no.
+- **Choice:** a save on a project matrix that changes nothing (UX-24).
+  - **Options:** A) keep *Successful update*, the gotcha narrowed to say so (built). B) compare before and after and say "Nothing changed".
+  - **Recommendation:** B in a later round; it is small, but it is a behaviour change on the screen a project manager uses most.
+  - **Urgent?** no.
+- **Choice:** the field rules in the issue panel (UX-19, proposal, size M).
+  - **Options:** A) not now (built). B) a third section in *Workflow for this issue* listing the fields the current status makes read-only or required for the reader's roles.
+  - **Recommendation:** B in a later round, with UX-24.
+  - **Urgent?** no.
+- **Choice:** where a status a new issue cannot reach goes in the ELK drawing (UX-25, UX-16).
+  - **Options:** A) a dashed box wherever ELK places it, named in the legend and the diagnostics (built; no band, so no line can cross one). B) a labelled group box around those statuses (ELK compound nodes).
+  - **Recommendation:** A; B if a real workflow shows several of them scattered.
+  - **Urgent?** no.

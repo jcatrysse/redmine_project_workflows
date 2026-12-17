@@ -36,10 +36,15 @@ await p().selectOption('#project_id_source', { label: 'Beta' });
 await p().selectOption('#target_tracker_ids', [{ label: 'Support' }]);
 await p().selectOption('#target_role_ids', [{ label: 'WT workflow viewer' }]);
 const targetDefault = await p().locator('#project_id_target option:checked').allInnerTexts();
-t.note('C01-target-default', `target project preselected: ${targetDefault.join(', ')}`);
+t.note('C01-target-default', `target project preselected: ${targetDefault.join(', ') || '(nothing)'}`);
 await t.step('C01-copy-filled', 'Copy: source Bug / Developer / Beta, target Support / WT workflow viewer, target project left as offered', 'Target project not chosen yet, or a clear warning that Generic is the target', { fullPage: false });
+await p().locator('#workflow_copy_form input[type=submit]').click();
+const refusal = await p().locator('#project_id_target').evaluate(e => e.validationMessage);
+t.note('C02-refused', `Copy with no target project: browser says "${refusal}", page ${p().url().replace(t.BASE, '')}`);
+await t.step('C02-copy-refused', 'Press Copy without choosing a target project', 'Refused until a target is chosen', { fullPage: false });
+await p().selectOption('#project_id_target', [{ label: 'Generic' }]);
 await t.click('#workflow_copy_form input[type=submit]');
-await t.step('C02-copy-done', 'Press Copy', 'A confirmation before the generic workflow of every project is replaced; a flash naming the target');
+await t.step('C02-copy-done', 'Choose Generic as the target project, press Copy, accept the confirmation', 'A confirmation naming how many projects follow the generic workflow; a flash naming source, target and rules');
 await t.clickLink('Administration', '#top-menu');
 const after = await coreSummaryCount('Support', 'WT workflow viewer');
 t.note('C03-after', `core summary, Support x WT workflow viewer after the copy: ${after} (was ${before})`);
@@ -63,6 +68,12 @@ t.note('M02-dropdowns', `cells rendered as dropdowns: ${noChange}`);
 const rowNew = p().locator('table.workflows tbody tr', { has: p().locator('td.name', { hasText: /^\s*New\s/ }) }).first();
 const noLink = rowNew.locator('a', { hasText: /^No$/ }).first();
 if (await noLink.count()) {
+  // Since UX-12 the actions are in a small drop-down per header.
+  const trigger = rowNew.locator('.drdn-trigger').first();
+  if (await trigger.count()) {
+    await t.click(trigger);
+    await t.step('M03a-row-menu', 'Open the row actions of New (…)', 'Yes, No, (No change)', { fullPage: false });
+  }
   await t.click(noLink);
   await t.step('M03-row-no', 'Click "No" next to the row New', 'Line above the matrix: cells changed, rules, Undo', { fullPage: false });
   const undo = p().locator('a, button', { hasText: /^Undo$/ }).first();
@@ -82,11 +93,16 @@ await t.step('M06-given', 'Give own workflow (copy of the generic one)', 'Flash,
 await t.click(p().locator('#content a', { hasText: 'Return to the generic workflow' }).first());
 await t.step('M07-returned', 'Return to the generic workflow', 'Flash, state Follows the generic workflow');
 
-// Save on a combination that follows the generic workflow: tick a box and Save.
+// Save on a combination that follows the generic workflow: since UX-10 the
+// grid is read-only, so there is nothing to tick and no Save.
 const box = p().locator('table.workflows input[type=checkbox][name^="transitions"]:not([disabled])').first();
-await box.check();
-await t.click(p().locator('#content input[type=submit][value=Save]').first());
-await t.step('M08-save-inheriting', 'Tick a box on the matrix of Alpha Sub (follows generic) and Save', 'Told nothing was saved and why, before or after');
+const save = p().locator('#content input[type=submit][value=Save]').first();
+t.note('M08-readonly', `enabled boxes: ${await box.count()}, Save buttons: ${await save.count()}`);
+if (await box.count() && await save.count()) {
+  await box.check();
+  await t.click(save);
+}
+await t.step('M08-save-inheriting', 'Look for a box to tick on the matrix of Alpha Sub (follows generic) and Save', 'Told nothing was saved and why, before or after');
 
 // Permissions tab with Generic + Beta.
 await p().selectOption('#project_id', [{ label: 'Generic' }, { label: 'Beta' }]).catch(() => {});

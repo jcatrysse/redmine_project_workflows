@@ -4,6 +4,46 @@
 
 The workflow as a drawing.
 
+### Changed — the UX walk of 2026-12-16
+
+- **The workflow diagram is laid out by ELK, in the browser** (`elkjs` 0.12.2,
+  shipped with the plugin, GPL-3.0-or-later; loaded on the diagram page only,
+  never from a CDN). Every arrow has its own place on a box, a two-way move is one
+  line with an arrowhead at each end, boxes are filled and drawn above the lines,
+  and the drawing fits the page with a *Full size* toggle. A status a new issue
+  cannot reach is a dashed box; there is no band below the drawing any more. The
+  table under it stays, and is what a browser without JavaScript shows.
+- **The project settings tab is called *Project-specific workflows*** and is an
+  overview: grouped by tracker, one line per role, the role's name as the way in,
+  each kind of rule's state in words with the rule count, the last change, and the
+  diagram and the comparison as icons. Taking a workflow over, emptying it and
+  giving it back are at the top of the matrix itself.
+- **The copy screen preselects nothing** and refuses to copy until a target
+  project is chosen. A copy into the generic workflow asks first, naming how many
+  projects follow it; afterwards the notice names what was copied where and how
+  many rules were written.
+- **An administration matrix whose projects all follow the generic workflow**
+  shows the generic rules read-only, as the project tab does, instead of an empty
+  editable grid.
+- **An administration matrix with one project stays in Administration**: no
+  project header or project menu any more. Every screen of the area keeps
+  *Project workflows* current in the administration menu, carries the area's
+  contextual menu and names itself in its heading and browser title; the menu
+  entry sits right after *Workflow*. The project screens are headed
+  `Settings » Project-specific workflows » Bug · Developer » …`.
+- **The diagnostics page measures this Redmine every time**, a tested version
+  included, and shows one red line per changed part of Redmine. It says CI runs
+  when started by hand.
+- **After a save on Redmine's own Administration → Workflow**, one line names how
+  many projects run their own workflow there and are not affected, with a link to
+  them in the inventory.
+- The row and column actions are one `…` drop-down per header; the issue form's
+  *Workflow for this issue* link carries its words where the status cannot be
+  changed; the plugin settings have short labels with the unit after the field;
+  the field-permissions matrices say how several roles combine; a refused backup
+  is one line; `rake -T` names no internal finding; the uninstall ends with
+  "restart Redmine".
+
 ### Fixed
 
 - **The issue context menu and the bulk screens no longer cost a workflow query
