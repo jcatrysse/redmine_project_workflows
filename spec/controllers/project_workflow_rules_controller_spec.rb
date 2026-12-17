@@ -1120,6 +1120,47 @@ describe ProjectWorkflowRulesController, type: :controller do
       expect(flash[:notice]).to be_present
     end
 
+    # UX-09 (walk of 2026-12-16, Jan's decision of 2026-12-16): the copy said
+    # "Successful update" and nothing else, on the screen whose every write
+    # first deletes what the target had. It now names the source, the target
+    # and the number of rules it wrote.
+    it 'names the source, the target and the number of rules in its notice' do
+      WorkflowTransition.create!(tracker_id: tracker.id, role_id: role.id,
+                                 old_status_id: old_status.id, new_status_id: new_status.id,
+                                 project_id: project.id)
+      WorkflowTransition.create!(tracker_id: tracker.id, role_id: role.id,
+                                 old_status_id: new_status.id, new_status_id: old_status.id,
+                                 project_id: project.id)
+
+      post :duplicate, params: {
+        source_tracker_id: tracker.id, source_role_id: role.id, source_project_id: project.id,
+        target_tracker_ids: [target_tracker.id], target_role_ids: [target_role.id],
+        target_project_ids: ['global']
+      }
+
+      expect(flash[:notice]).to eq(
+        "Copied the workflow of #{project.name} (#{tracker.name} × #{role.name}) to " \
+        "the generic workflow (#{target_tracker.name} × #{target_role.name}): 2 rules written."
+      )
+    end
+
+    it 'names every target workflow, the generic one first, and counts the rules of each' do
+      WorkflowTransition.create!(tracker_id: tracker.id, role_id: role.id,
+                                 old_status_id: old_status.id, new_status_id: new_status.id,
+                                 project_id: nil)
+
+      post :duplicate, params: {
+        source_tracker_id: tracker.id, source_role_id: role.id, source_project_id: 'global',
+        target_tracker_ids: [target_tracker.id], target_role_ids: [target_role.id],
+        target_project_ids: ['global', other_project.id.to_s]
+      }
+
+      expect(flash[:notice]).to eq(
+        "Copied the generic workflow (#{tracker.name} × #{role.name}) to the generic workflow, " \
+        "the workflow of #{other_project.name} (#{target_tracker.name} × #{target_role.name}): 2 rules written."
+      )
+    end
+
     # F04. The audit stamp used to cover the cross product of the target
     # trackers and roles, whatever the copy did with them. A copy whose source
     # resolves to the target itself -- "any project, any role, this tracker" --

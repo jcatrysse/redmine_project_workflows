@@ -194,3 +194,11 @@ es:
   text_project_workflow_graph_too_large: 'Este flujo de trabajo tiene %{count} cambio(s) de estado, más de los %{ceiling} que dibuja esta instalación, así que no se dibuja ni se enumeran sus diagnósticos. La tabla de abajo es el flujo de trabajo completo. Un administrador puede subir el límite en la configuración del plugin.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Dar a estos proyectos su propio flujo de trabajo copiaría %{count} regla(s) de flujo de trabajo, más que el límite de %{ceiling}. No se ha cambiado nada. Seleccione menos proyectos, tipos de petición o perfiles, dé un flujo de trabajo propio vacío, o suba el límite en la configuración del plugin.'
+  notice_project_workflow_copied:
+    one: "Se copió %{source} a %{target}: %{count} regla escrita."
+    other: "Se copió %{source} a %{target}: %{count} reglas escritas."
+  label_project_workflow_copy_part: "%{workflow} (%{trackers} × %{roles})"
+  label_project_workflow_copy_each_own: el flujo de trabajo propio de cada proyecto de destino
+  label_project_workflow_generic_workflow: el flujo de trabajo genérico
+  label_project_workflow_of_project: el flujo de trabajo de %{project}
+  text_project_workflow_copy_generic_confirm: "Esta copia sustituye el flujo de trabajo genérico para los tipos y perfiles elegidos. Proyectos que lo siguen ahí y usarán las reglas copiadas: %{count}. ¿Copiar?"

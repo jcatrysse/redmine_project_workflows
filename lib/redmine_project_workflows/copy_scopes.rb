@@ -55,14 +55,63 @@ module RedmineProjectWorkflows
       source_project_id
     end
 
-    # What the copy did, including the part nobody asked for: a combination it
-    # left with an own *empty* workflow. See ScopeCombinations.own_empty_count --
-    # reported rather than refused, because the copy is also how somebody
-    # deliberately empties a project (finding F03).
-    def report_copy(combinations)
-      flash[:notice] = l(:notice_successful_update)
+    # What the copy did, in words an administrator can check against what they
+    # meant (UX-09): which workflow, tracker and role it read, which workflows,
+    # trackers and roles it wrote, and how many rules it wrote. "Successful
+    # update" said none of that, on the one screen whose every write first
+    # deletes what the target had.
+    #
+    # Including the part nobody asked for: a combination it left with an own
+    # *empty* workflow. See ScopeCombinations.own_empty_count -- reported rather
+    # than refused, because the copy is also how somebody deliberately empties a
+    # project (finding F03).
+    def report_copy(combinations, written, source_project_id)
+      flash[:notice] = l(:notice_project_workflow_copied,
+                         count: copied_rule_count(written),
+                         source: copy_source_description(source_project_id),
+                         target: copy_target_description(written.map(&:first)))
       emptied = RedmineProjectWorkflows::Services::ScopeCombinations.own_empty_count(combinations)
       flash[:warning] = l(:notice_project_workflow_copy_left_empty, count: emptied) if emptied.positive?
+    end
+
+    # The rules now under the pairs the copy wrote, per target workflow. One
+    # grouped query per target, each with its own project_id predicate -- nil
+    # for the generic workflow (INV-4). A pair the copy skipped because it was
+    # its own source is not counted: nothing was written there.
+    def copied_rule_count(written)
+      written.sum do |target_project_id, pairs|
+        next 0 if pairs.blank?
+
+        counts = WorkflowRule.where(project_id: target_project_id,
+                                    tracker_id: pairs.map { |tracker, _| tracker.id }.uniq,
+                                    role_id: pairs.map { |_, role| role.id }.uniq)
+                             .group(:tracker_id, :role_id).count
+        pairs.sum { |tracker, role| counts.fetch([tracker.id, role.id], 0) }
+      end
+    end
+
+    def copy_source_description(source_project_id)
+      workflow =
+        if source_project_id == 'any'
+          l(:label_project_workflow_copy_each_own)
+        else
+          copy_workflow_name(resolved_copy_source(source_project_id, nil))
+        end
+      l(:label_project_workflow_copy_part, workflow: workflow,
+                                           trackers: @source_tracker&.name || l(:label_copy_same_as_target),
+                                           roles: @source_role&.name || l(:label_copy_same_as_target))
+    end
+
+    def copy_target_description(target_project_ids)
+      l(:label_project_workflow_copy_part, workflow: target_project_ids.map { |id| copy_workflow_name(id) }.join(', '),
+                                           trackers: @target_trackers.map(&:name).join(', '),
+                                           roles: @target_roles.map(&:name).join(', '))
+    end
+
+    def copy_workflow_name(project_id)
+      return l(:label_project_workflow_generic_workflow) if project_id.nil?
+
+      l(:label_project_workflow_of_project, project: Project.find_by(id: project_id)&.name || project_id)
     end
   end
 end

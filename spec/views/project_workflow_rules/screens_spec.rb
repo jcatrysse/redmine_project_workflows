@@ -551,11 +551,12 @@ describe ProjectWorkflowRulesController, type: :controller do
       expect(response.body).not_to include('toggle-multiselect')
     end
 
-    # Finding C01, answered B by Jan on 2026-08-26. A multiple select with
-    # nothing selected submits no parameter at all, so a form that showed nothing
-    # in the target project control still copied into the generic workflow -- and
-    # said so nowhere. The generic workflow is preselected there now, so what runs
-    # is what the form shows.
+    # Finding C01 was answered B on 2026-08-26 -- preselect the generic
+    # workflow, so that the destructive default is at least the visible one.
+    # UX-09 of the 2026-12-16 walk showed an administrator copying onto it
+    # without having chosen it, and Jan reversed C01 to option A on 2026-12-16:
+    # nothing preselected, and no copy until a target is chosen. The example
+    # that pinned the preselection is inverted here rather than deleted.
     describe 'the target project control' do
       # Which values a control has selected, read off the markup rather than
       # matched against it: Rails writes `selected` before `value` in one helper
@@ -568,10 +569,27 @@ describe ProjectWorkflowRulesController, type: :controller do
               .map { |option| option[/value="([^"]*)"/, 1] }
       end
 
-      it 'preselects the generic workflow when nothing is selected' do
+      it 'selects nothing when nothing was chosen, the generic workflow included' do
         get :copy
 
-        expect(selected_in('project_id_target')).to eq(['global'])
+        expect(selected_in('project_id_target')).to eq([])
+      end
+
+      it 'is required, so the browser asks for a target before it submits' do
+        get :copy
+
+        expect(css_select('select#project_id_target[required]')).not_to be_empty
+        expect(css_select('select#project_id_source[required]')).to be_empty
+      end
+
+      it 'asks before a copy into the generic workflow, with the count left to the script' do
+        get :copy
+
+        form = css_select('form#workflow_copy_form').first
+        expect(form['onsubmit']).to eq('return projectWorkflowConfirmCopy(this);')
+        expect(form['data-project-workflow-copy-confirm']).to include('%{count}') # rubocop:disable Style/FormatStringToken
+        expect(JSON.parse(form['data-project-workflow-followers']).keys).to contain_exactly('trackers', 'own')
+        expect(response.body).to include('function projectWorkflowConfirmCopy(form)')
       end
 
       # Blank on the source already means the generic workflow and destroys

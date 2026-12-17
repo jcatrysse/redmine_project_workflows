@@ -194,3 +194,11 @@ fr:
   text_project_workflow_graph_too_large: 'Ce workflow comporte %{count} changement(s) de statut, plus que les %{ceiling} que cette installation dessine ; il n''est donc pas dessiné et ses diagnostics ne sont pas listés. Le tableau ci-dessous est le workflow complet. Un administrateur peut relever la limite dans les paramètres du plugin.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Donner à ces projets leur propre workflow copierait %{count} règle(s) de workflow, soit plus que la limite de %{ceiling}. Rien n''a été modifié. Sélectionnez moins de projets, de trackers ou de rôles, donnez plutôt un workflow propre vide, ou relevez la limite dans les paramètres du plugin.'
+  notice_project_workflow_copied:
+    one: "%{source} copié vers %{target} : %{count} règle écrite."
+    other: "%{source} copié vers %{target} : %{count} règles écrites."
+  label_project_workflow_copy_part: "%{workflow} (%{trackers} × %{roles})"
+  label_project_workflow_copy_each_own: le workflow propre de chaque projet cible
+  label_project_workflow_generic_workflow: le workflow générique
+  label_project_workflow_of_project: le workflow de %{project}
+  text_project_workflow_copy_generic_confirm: "Cette copie remplace le workflow générique pour les trackers et rôles choisis. Projets qui le suivent là et utiliseront les règles copiées : %{count}. Copier ?"

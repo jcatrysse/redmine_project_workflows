@@ -194,3 +194,11 @@ nl:
   text_project_workflow_graph_too_large: 'Deze workflow bevat %{count} statuswijziging(en), meer dan de %{ceiling} die deze installatie tekent, dus wordt hij niet getekend en worden zijn bevindingen niet opgesomd. De tabel hieronder is de volledige workflow. Een beheerder kan de limiet aanpassen in de plug-in-instellingen.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Deze projecten een eigen workflow geven zou %{count} workflowregel(s) kopiëren, meer dan de limiet van %{ceiling}. Er is niets gewijzigd. Selecteer minder projecten, trackers of rollen, geef een eigen lege workflow, of verhoog de limiet in de plug-in-instellingen.'
+  notice_project_workflow_copied:
+    one: "%{source} gekopieerd naar %{target}: %{count} regel geschreven."
+    other: "%{source} gekopieerd naar %{target}: %{count} regels geschreven."
+  label_project_workflow_copy_part: "%{workflow} (%{trackers} × %{roles})"
+  label_project_workflow_copy_each_own: de eigen workflow van elk doelproject
+  label_project_workflow_generic_workflow: de algemene workflow
+  label_project_workflow_of_project: de workflow van %{project}
+  text_project_workflow_copy_generic_confirm: "Deze kopie vervangt de algemene workflow voor de gekozen trackers en rollen. Projecten die hem daar volgen en de gekopieerde regels zullen gebruiken: %{count}. Kopiëren?"

@@ -197,3 +197,11 @@ pl:
   text_project_workflow_graph_too_large: 'Liczba zmian statusu w tym przepływie pracy: %{count} — więcej niż %{ceiling}, które rysuje ta instalacja, więc nie został narysowany, a jego uwagi nie zostały wypisane. Tabela poniżej to cały przepływ pracy. Administrator może zmienić limit w ustawieniach wtyczki.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Nadanie tym projektom własnego przepływu pracy skopiowałoby tyle reguł przepływu pracy: %{count} — więcej niż limit %{ceiling}. Nic nie zostało zmienione. Wybierz mniej projektów, typów zagadnień lub ról, nadaj zamiast tego własny pusty przepływ pracy albo podnieś limit w ustawieniach wtyczki.'
+  notice_project_workflow_copied:
+    one: "Skopiowano %{source} do %{target}: zapisano %{count} regułę."
+    other: "Skopiowano %{source} do %{target}. Liczba zapisanych reguł: %{count}."
+  label_project_workflow_copy_part: "%{workflow} (%{trackers} × %{roles})"
+  label_project_workflow_copy_each_own: własny przepływ pracy każdego projektu docelowego
+  label_project_workflow_generic_workflow: ogólny przepływ pracy
+  label_project_workflow_of_project: przepływ pracy projektu %{project}
+  text_project_workflow_copy_generic_confirm: "Ta kopia zastępuje ogólny przepływ pracy dla wybranych typów zagadnień i ról. Liczba projektów, które go tam stosują i będą używać skopiowanych reguł: %{count}. Skopiować?"

@@ -3,7 +3,13 @@
 <%= title [l(:label_project_workflow_rules), project_workflow_rules_path], l(:button_copy) %>
 <%= project_workflow_compatibility_banner %>
 
-<%= form_tag duplicate_project_workflow_rules_path, method: :post, id: 'workflow_copy_form' do %>
+<%# Asks before a copy that writes the generic workflow, naming how many
+    projects follow it for the chosen trackers and roles (UX-09). The count
+    depends on what is selected, so the browser works it out from the list the
+    server built; see _copy_script. %>
+<%= form_tag duplicate_project_workflow_rules_path, method: :post, id: 'workflow_copy_form',
+             onsubmit: 'return projectWorkflowConfirmCopy(this);',
+             data: project_workflow_copy_confirm_data do %>
   <fieldset class="tabular box">
     <legend><%= l(:label_copy_source) %></legend>
     <p>
@@ -49,9 +55,10 @@
       <%= render partial: 'project_workflow_rules/copy_project_selector',
                  locals: { selector_id: 'project_id_target', field_name: 'target_project_ids[]',
                            selected_values: params[:target_project_ids], multiple: true,
-                           disable_blank: true, default_global: true } %>
+                           disable_blank: true, required: true } %>
     </p>
   </fieldset>
 
   <%= submit_tag l(:button_copy) %>
 <% end %>
+<%= render partial: 'project_workflow_rules/copy_script' %>

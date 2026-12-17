@@ -194,3 +194,11 @@ en:
   text_project_workflow_graph_too_large: 'This workflow has %{count} transition(s), more than the %{ceiling} this installation draws, so it is not drawn and its diagnostics are not listed. The table below is the whole workflow. A system administrator can raise the limit in the plugin settings.'
   # ADR-004: the same ceiling as the matrix save, on *give own workflow*.
   error_project_workflow_enable_too_large: 'Giving these projects their own workflow would copy %{count} workflow rule(s), which is more than the limit of %{ceiling}. Nothing was changed. Select fewer projects, trackers or roles, give an own empty workflow instead, or raise the limit in the plugin settings.'
+  notice_project_workflow_copied:
+    one: "Copied %{source} to %{target}: %{count} rule written."
+    other: "Copied %{source} to %{target}: %{count} rules written."
+  label_project_workflow_copy_part: "%{workflow} (%{trackers} × %{roles})"
+  label_project_workflow_copy_each_own: each target project's own workflow
+  label_project_workflow_generic_workflow: the generic workflow
+  label_project_workflow_of_project: the workflow of %{project}
+  text_project_workflow_copy_generic_confirm: "This copy replaces the generic workflow for the chosen trackers and roles. Projects that follow it there and will use the copied rules: %{count}. Copy?"

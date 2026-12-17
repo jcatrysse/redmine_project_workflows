@@ -1,0 +1,54 @@
+<%#
+  The copy screen's confirmation before a copy into the generic workflow
+  (UX-09, Jan 2026-12-16): how many projects follow the generic workflow for the
+  trackers and roles chosen, and so take the copied rules.
+
+  The form carries two lists the server built (see
+  ProjectWorkflowMatrixHelper#project_workflow_copy_confirm_data): for each
+  tracker the projects that have it, and the combinations that answer for
+  themselves for both kinds of rule. A project follows when it has one of the
+  chosen trackers and, for that tracker, at least one chosen role it does not
+  answer for itself -- the same rule as Services::GenericFollowers, which the
+  suite tests. `dev/check-copy-js.mjs` runs this script against a hand-built
+  form. Without JavaScript the copy runs unasked, as every data-confirm in
+  Redmine does.
+%>
+<%= javascript_tag do %>
+function projectWorkflowCopyFollowers(data, trackerIds, roleIds) {
+  var own = {};
+  (data.own || []).forEach(function (t) { own[t.join('-')] = true; });
+  var projects = {};
+  trackerIds.forEach(function (trackerId) {
+    ((data.trackers || {})[trackerId] || []).forEach(function (projectId) {
+      for (var i = 0; i < roleIds.length; i++) {
+        if (!own[[projectId, trackerId, roleIds[i]].join('-')]) {
+          projects[projectId] = true;
+          return;
+        }
+      }
+    });
+  });
+  return Object.keys(projects).length;
+}
+
+function projectWorkflowSelectedValues(select) {
+  var values = [];
+  if (!select) { return values; }
+  for (var i = 0; i < select.options.length; i++) {
+    if (select.options[i].selected && select.options[i].value !== '') { values.push(select.options[i].value); }
+  }
+  return values;
+}
+
+function projectWorkflowConfirmCopy(form) {
+  var targets = projectWorkflowSelectedValues(form.querySelector('#project_id_target'));
+  if (targets.indexOf('global') < 0) { return true; }
+
+  var data = JSON.parse(form.getAttribute('data-project-workflow-followers') || '{}');
+  var trackers = projectWorkflowSelectedValues(form.querySelector('#target_tracker_ids'));
+  var roles = projectWorkflowSelectedValues(form.querySelector('#target_role_ids')).map(Number);
+  var count = projectWorkflowCopyFollowers(data, trackers, roles);
+  var text = (form.getAttribute('data-project-workflow-copy-confirm') || '').replace(/%\{count\}/g, count);
+  return window.confirm(text);
+}
+<% end %>

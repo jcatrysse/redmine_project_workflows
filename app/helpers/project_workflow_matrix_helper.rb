@@ -206,4 +206,18 @@ module ProjectWorkflowMatrixHelper
   def workflow_permissions_matrix_size
     project_workflow_selection_size
   end
+
+  # What the copy screen's confirmation needs to name the projects a copy into
+  # the generic workflow reaches (UX-09): which projects have each tracker, and
+  # which combinations answer for themselves. The count depends on the trackers
+  # and roles the administrator picks, so _copy_script works it out in the
+  # browser. Two short lists rather than one per combination, so the page stays
+  # small on a large installation.
+  def project_workflow_copy_confirm_data
+    {
+      project_workflow_followers: RedmineProjectWorkflows::Services::GenericFollowers.compact.to_json,
+      # Left uninterpolated on purpose: the script fills in %{count}.
+      project_workflow_copy_confirm: l(:text_project_workflow_copy_generic_confirm)
+    }
+  end
 end

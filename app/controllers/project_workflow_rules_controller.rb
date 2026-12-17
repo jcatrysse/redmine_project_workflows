@@ -159,7 +159,7 @@ class ProjectWorkflowRulesController < ApplicationController
     return if copy_refused?(source_project_id, resolved_target_project_ids, invalid_target_project_ids)
 
     @source_project_id = source_project_id
-    report_copy(run_copy(source_project_id, resolved_target_project_ids))
+    report_copy(*run_copy(source_project_id, resolved_target_project_ids), source_project_id)
     redirect_to copy_project_workflow_rules_path(
       source_tracker_id: @source_tracker, source_role_id: @source_role,
       source_project_id: source_project_id
@@ -179,8 +179,11 @@ class ProjectWorkflowRulesController < ApplicationController
     }
   end
 
+  # The scope triples the copy acted on, and per target workflow the pairs it
+  # wrote -- the second for the message, which names the generic workflow too.
   def run_copy(source_project_id, target_project_ids)
     copied = []
+    written = []
     ActiveRecord::Base.transaction do
       lock_scopes_for_copy(source_project_id, target_project_ids)
       target_project_ids.each do |target_project_id|
@@ -188,11 +191,12 @@ class ProjectWorkflowRulesController < ApplicationController
           resolved_copy_source(source_project_id, target_project_id), target_project_id,
           @source_tracker, @source_role, @target_trackers, @target_roles
         )
+        written << [target_project_id, pairs]
         copied.concat(RedmineProjectWorkflows::Services::ScopeCombinations.for_project(target_project_id, pairs))
       end
       record_scopes_for_copy(copied)
     end
-    copied
+    [copied, written]
   end
 
   # Core's own body, with `to_a` on the two source finders left as core has it.
