@@ -105,10 +105,11 @@ describe 'Redmine core under the plugin' do
 
       expected = table
       drifted = digest_service.digests.filter_map do |method_name, digest|
-        next if expected[method_name] == digest
+        known = expected[method_name] || []
+        next if known.include?(digest)
 
         core = core_source_location(method_name)
-        "#{method_name}: expected #{expected[method_name].to_s[0, 12]}, " \
+        "#{method_name}: expected #{known.map { |value| value[0, 12] }.join(' or ')}, " \
           "host has #{digest[0, 12]} (core's body at #{core})"
       end
 
@@ -116,9 +117,9 @@ describe 'Redmine core under the plugin' do
         "Redmine #{host_version} has changed a body this plugin copied:\n  " +
           drifted.join("\n  ") +
           "\n\nRead core's new version against the plugin's copy and decide whether the copy must " \
-          'follow. Change the copy first, with a test; update ' \
-          'lib/redmine_project_workflows/compatibility.yml in the same commit. Updating the digest ' \
-          'first is the one thing that makes this gate useless.'
+          'follow. Change the copy first, with a test; then add the digest, with where that body ' \
+          'comes from, to lib/redmine_project_workflows/compatibility.yml in the same commit. ' \
+          'Adding the digest first is the one thing that makes this gate useless.'
       }
     end
 
