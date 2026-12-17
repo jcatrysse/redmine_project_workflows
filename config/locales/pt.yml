@@ -213,3 +213,5 @@ pt:
   label_project_workflow_graph_fit: Ajustar à página
   text_project_workflow_graph_needs_script: O diagrama precisa de JavaScript. A tabela abaixo é o fluxo de trabalho completo.
   label_project_workflow_tab: 'Fluxos de trabalho específicos do projeto'
+  label_project_workflow_bulk_row_menu: 'Definir toda a linha "%{name}"…'
+  label_project_workflow_bulk_column_menu: 'Definir toda a coluna "%{name}"…'

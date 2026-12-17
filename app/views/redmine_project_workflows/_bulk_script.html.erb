@@ -71,8 +71,16 @@ function projectWorkflowBulkSet(control, value) {
   else { control.dispatchEvent(new Event('change', { bubbles: true })); }
 }
 
+// The group holding the action's data: the link's nearest ancestor that
+// carries a target. Its parent until UX-12 put the links in a drop-down.
+function projectWorkflowBulkGroup(link) {
+  var node = link.parentNode;
+  while (node && node.getAttribute && !node.getAttribute('data-project-workflow-target')) { node = node.parentNode; }
+  return node;
+}
+
 function projectWorkflowBulkApply(link) {
-  var group = link.parentNode;
+  var group = projectWorkflowBulkGroup(link);
   var value = link.getAttribute('data-project-workflow-value');
   var controls = document.querySelectorAll(group.getAttribute('data-project-workflow-target'));
   var pending = [];

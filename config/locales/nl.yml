@@ -213,3 +213,5 @@ nl:
   label_project_workflow_graph_fit: Passend op de pagina
   text_project_workflow_graph_needs_script: De tekening heeft JavaScript nodig. De tabel hieronder is de hele workflow.
   label_project_workflow_tab: 'Projectspecifieke workflows'
+  label_project_workflow_bulk_row_menu: 'De hele rij "%{name}" zetten…'
+  label_project_workflow_bulk_column_menu: 'De hele kolom "%{name}" zetten…'

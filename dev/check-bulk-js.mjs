@@ -108,7 +108,7 @@ function install(controls) {
   global.Event = class { constructor(type) { this.type = type; } };
 }
 
-function run(controls, { value, multiplier = 1, threshold = 50 }) {
+function run(controls, { value, multiplier = 1, threshold = 50, nested = false }) {
   const group = {
     getAttribute(name) {
       return { 'data-project-workflow-target': 'targets',
@@ -117,7 +117,10 @@ function run(controls, { value, multiplier = 1, threshold = 50 }) {
                'data-project-workflow-confirm': 'affects %{count} rules, %{count} again' }[name];
     }
   };
-  const link = { parentNode: group, getAttribute: () => value };
+  // UX-12 put the links in core's drop-down: .drdn (the group) > .drdn-content
+  // > .drdn-items > a. The data is still on the group.
+  const items = { parentNode: { parentNode: group, getAttribute: () => null }, getAttribute: () => null };
+  const link = { parentNode: nested ? items : group, getAttribute: () => value };
   install(controls);
   bulkApply(link);
 }
@@ -141,6 +144,10 @@ cells = [checkbox({ checked: true }), select({ value: '1', options: ['1', '0', '
 run(cells, { value: '0' });
 check('No unchecks a checked box', cells[0].checked, false);
 check('No sets a mixed cell to 0', cells[1].value, '0');
+
+cells = [checkbox({ checked: false })];
+run(cells, { value: '1', nested: true });
+check('an action inside the header drop-down finds its row or column', cells[0].checked, true);
 
 // --- 2. no change is a return to what the page was opened with ---------------
 cells = [checkbox({ checked: true }), select({ value: 'no_change', options: ['1', '0', 'no_change'] })];

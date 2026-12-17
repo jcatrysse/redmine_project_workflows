@@ -213,3 +213,5 @@ en:
   label_project_workflow_graph_fit: Fit to page
   text_project_workflow_graph_needs_script: The drawing needs JavaScript. The table below is the whole workflow.
   label_project_workflow_tab: 'Project-specific workflows'
+  label_project_workflow_bulk_row_menu: 'Set the whole row "%{name}"…'
+  label_project_workflow_bulk_column_menu: 'Set the whole column "%{name}"…'

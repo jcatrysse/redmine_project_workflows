@@ -37,6 +37,13 @@ module RedmineProjectWorkflows
     # halves of the classes core already puts on every checkbox cell -- and that
     # the plugin now puts on a mixed cell's select as well, so that one selector
     # reaches both.
+    #
+    # Since UX-12 (walk of 2026-12-16) the actions sit in one small drop-down per
+    # header -- core's own `.drdn` idiom, the one behind the *Jump to a project*
+    # box -- rather than as two or three words beside every status, which made
+    # every header wrap mid-label at 1366 px and every column header take two or
+    # three lines at 1024. The words are in the drop-down; the trigger carries
+    # them in its title.
     def project_workflow_bulk_actions(dimension, name, status_id, status_name)
       selector = "table.transitions-#{name} .#{dimension}-status-#{status_id}:not(:disabled)"
       links = project_workflow_bulk_values.map do |value, label|
@@ -45,10 +52,15 @@ module RedmineProjectWorkflows
                          :title => title, 'aria-label' => title, :class => 'project-workflow-bulk-action',
                          :data => { project_workflow_value: value })
       end
+      menu = l(:"#{project_workflow_bulk_title_key(dimension)}_menu", name: status_name)
 
       project_workflow_bulk_script +
-        content_tag(:span, safe_join(links, ' '),
-                    class: 'project-workflow-bulk',
+        content_tag(:span,
+                    content_tag(:span, "\u2026", class: 'drdn-trigger', title: menu, 'aria-label': menu,
+                                                 role: 'button', tabindex: 0) +
+                    content_tag(:span, content_tag(:span, safe_join(links), class: 'drdn-items'),
+                                class: 'drdn-content'),
+                    class: 'drdn project-workflow-bulk',
                     data: {
                       project_workflow_target: selector,
                       project_workflow_multiplier: project_workflow_selection_size,

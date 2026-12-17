@@ -180,7 +180,20 @@ describe ProjectWorkflowMatrixHelper, type: :helper do
                                 I18n.t(:label_project_workflow_bulk_row, name: status.name,
 value: I18n.t(:general_text_Yes))
                               ))
-      expect(html.scan('aria-label').size).to eq(html.scan('project-workflow-bulk-action').size)
+      links = Nokogiri::HTML.fragment(html).css('a.project-workflow-bulk-action')
+      expect(links).not_to be_empty
+      expect(links.map { |link| link['aria-label'] }).to all(be_present)
+    end
+
+    # UX-12: the actions live in one drop-down per header, core's .drdn, and its
+    # trigger says in words what it opens.
+    it 'puts the actions in one drop-down per header, named for its row' do
+      html = Nokogiri::HTML.fragment(helper.project_workflow_bulk_actions('old', 'always', status.id, status.name))
+
+      expect(html.css('span.drdn.project-workflow-bulk > span.drdn-trigger').size).to eq(1)
+      expect(html.css('span.drdn-content span.drdn-items a.project-workflow-bulk-action').size).to eq(3)
+      expect(html.css('span.drdn-trigger').first['aria-label'])
+        .to eq(I18n.t(:label_project_workflow_bulk_row_menu, name: status.name))
     end
 
     it 'offers no change while a cell stands for more than one workflow' do
