@@ -6,7 +6,7 @@ require_relative '../spec_helper'
 # copy screen's confirmation runs the same rule in the browser; this pins the
 # rule itself, and dev/check-copy-js.mjs pins the script against it.
 describe RedmineProjectWorkflows::Services::GenericFollowers do
-  fixtures :projects, :trackers, :projects_trackers, :roles
+  fixtures :projects, :trackers, :projects_trackers, :roles, :enabled_modules
 
   let(:tracker) { trackers(:trackers_001) }
   let(:role) { roles(:roles_001) }
@@ -21,7 +21,9 @@ describe RedmineProjectWorkflows::Services::GenericFollowers do
 
   def with_tracker
     Project.where.not(status: Project::STATUS_ARCHIVED).joins(:trackers)
-           .where(trackers: { id: tracker.id }).distinct.order(:id).pluck(:id)
+           .where(trackers: { id: tracker.id })
+           .where(id: EnabledModule.where(name: 'issue_tracking').select(:project_id))
+           .distinct.order(:id).pluck(:id)
   end
 
   it 'counts every unarchived project with the tracker when nobody answers for itself' do
@@ -53,6 +55,15 @@ describe RedmineProjectWorkflows::Services::GenericFollowers do
 
   it 'leaves out archived projects, which no issue edit can reach' do
     project.update!(status: Project::STATUS_ARCHIVED)
+
+    expect(described_class.following_project_ids(tracker_ids: [tracker.id], role_ids: [role.id]))
+      .not_to include(project.id)
+  end
+
+  # Found on the walk of the fix: the copy screen counted a project with issue
+  # tracking switched off, where no issue can be edited.
+  it 'leaves out a project with issue tracking off' do
+    project.enabled_module_names = project.enabled_module_names - ['issue_tracking']
 
     expect(described_class.following_project_ids(tracker_ids: [tracker.id], role_ids: [role.id]))
       .not_to include(project.id)

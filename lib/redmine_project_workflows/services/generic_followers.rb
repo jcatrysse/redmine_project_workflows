@@ -7,10 +7,11 @@ module RedmineProjectWorkflows
     # generic workflow needs to be told (UX-09, UX-21).
     #
     # A project *follows* the generic workflow for a (tracker, role) pair when
-    # it is not archived, has the tracker enabled, and has no scope for that pair
-    # and rule type (INV-3: no scope means inherit, nothing else does). Archived
-    # projects are left out for the reason ProjectOptions.selectable gives: no
-    # issue in one can be edited, so nothing a change writes reaches it.
+    # it is not archived, has issue tracking on and the tracker enabled, and has
+    # no scope for that pair and rule type (INV-3: no scope means inherit,
+    # nothing else does). Archived projects and projects without issue tracking
+    # are left out for the reason ProjectOptions.selectable gives: no issue in
+    # one can be edited, so nothing a change writes reaches it.
     #
     # Reads the scope table only, never the workflows table, so there is no
     # project_id predicate to forget (INV-4).
@@ -54,10 +55,11 @@ module RedmineProjectWorkflows
                             .distinct.order(:project_id).pluck(:project_id)
       end
 
-      # [project_id, tracker_id] for every non-archived project and the
-      # trackers it has enabled.
+      # [project_id, tracker_id] for every project that is not archived and has
+      # issue tracking on, and the trackers it has enabled.
       def self.enabled_pairs(tracker_ids = nil)
         relation = Project.where.not(status: Project::STATUS_ARCHIVED).joins(:trackers)
+                          .where(id: EnabledModule.where(name: 'issue_tracking').select(:project_id))
         relation = relation.where(trackers: { id: tracker_ids }) if tracker_ids
         relation.pluck(:id, 'trackers.id')
       end
