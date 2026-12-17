@@ -1,0 +1,6 @@
+$ bundle exec rake -T redmine_project_workflows
+rake redmine_project_workflows:backup                      # Write every project workflow to FILE (JSON). FORCE=1 overwrites an existing file
+rake redmine_project_workflows:deduplicate_workflow_rules  # Delete exact duplicate rows an older version of this plugin left in the workflows table; safe to run any time
+rake redmine_project_workflows:restore                     # Restore project workflows from FILE
+rake redmine_project_workflows:uninstall                   # Back up, then reverse every migration
+[exit 0]

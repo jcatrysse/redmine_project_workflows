@@ -1,198 +1,109 @@
 # STATE — where we are
 
-> **Branch `redmine70-migration`, 2026-10-06:** the Redmine 7 migration session's state, results,
-> function inventory, findings (C1 fixed, C2/M1/T1 open) and open questions for Jan are in
-> `docs/REDMINE7-MIGRATION.md`. Everything below describes `claude/dev` as of 2026-08-29 and is
-> unchanged by that session, except the deface declaration (see `docs/DECISIONS.md`, 2026-10-06).
-
-> **2026-10-14, session C of the Jira migration (branch `redmine70-migration`):** 0.1.6 tested as
-> the replacement for production's 0.0.3. Upgrade path verified (004 backfill, rehearsal OK on
-> 5.1-GEOxyz), the five 0.0.3 defects B2 read reproduced (`dev/legacy/check-legacy-defects.sh`) and
-> pinned (`spec/integration/legacy_release_defects_spec.rb`), the 5.1 suite made green again (Prism
-> specs on Ruby 3.2), the migration runner run end to end on 7.0. Suites: 5.1-GEOxyz 1381/0/4
-> pending, 7.0-GEOxyz 1381/0/2 pending (PostgreSQL 16). Details and the open runner remark:
-> `docs/review/findings/2026-10-14-claude-migration-test.md`.
-
 > This file is the project's memory between sessions. It is rewritten in full
-> at the end of **every** session (overwritten, not appended). Write it as if
-> the next session knows nothing, because it does.
+> at the end of every session. The sections from *Rebuilding the 45-plugin host*
+> on are carried over from the previous state (`claude/dev`, 2026-08-29) because
+> they are still true; the one trap that UX-07 made false is marked so.
 
-## Current position
+## Current position (2026-12-17, branch `fix/ux-round1`)
 
-- **The revalidation track is finished: WP17, WP18 and WP19 all landed this
-  session.** They are the answer to
-  `docs/review/findings/2026-08-29-claude-revalidation.md`, a review of the
-  plugin as it stood after WP16 that found eight things. **All eight are now
-  fixed** — the blocker, the two majors, three minors and two nits.
-- **What the plugin can do that it could not.** Its recovery tooling can now be
-  interrupted. `redmine_project_workflows:restore` used to create every
-  project's *decision* first and write the rules afterwards, so a restore that
-  stopped halfway left every project it had not reached with a workflow of its
-  own and no rules in it — which is not an absence but a decision: a project
-  that permits no status change at all. Running the restore again, which is what
-  the README told you to do, then skipped exactly those. It is now one
-  combination in one transaction: each is either wholly restored or exactly as
-  it was, the failures are named, and the task exits non-zero so a script
-  notices.
-- **A backup can no longer hold a state that never existed.** The decisions and
-  the rules were read one after the other, so a workflow saved in between could
-  produce a file whose two halves describe two different moments — and one
-  direction of that is silent, because a decision with no rules under it is that
-  own *empty* workflow again. Both reads are now one snapshot. The uninstall
-  task also re-reads immediately before it reverses anything: a workflow changed
-  while it waited for `CONFIRM=yes` now refuses the run rather than being
-  destroyed.
-- **The administration matrices stopped writing whatever a selection resolves
-  to.** Core's own finder dropped an id that named nothing and *cast* one of the
-  wrong shape, so `tracker_id=1e5` wrote rules for tracker 1 and reported
-  *Successful update* — measured on a running host. There is now one resolver,
-  `Services::ExactSelection`, behind every selector in the plugin, and a request
-  naming anything unresolvable is refused before a row is written. That matters
-  because a matrix save deletes before it inserts.
-- **A Redmine the plugin has not been tested against says so where somebody is
-  writing.** ADR-002's compatibility object knew, and told a log line and a
-  diagnostics page nobody has to visit. Anything but *verified* now puts a
-  banner on the seven screens where a workflow rule is about to change. It is
-  still a warning and never a refusal — ADR-002, and Jan's answer **A** again on
-  2026-08-29.
-- **Smaller, and worth knowing:** the backup file is written atomically at mode
-  0600 (it was 0644, straight to the final path); the diagnostics page gave up
-  its second entry in Redmine's administration menu for a link in the plugin's
-  own action bar; and the four SQLite-only spec failures a developer saw on a
-  container without the `pg` gem are guarded.
-- **The plugin was driven in a real browser for the first time.** A Redmine 5.1
-  development host with three projects, four users and a generic workflow of 153
-  transitions, and five Playwright scenarios through Chromium: **67 assertions,
-  all passing**. `dev/e2e/` is the harness and `dev/e2e/README.md` says how to
-  stand it up; `docs/review/findings/2026-08-29-claude-browser.md` is what the
-  run found. One nit, no defect.
-- **The workflow diagram has colour**, added on Jan's word: a blue dashed arrow
-  for author/assignee-only changes and an amber dotted one for Redmine's own
-  fallback, with a sample of each line in the legend. Line style and the words
-  still carry the meaning, so the picture reads the same in greyscale; ordinary
-  arrows and every box keep `currentColor`. Both accents were measured against
-  four grounds and checked in a browser on a simulated dark theme.
-- **The documentation was rewritten and split.** The README was 858 lines; it is
-  now 165 and links to five documents under `docs/` — `usage.md`, `gotchas.md`,
-  `settings.md`, `operations.md` and `compatibility.md` — with seven screenshots
-  in `docs/images/`, reproducible from `dev/e2e/seed_docs.rb` and
-  `dev/e2e/docshots.mjs`. The version claim now lives in two user-facing places
-  (the README's *Requirements* and `docs/compatibility.md`), and
-  `spec/compatibility_spec.rb` checks both against the manifest.
-- **Nothing has been released.** 0.1.6, unreleased; `main` carries 0.0.3 and
-  there is still no tag. The README's *alpha — do not use in production* warning
-  became an **installation notice** on 2026-08-29, answered by Jan: it says the
-  plugin is new and has not been through a wide range of production
-  installations, what is and is not tested, and what to do about it. A1..A4 in
-  `docs/release-criteria.md` still govern removing the notice altogether.
-- **Branch:** `claude/dev`, pinned in `CLAUDE.md`. The environment minted
-  `claude/redmine-plugin-review-p5brtg`; this session was already on
-  `claude/dev` and stayed there. Always reset the local ref from
-  `origin/claude/dev` rather than trusting it — a second session pushed between
-  two of this session's checks once before.
+- **The UX fix round 1 is built**, on `fix/ux-round1` (from
+  `audit/ux-walkthrough-2026-12` 99c4aa0 with `fix/core-drift-tracker` e2bde17
+  merged in as 6ad0998). It fixes every major and minor finding of
+  `docs/audit/ux-walkthrough-2026-12-16.md`; the report is
+  `docs/audit/ux-fix-round1-2026-12-17.md`.
+- **Jan decided five things on 2026-12-16/17** and they are built:
+  the copy screen preselects nothing (UX-09, reverses C01); the project tab is
+  *Project-specific workflows* (UX-20); the diagnostics page measures every
+  Redmine, a tested minor included (UX-07, ADR-002 amended); an administration
+  matrix whose projects all follow the generic workflow is read-only (UX-10);
+  the diagram is laid out by ELK in the browser (UX-25). The core hook study
+  (`study/core-copies-2026-12`) waits for his choice; the copied core methods
+  are untouched.
+- **What a user can do now that they could not:** read the workflow diagram of a
+  hub-shaped workflow (every arrowhead in its own place, a two-way move as one
+  line, scaled to the page); find a project's workflows from a tab that is an
+  overview rather than a wall of links; copy a workflow without overwriting the
+  generic one by accident, and be told what was copied where; stay inside
+  Administration while editing one project's workflow; see on the diagnostics
+  page that a stable branch has moved on under the plugin; be told after a
+  generic save which projects it does not reach.
+- **Pushed to `fix/ux-round1` only.** Jan's rule of 2026-12-15 overrides
+  CLAUDE.md's pinned branch for this work: the coordinator moves it onward. No
+  pull request.
 
 ## What this session produced
 
-Four commits, each green and lint-clean, each pushed and verified on the remote.
+Commits on `fix/ux-round1` after the merge, oldest first: UX-09; UX-10; UX-06 +
+UX-11; UX-18; UX-13 + UX-14; UX-25 (ELK); UX-01..04 + UX-15 + UX-20; UX-12;
+UX-07 (+ a RuboCop fix-up); UX-05/08/17/21..24; decisions, changelog, design and
+the walk scripts; two fixes the walk found (the copy count, the link's space);
+the e2e scenarios on the new screens; the report and this file.
 
-### `df2b427` — WP17 (1/2): an interrupted restore is recoverable
+New code worth knowing:
 
-`WorkflowRestore` restores **one combination in one transaction** — lock, scope,
-rules, audit, commit. A completed combination has both halves and is genuinely
-safe to skip on a retry; a failed one is rolled back to inheriting and a retry
-does it properly. Neither needs `OVERWRITE=1`, and the operator does not have to
-know which happened. A failure no longer stops the restore: the rest are
-finished and the failures are named individually. The counters are applied
-**after** the commit, so a failure in a combination's last statement cannot count
-it as restored and as failed at once. `Tasks.restore` exits non-zero when
-anything failed.
-
-`WorkflowBackup.snapshot` takes both reads at `repeatable_read` where the adapter
-gives it, joining an already-open transaction rather than nesting inside one.
-
-### `0d36552` — WP17 (2/2): the report an operator can act on
-
-"Left alone" is the only outcome that carries a decision — `OVERWRITE=1` — and it
-read identically whether those projects were byte-for-byte the backup or three
-projects' worth of edits about to be left in place. `RestoreComparison` answers
-it in one query, comparing **sets of what each rule permits** rather than rows,
-so the duplicate rows a pre-0.1.6 database can carry are not reported as a change
-a restore would not make.
-
-### `745e96f` — WP18: one exact selection resolver
-
-`Services::ExactSelection`, and all four call sites on it: the administration
-matrices, the project selector, the copy screen's two target selectors and the
-graph's roles. Twelve shapes are driven end to end through the writing screen and
-answer 404 with nothing written.
-
-### `1d2853d` — WP19: the banner, and the small hardening
-
-The compatibility banner on seven screens, the atomic 0600 backup write, the
-diagnostics page out of the administration menu, and R1 of the release criteria
-brought up to date. Three new locale keys in all eight files.
+- `Services::GenericFollowers` — which projects follow the generic workflow for
+  a set of trackers and roles, and which run their own (UX-09's confirmation,
+  UX-21's notice). Reads the scope table only.
+- `Services::WorkflowGraphDrawing` — what the browser draws; replaces
+  `WorkflowGraphLayout`, `-Ranking` and `-Extent`, which are gone.
+- `assets/javascripts/project_workflow_graph.js` and the vendored
+  `elk.bundled.js` (elkjs 0.12.2, GPL-3.0-or-later; licence beside it).
+- `Patches::GenericSaveNoticePatch` — an `after_action` on core's two workflow
+  saves (UX-21); listed on the diagnostics page.
+- `dev/check-copy-js.mjs` and `dev/check-graph-js.mjs` — two more JavaScript
+  gates, in the CI `javascript` job beside `check-bulk-js.mjs`. The graph check
+  reads `test/graph/*.json` (pinned to the helper's output by
+  `spec/services/workflow_graph_drawing_spec.rb`; `REGENERATE_GRAPH_FIXTURES=1`)
+  and compares with `test/graph/*.svg` (`UPDATE_GRAPH_SNAPSHOTS=1`).
 
 ## Evidence
 
-Everything below was executed in this container.
-
-| Gate | Result |
-|---|---|
-| Plugin suite, Redmine 5.1 on SQLite (the only host this container can build) | **1,334 examples, 0 failures, 23 pending**. Was 1,251 at the start of the session; 23 pending are all adapter skips |
-| RuboCop through `.github/lint/Gemfile` | **159 files, no offences** |
-| `node dev/check-bulk-js.mjs` | bulk action script OK |
-| `dev/check-backfill.sh`, `dev/check-upgrade.sh`, `dev/check-uninstall.sh` | green, each from a database rebuilt from **core** migrations first. The uninstall rehearsal exercises the new restore end to end and prints the new report lines |
-| Red-on-old-code | verified by restoring the previous file and re-running: **7 of 7** in `spec/services/workflow_restore_recovery_spec.rb` and both new `Tasks.restore` examples for WP17; **8 of the 12** controller shapes for WP18 (the four project shapes were already refused, which is why they are in the table); and `spec/views/compatibility_banner_spec.rb` goes red for exactly the screen whose call is removed |
-| CI | run **203** on the head (`ddbb824`) is green on **all eleven jobs** — the 3 × 3 matrix plus lint and JS, read from the Actions API. Runs 190 (WP17), 191 (WP18) and 194 (WP19) are green too. Several runs in between show as *cancelled* because the next push superseded them, which is the documented behaviour rather than a failure — do not read a cancelled job as a failing one |
+See the report's *Counts* and *UI and workflow validation*. In short: RSpec on
+PostgreSQL 16 and MySQL 8, base 1389/0/2 pending on both, head green on both;
+every step of `.github/workflows/specs.yml` exit 0 on both; RuboCop 0 offences;
+the three JavaScript gates OK; the walk (`test/walkthrough/`) run standalone in
+Chromium and Firefox at 1366 and 1024 (400 inside walk 02) and combined with all
+44 GEOxyz plugins.
 
 ## Exact next step
 
-**The code work this repository can do is finished.** WP0..WP19 are all done and
-`docs/review/findings/` has **no open finding**: the one the browser run raised
-was fixed the same day, on Jan's word, and its resolution records the regression
-that fixing it briefly introduced — an empty `<div>` had been providing a line
-break by accident.
-
-What remains is **WP20, and it is Jan's**:
-
-1. **A1** — repeat the 45-plugin compatibility run on the release commit. The
-   recipe is below. It is the only environment in which the permission-ownership
-   gate can fail, and since WP12 it is also where the diagnostics page checks the
-   five Deface anchors against a host that has 44 other plugins in it. A session
-   *can* do this one.
-2. **R9** — the tag, which is step 4 of *Cutting a release* in
-   `docs/release-criteria.md` and belongs to the release rather than before it.
-3. **A3** — "has run on a real installation, with real data, for a stated
-   period". Nothing in this repository can substitute for it. It is the reason
-   the alpha warning is still on the README.
-
-If a session is opened with nothing more specific than "carry on", the useful
-thing to do is A1, and then report. **Do not remove the alpha warning.**
+Jan reads `docs/audit/ux-fix-round1-2026-12-17.md` and answers the six choices
+under *Open — for Jan — 2026-12-17* in `docs/DECISIONS.md`; the coordinator moves
+`fix/ux-round1` onward after his OK. Then: regenerate `docs/images/` with
+`dev/e2e/docshots.mjs` (the README still shows the old tab and diagram).
 
 ## Open choices
 
-- **Choice (carried, unchanged):** removing the *alpha* warning. Criterion A3 —
-  "has run on a real installation, with real data, for a stated period" — is not
-  something this repository can answer.
-  - **Options:** A) leave the warning until Jan says the plugin has run in
-    production long enough. B) remove it once A1 (the 45-plugin run) is green on
-    the release commit, treating CI plus that run as sufficient.
-  - **Recommendation:** **A**, which is what is in place. Every other criterion
-    is a statement about code; this one is a statement about installations, and
-    only Jan can see those.
-  - **Urgent?** no.
+The six of `docs/DECISIONS.md` *Open — for Jan — 2026-12-17*: how the copy
+confirmation asks (built: in the browser); the header actions on one-workflow
+matrices (built: kept); UX-05 as a sixth override (built: documented); UX-24's
+behaviour (built: wording only); UX-19 (not built); an unreachable status as a
+dashed box or a group box (built: dashed box). And, carried: removing the
+*alpha* warning (A3, Jan's).
 
-- **Answered by Jan on 2026-08-29 — warn, never refuse.** A second review asked
-  for workflow writes to be **blocked** on a drifted or unmeasured host until an
-  administrator acknowledges the digest set. Jan answered **A**: warn and
-  continue. ADR-002 stands; WP19 put the warning where it was needed. The option
-  not taken is written down in `docs/DECISIONS.md` so it does not have to be
-  re-derived.
+## Traps met this session
 
-- **Answered by Jan on 2026-08-29 — the tag is not needed for testing.** A
-  rehearsal needs a ref that does not move, and `main` is a branch no session
-  writes to. `dev/check-release-upgrade.sh` takes the ref as an argument. A tag
-  is still worth creating when a release is cut.
+- **`db:drop` in the development environment drops the *test* database too.**
+  Rails does that by design; on a host whose `config/database.yml` points `test`
+  at the database another suite is using, it removes it mid-session. Give a
+  development host its own test database name, or recreate it after.
+- **A copied Redmine host keeps `db/schema.rb`.** Migrating a fresh database on a
+  copy that already ran the plugin's migrations fails with "column project_id
+  already exists"; delete `db/schema.rb` first.
+- **The diagram is drawn after `load`.** A browser check must wait for
+  `svg.project-workflow-graph-svg`, and open a folded `<details>` first: the
+  script draws a folded figure when it is opened, because it has no width before.
+- **The Yes / No / (No change) row and column actions are in a closed `.drdn`
+  menu since UX-12.** A browser script clicks the `…` trigger in the same row or
+  header first; clicking the hidden link waits 30 s and fails. Two e2e scenarios
+  (`admin_rules`, `core_workflow`) stopped there until they did.
+- **The walk's `t.go` and the e2e harness count every accepted `confirm` as a
+  "problem" line.** They are the confirmations the step asks for.
+- **Combined host:** `geoxyz-redmine-framework/harness/redmine7/kit` with
+  `H=/home/user/r70h`; write `config/database.yml` (own dev and test databases)
+  before `02_db.sh`, and attach the private plugins first (agile, contacts,
+  contacts_helpdesk, tags, zenedit, people, checklists, ai_triage).
 
 ## Rebuilding the 45-plugin host (for a release check, not for ordinary work)
 
@@ -415,11 +326,11 @@ earlier ones, in the order they were found.
   like it worked while the old server keeps serving the old code — and a
   compatibility manifest edited to test the drift banner then appears to have no
   effect. `ps -eo pid,cmd | grep puma` is the one that answers.
-- **A *listed* Redmine minor is `:verified` whatever its digests say.** Digests
-  are compared only for a minor the manifest does not know, which is the point --
-  a verified host pays nothing. So doctoring a digest to see the drift banner
-  does nothing; **remove the minor** from `minors:` instead, which is the real
-  case anyway ("a Redmine nobody has tested this on").
+- **(Superseded on 2026-12-16 by UX-07.)** This used to say a *listed* minor is
+  `:verified` whatever its digests say. Since Jan's decision a listed minor is
+  measured too, against its own known-good list, and a body on none of them makes
+  it `:drifted`. Doctoring a digest in `compatibility.yml` now does show the
+  banner.
 - **Do not hardcode `role_id=1` against a fresh Redmine.** Ids 1 and 2 are the
   built-in Non-member and Anonymous roles, so the first *givable* role is 3. A
   project route refusing role 1 is INV-7 working, not a defect.
@@ -1560,39 +1471,4 @@ Everything from here down is carried forward from earlier sessions.
 
 ## Carrying on
 
-Prompt for the next session:
-
-```
-Read CLAUDE.md and docs/STATE.md. Carry on.
-```
-
-WP0..WP19 are done and every finding in `docs/review/findings/` is closed.
-"Carry on" means, in order:
-
-0. **Read `docs/release-criteria.md` first.** It is the shortest statement of
-   where the project actually is, and what is left is measured against it rather
-   than against a feeling.
-1. **Check CI on the head.** Pushing a commit cancels the in-flight run for the
-   previous one, so read the *latest* run and treat a cancelled earlier one as
-   superseded rather than failed.
-2. **Repeat the 45-plugin run** (criterion A1). It is still the only environment
-   in which the permission-ownership gate can fail, and the diagnostics page is
-   where that gate reports — so the run is also the way to see that page say
-   something other than "in order". Since WP12 that page also checks the five
-   Deface anchors against the host's own views, which on a 45-plugin 5.1 is the
-   first environment where a neighbour could plausibly have replaced one of them.
-   The recipe is in this file.
-3. **Report, and stop.** There is no WP21. If a review finds something new, it
-   goes into a findings file under `docs/review/findings/` first, per
-   `docs/review/README.md` — a review session writes findings and touches no
-   code.
-
-Do not invent a work package on top of WP19. Do not re-open the 2026-08-27 run's
-"Checked and not filed" table: 24 claims, thirteen rejected or already decided,
-four of them by Jan with an explicit instruction not to re-open them. Do not
-shorten the `_rules` suffix off either permission name. Do not remove the alpha
-warning without Jan — criterion A3 is his to answer and no CI run substitutes for
-it. And do not hand-edit a digest in
-`lib/redmine_project_workflows/compatibility.yml` — read what changed first, then
-measure with `dev/measure_compatibility.rb`; updating a digest ahead of reading
-the diff is the one thing that makes the whole gate useless.
+Prompt for the next session: `Read CLAUDE.md and docs/STATE.md. Carry on.`

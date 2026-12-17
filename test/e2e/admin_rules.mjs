@@ -44,8 +44,11 @@ assert(t, ruleCount({ project: P, tracker: BUG, role: FULL }) === generic && rul
 await t.shot('matrix-two-own', 'Admin: both projects now have an own workflow; the matrix is editable for the selection');
 
 // Bulk action: set the "New" row to No, see the counter, undo it, set it again and save.
-const newRow = t.page.locator('table.transitions-always tbody tr').filter({ has: t.page.locator('td.name', { hasText: /^\s*New\s+Yes/ }) }).first();
+const newRow = t.page.locator('table.transitions-always tbody tr').filter({ has: t.page.locator('td.name', { hasText: /^\s*New\s*…/ }) }).first();
 const rowNo = newRow.locator('td.name a.project-workflow-bulk-action').getByText('No', { exact: true });
+// Since UX-12 the row actions sit in a drop-down (…) next to the status name.
+const rowMenu = newRow.locator('td.name .drdn-trigger').first();
+await rowMenu.click();
 await rowNo.click();
 const undo = t.page.locator('#project-workflow-bulk-undo');
 assert(t, await undo.isVisible(), 'a row action shows the unsaved-change counter with Undo');
@@ -54,6 +57,7 @@ await t.shot('bulk-row-no', `Admin: the New row set to No by one click; the coun
 await undo.locator('a.project-workflow-bulk-undo-action').click();
 const restored = await newRow.locator('input[type=checkbox]:checked:not([disabled])').count();
 assert(t, restored > 0, `Undo puts the row back (${restored} ticked again)`);
+await rowMenu.click();
 await rowNo.click();
 const otherGeneric = ruleCount({ tracker: BUG, role: FULL });
 await Promise.all([t.page.waitForLoadState('load'), t.page.locator('form[action="/project_workflow_rules/update"] input[type=submit]').click()]);

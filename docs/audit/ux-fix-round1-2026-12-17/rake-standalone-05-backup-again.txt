@@ -1,0 +1,3 @@
+$ bundle exec rake redmine_project_workflows:backup FILE=/tmp/tmp.JuzcBMMB2R/project-workflows.json
+redmine_project_workflows: /tmp/wt/project-workflows.json already exists; pass FORCE=1 to overwrite it
+[exit 1]

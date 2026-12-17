@@ -50,6 +50,8 @@ await t.go(`/workflows/edit?role_id[]=${FULL}&tracker_id[]=${BUG}`);
 assert(t, await t.page.locator('a.project-workflow-bulk-action').count() > 0, "the plugin's Yes/No row and column actions are on core's grid");
 const resolved = ids.statuses.Resolved;
 const header = t.page.locator('table.transitions-always thead td, table.transitions-always thead th').filter({ hasText: 'Resolved' }).first();
+// Since UX-12 the column actions sit in a drop-down (…) in the header.
+await header.locator('.drdn-trigger').first().click();
 await header.locator('a.project-workflow-bulk-action').getByText('No', { exact: true }).click();
 const stillTicked = await t.page.locator(`table.transitions-always input.new-status-${resolved}:checked:not([disabled])`).count();
 assert(t, stillTicked === 0, 'one click cleared the whole Resolved column');
