@@ -70,7 +70,7 @@ module RedmineProjectWorkflows
       # #new_statuses_allowed_to already makes.
       #
       # The body is core's. 7.0-stable starts it by forgetting a tracker
-      # safe_attributes= rejected (r25650); older versions never set that
+      # safe_attributes= rejected (#44721); older versions never set that
       # variable, so clearing it there changes nothing.
       def tracker=(tracker)
         @invalid_tracker_id = nil

@@ -277,7 +277,7 @@ describe Issue, type: :model do
     end
 
     # Core clears the tracker a safe_attributes= call rejected whenever a
-    # tracker is set afterwards (Redmine 7.0-stable, r25650); without that the
+    # tracker is set afterwards (Redmine 7.0-stable, #44721); without that the
     # issue keeps failing validation on a tracker it no longer has. On a Redmine
     # that does not remember rejected trackers this passes either way.
     it 'forgets a rejected tracker once another one is set' do
