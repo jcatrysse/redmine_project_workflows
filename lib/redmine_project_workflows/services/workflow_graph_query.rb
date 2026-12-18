@@ -158,10 +158,17 @@ module RedmineProjectWorkflows
       # +role_ids+ is the selection, which the caller has already intersected
       # with the roles the project offers (INV-7); this asks no question about
       # who may look at it.
-      def initialize(project:, tracker:, role_ids:)
+      #
+      # +generic+ draws the generic workflow itself rather than a project's, for
+      # the administration screen (Jan, 2026-12-18): no project, so no scope,
+      # and every role reads the rows with +project_id: nil+ (INV-4). Said in
+      # so many words rather than read off a nil project, which means nothing
+      # to draw.
+      def initialize(project:, tracker:, role_ids:, generic: false)
         @project = project
         @tracker = tracker
         @role_ids = Array(role_ids).compact.map(&:to_i).uniq
+        @generic = generic
       end
 
       def result
@@ -196,15 +203,21 @@ module RedmineProjectWorkflows
       # workflow are dropped: they have no rules and never will, so a line for
       # one would say "inherits" about a workflow that does not apply to it.
       def build_role_states
-        return [] if @tracker.nil? || @project.nil? || @role_ids.empty?
+        return [] if nothing_to_draw?
 
         roles = Role.sorted.where(id: @role_ids).select(&:consider_workflow?).sort
         return [] if roles.empty?
+        return roles.map { |role| RoleState.new(role: role, state: :generic) } if @generic
 
         scoped = scoped_role_ids
         with_rules = scoped.empty? ? [] : role_ids_with_own_rules(scoped)
 
         roles.map { |role| RoleState.new(role: role, state: state_for(role, scoped, with_rules)) }
+      end
+
+      # No tracker, no role, or neither a project nor the generic workflow.
+      def nothing_to_draw?
+        @tracker.nil? || @role_ids.empty? || (@project.nil? && !@generic)
       end
 
       # The three states of INV-3, told apart by the scope table and then by
@@ -295,7 +308,7 @@ module RedmineProjectWorkflows
       # shape of failure that shows up as one red cell out of nine.
       def edge_rows(role_ids)
         combined = WorkflowPopulations.combined(
-          model: WorkflowTransition, project_id: @project.id, tracker_id: @tracker.id, role_ids: role_ids
+          model: WorkflowTransition, project_id: workflow_project_id, tracker_id: @tracker.id, role_ids: role_ids
         )
         return [] if combined.nil?
 
@@ -332,7 +345,13 @@ module RedmineProjectWorkflows
       # at all, which is precisely what INV-4 forbids and what made the summary
       # page count wrong.
       def used_status_ids
-        StatusListQuery.effective_status_ids(project: @project, tracker: @tracker)
+        StatusListQuery.effective_status_ids(project: workflow_project_id, tracker: @tracker)
+      end
+
+      # nil for the generic workflow, which WorkflowPopulations and
+      # StatusListQuery both read as the rows with +project_id: nil+.
+      def workflow_project_id
+        @generic ? nil : @project.id
       end
 
       # The nodes, in the order core's own matrix puts statuses in: the entry

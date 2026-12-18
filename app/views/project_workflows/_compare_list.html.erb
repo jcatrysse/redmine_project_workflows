@@ -1,0 +1,74 @@
+<%#
+  Every difference of the comparison by name, one line each: the page as it was
+  before the matrix (WP6), kept folded under it since 2026-12-18. It also names
+  what the matrix cannot show -- a status that no longer exists, a field the
+  tracker no longer offers.
+%>
+<% if @rule_type == ProjectWorkflowScope::TRANSITIONS %>
+  <div class="autoscroll">
+  <table class="list project-workflow-comparison">
+    <thead>
+      <tr>
+        <th><%= l(:label_project_workflow_compare_condition) %></th>
+        <th><%= l(:label_current_status) %></th>
+        <th><%= l(:label_new_statuses_allowed) %></th>
+        <th><%= l(:label_project_workflow_compare_difference) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @comparison.differences.each do |difference| %>
+      <tr>
+        <td><%= project_workflow_condition_label(difference.group) %></td>
+        <td class="name">
+          <%= project_workflow_status_label(difference.old_status, difference.old_status_id) %>
+        </td>
+        <td class="name">
+          <%= project_workflow_status_label(difference.new_status, difference.new_status_id) %>
+        </td>
+        <td><%= project_workflow_difference_tag(difference.state) %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+<% else %>
+  <div class="autoscroll">
+  <table class="list project-workflow-comparison">
+    <thead>
+      <tr>
+        <th><%= l(:label_issue_status) %></th>
+        <th><%= l(:label_attribute) %></th>
+        <th><%= l(:label_project_workflow_compare_in_project) %></th>
+        <th><%= l(:label_project_workflow_compare_in_generic) %></th>
+        <th><%= l(:label_project_workflow_compare_difference) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @comparison.differences.each do |difference| %>
+      <tr>
+        <td class="name">
+          <%= project_workflow_status_label(difference.status, difference.status_id) %>
+        </td>
+        <td class="name">
+          <%= project_workflow_field_label(difference.field_name, @custom_fields_by_name) %>
+        </td>
+        <%# An empty cell is a field that side says nothing about -- neither
+            read-only nor required, which is the default and needs no word.
+            Two words means the table holds two rows for it that disagree. %>
+        <td><%= project_workflow_permission_labels(difference.project_rules) %></td>
+        <td><%= project_workflow_permission_labels(difference.generic_rules) %></td>
+        <td><%= project_workflow_difference_tag(difference.state) %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+  <%# A rule on a field this tracker no longer offers is a real difference with
+      no control anywhere on a project screen that can change it, so say so
+      rather than leaving the reader looking for one. %>
+  <% if @comparison.differences.any? { |d| @offered_field_names.exclude?(d.field_name.to_s) } %>
+    <p class="project-workflow-comparison-note">
+      <em><%= l(:text_project_workflow_compare_unreachable_field) %></em>
+    </p>
+  <% end %>
+<% end %>

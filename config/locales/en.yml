@@ -95,10 +95,13 @@ en:
   label_project_workflow_compare_condition: Applies to
   label_project_workflow_compare_in_project: In this project
   label_project_workflow_compare_in_generic: In the generic workflow
+  label_project_workflow_compare_both: In both
+  label_project_workflow_compare_neither: In neither
+  label_project_workflow_compare_list: Differences as a list
   label_project_workflow_condition_always: Anyone with this role
   label_project_workflow_condition_author: Also when the user is the author
   label_project_workflow_condition_assignee: Also when the user is the assignee
-  text_project_workflow_compare_description: This project's workflow replaces the generic one for this tracker and role, so what is listed below is the whole of the difference. Nothing is merged and nothing from the generic workflow still applies.
+  text_project_workflow_compare_description: This project's workflow replaces the generic one for this tracker and role, so what is shown below is the whole of the difference. Nothing is merged and nothing from the generic workflow still applies.
   text_project_workflow_compare_counts: This project holds %{project} rule(s) of its own for this tracker and role; the generic workflow holds %{generic}.
   text_project_workflow_compare_identical: This project's own workflow is identical to the generic one for this tracker and role.
   text_project_workflow_compare_inherits: "This project follows the generic workflow for this tracker and role, so there is nothing to compare."

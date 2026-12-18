@@ -21,17 +21,6 @@
   Transitions only: field permissions are a property of a status rather than of a
   move, so they are not a graph. The comparison screen reads them side by side.
 %>
-<%# WP14: a workflow with more arrows than the ceiling is not drawn at all, and
-    the layout -- the expensive half -- is not computed for it either. The
-    controller decided; this reads the answer. %>
-<% drawing = @graph_over_ceiling ? nil : project_workflow_graph_drawing(@graph) %>
-<%# The layout engine and the script that drives it, on this page only (UX-25):
-    ELK is 1.6 MB, served from the plugin's own assets and never from a CDN. %>
-<% unless drawing.nil? || drawing.empty? %>
-  <% content_for :header_tags do %>
-    <%= javascript_include_tag 'elk.bundled', 'project_workflow_graph', plugin: 'redmine_project_workflows' %>
-  <% end %>
-<% end %>
 <% multiple_roles = @graph.role_states.size > 1 %>
 
 <div class="contextual">
@@ -110,109 +99,5 @@
     <% end %>
   </div>
 
-  <%# Two different reasons for a drawing with no arrows in it, and they must not
-      be told with one sentence. An *own empty* workflow is a deliberate
-      configuration this project made (INV-3); a workflow with no rule that the
-      project merely *inherits* is a generic workflow nobody has filled in. The
-      state is what tells them apart -- never the absence of rules, which is the
-      defect the whole scope model exists to fix. %>
-  <% if @graph.role_states.any? { |role_state| role_state.state == :own_empty } %>
-    <p class="project-workflow-map-empty">
-      <em><%= l(:text_project_workflow_graph_empty) %></em>
-    </p>
-  <% elsif @graph.empty_workflow? %>
-    <p class="project-workflow-map-empty">
-      <em><%= l(:text_project_workflow_graph_nothing) %></em>
-    </p>
-  <% end %>
-
-  <%# A workflow in which nearly every status may become nearly every other has
-      no progression for a drawing to show, and the layered picture of one is the
-      spaghetti this package was written to beat -- Redmine's own default data
-      reaches it at six statuses (finding F03). Say so, and put the picture
-      behind a disclosure rather than deleting it: the reader who wants to look
-      at it anyway is one click away, and <details> needs no JavaScript and no
-      stylesheet the plugin does not ship. %>
-  <%# Larger than this installation draws (WP14). Not an error and not a refusal
-      -- nothing is written here, and the workflow is still completely readable
-      in the table below, which is the drawing's readable twin rather than a
-      consolation. The diagnostics go with the picture because they are read off
-      its layout, and the sentence says so rather than leaving a heading out
-      without explanation. %>
-  <% if @graph_over_ceiling %>
-    <p class="nodata project-workflow-graph-too-large">
-      <%= l(:text_project_workflow_graph_too_large,
-            count: @graph.edges.size, ceiling: @graph_edge_ceiling) %>
-    </p>
-  <% elsif @graph.dense? %>
-    <p class="project-workflow-graph-dense">
-      <em><%= l(:text_project_workflow_graph_dense) %></em>
-    </p>
-    <details class="project-workflow-graph-disclosure">
-      <summary><%= l(:label_project_workflow_graph_show_anyway) %></summary>
-      <%= render partial: 'project_workflows/graph_figure', locals: { drawing: drawing } %>
-    </details>
-  <% else %>
-    <%= render partial: 'project_workflows/graph_figure', locals: { drawing: drawing } %>
-  <% end %>
-
-  <%# The diagnostics are the part a workflow administrator uses, so they stay
-      out of the disclosure above whatever shape the workflow has. A workflow
-      with no rule at all reports none of them -- the helper says why. %>
-  <% unless @graph.empty_workflow? || @graph_over_ceiling %>
-    <h3><%= l(:label_project_workflow_graph_diagnostics) %></h3>
-    <% diagnostics = project_workflow_graph_diagnostics(@graph, drawing) %>
-    <% if diagnostics.empty? %>
-      <p class="nodata"><%= l(:text_project_workflow_graph_no_diagnostics) %></p>
-    <% else %>
-      <ul class="project-workflow-graph-diagnostics">
-        <% diagnostics.each do |label, nodes| %>
-          <li><strong><%= label %>:</strong> <%= project_workflow_graph_node_names(nodes) %></li>
-        <% end %>
-      </ul>
-    <% end %>
-  <% end %>
-
-  <h3><%= l(:label_project_workflow_graph_table) %></h3>
-  <% if @graph.edges.empty? %>
-    <p class="nodata"><%= l(:text_project_workflow_map_no_outgoing) %></p>
-  <% else %>
-    <div class="autoscroll">
-      <table class="list project-workflow-graph-transitions">
-        <thead>
-          <tr>
-            <th><%= l(:label_current_status) %></th>
-            <th><%= l(:label_new_statuses_allowed) %></th>
-            <th><%= l(:label_project_workflow_compare_condition) %></th>
-            <% if multiple_roles %><th><%= l(:label_role) %></th><% end %>
-          </tr>
-        </thead>
-        <tbody>
-          <% @graph.edges.each do |edge| %>
-            <tr>
-              <td class="name">
-                <%= project_workflow_status_label(edge.old_status, edge.old_status_id) %>
-              </td>
-              <td class="name">
-                <%= project_workflow_status_label(edge.new_status, edge.new_status_id) %>
-              </td>
-              <%# The fallback is not a rule and has no condition grid behind it,
-                  so the cell names it instead of saying "anyone", which would
-                  read as a rule somebody wrote (finding F01). %>
-              <td>
-                <% if edge.fallback %>
-                  <%= l(:label_project_workflow_graph_fallback) %>
-                <% else %>
-                  <%= project_workflow_map_conditions_label(edge.conditions) %>
-                <% end %>
-              </td>
-              <% if multiple_roles %>
-                <td><%= project_workflow_map_roles_label(edge.roles) %></td>
-              <% end %>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
-  <% end %>
+  <%= render partial: 'project_workflows/graph_body', locals: { multiple_roles: multiple_roles } %>
 <% end %>

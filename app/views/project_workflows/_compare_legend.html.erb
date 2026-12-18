@@ -1,0 +1,26 @@
+<%#
+  What the comparison matrix's cells mean, each look beside its words, so the
+  colour only supports what the text says. A transition cell is a tick; a
+  field cell is a value, this project's beside the generic one where they
+  differ.
+%>
+<% box = 'display: inline-block; min-width: 1.5em; padding: 0 0.25em; text-align: center; border: 1px solid #ccc;' %>
+<p class="project-workflow-compare-legend">
+  <% if @rule_type == ProjectWorkflowScope::TRANSITIONS %>
+    <%= content_tag :span, project_workflow_compare_mark(:project_only), class: 'diff_in', style: box %>
+    <%= l(:label_project_workflow_compare_project_only) %> &nbsp;
+    <%= content_tag :span, project_workflow_compare_mark(:generic_only), class: 'diff_out', style: box %>
+    <%= l(:label_project_workflow_compare_generic_only) %> &nbsp;
+    <%= content_tag :span, project_workflow_compare_mark(:both), style: box %>
+    <%= l(:label_project_workflow_compare_both) %> &nbsp;
+    <%= content_tag :span, "\u00a0", style: box %>
+    <%= l(:label_project_workflow_compare_neither) %>
+  <% else %>
+    <%= content_tag :span, l(:label_required), class: 'diff_in', style: box %>
+    <%= l(:label_project_workflow_compare_in_project) %> &nbsp;
+    <%= content_tag :span, content_tag(:del, l(:label_readonly)), class: 'diff_out', style: box %>
+    <%= l(:label_project_workflow_compare_in_generic) %> &nbsp;
+    <%= content_tag :span, l(:label_readonly), style: box %>
+    <%= l(:label_project_workflow_compare_both) %>
+  <% end %>
+</p>

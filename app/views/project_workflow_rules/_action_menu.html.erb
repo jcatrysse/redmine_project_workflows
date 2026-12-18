@@ -19,9 +19,13 @@
   screen of the area leads to every other.
 
   Locals: current -- :summary, :copy, :inventory, :diagnostics, or nil for the
-  two matrices.
+  two matrices; rule_type -- on the two matrices, for the Diagram and Compare
+  links of a selection that names one workflow (Jan, 2026-12-18).
 %>
 <div class="contextual">
+  <% if local_assigns[:rule_type] %>
+    <%= safe_join(project_workflow_admin_workflow_links(rule_type), ' ') %>
+  <% end %>
   <% unless current == :copy %>
     <%= project_workflows_icon_link('copy', l(:button_copy), copy_project_workflow_rules_path) %>
   <% end %>

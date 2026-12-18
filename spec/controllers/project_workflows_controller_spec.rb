@@ -1023,6 +1023,105 @@ describe ProjectWorkflowsController, type: :controller do
       end
     end
 
+    # Jan, 2026-12-18, "matrix met kleuren": the edit screen's matrix, each
+    # cell marked by the side its rule is on, the old list folded underneath.
+    describe 'the matrix' do
+      render_views
+
+      before { log_in(2, :view_project_workflow_rules) }
+
+      def cell(grid, from, to)
+        css_select(%(table.project-workflow-comparison-matrix.transitions-#{grid} td[title^="#{from} » #{to}:"])).first
+      end
+
+      it 'marks every transition cell by the side it is on' do
+        give_own_workflow(project, tracker, role)
+        own_transition(new_status, assigned)
+        generic_transition(assigned, resolved)
+        own_transition(new_status, resolved)
+        generic_transition(new_status, resolved)
+
+        get :compare, params: compare_params
+
+        only_here = cell('always', new_status.name, assigned.name)
+        expect(only_here['class'].split).to include('project_only', 'diff_in')
+        expect(only_here.text.strip).to eq("\u2713")
+
+        only_generic = cell('always', assigned.name, resolved.name)
+        expect(only_generic['class'].split).to include('generic_only', 'diff_out')
+        expect(only_generic.css('del').text).to eq("\u2713")
+
+        both = cell('always', new_status.name, resolved.name)
+        expect(both['class'].split).not_to include('diff_in', 'diff_out')
+        expect(both.css('span.project-workflow-compare-both').text).to eq("\u2713")
+
+        neither = cell('always', resolved.name, new_status.name)
+        expect(neither['class'].split).not_to include('diff_in', 'diff_out')
+        expect(neither.text.strip).to be_empty
+        expect(neither['title']).to end_with(I18n.t(:label_project_workflow_compare_neither))
+      end
+
+      it 'opens the author grid where one side has a rule in it, and keeps the empty one folded' do
+        give_own_workflow(project, tracker, role)
+        WorkflowTransition.create!(tracker_id: tracker.id, role_id: role.id, project_id: project.id,
+                                   old_status_id: new_status.id, new_status_id: assigned.id, author: true)
+
+        get :compare, params: compare_params
+
+        expect(cell('author', new_status.name, assigned.name)['class'].split).to include('diff_in')
+        expect(css_select('fieldset.collapsible:not(.collapsed) table.transitions-author')).not_to be_empty
+        expect(css_select('fieldset.collapsible.collapsed table.transitions-assignee')).not_to be_empty
+      end
+
+      it 'carries a legend and keeps the old list underneath, folded' do
+        give_own_workflow(project, tracker, role)
+        own_transition(new_status, assigned)
+
+        get :compare, params: compare_params
+
+        expect(css_select('p.project-workflow-compare-legend').first.text)
+          .to include(I18n.t(:label_project_workflow_compare_both), I18n.t(:label_project_workflow_compare_neither))
+        expect(css_select('fieldset.collapsible.collapsed.project-workflow-comparison-list ' \
+                          'table.project-workflow-comparison')).not_to be_empty
+      end
+
+      it 'shows the project value of a field, and the generic one struck through where it differs' do
+        give_own_workflow(project, tracker, role, ProjectWorkflowScope::PERMISSIONS)
+        WorkflowPermission.create!(tracker_id: tracker.id, role_id: role.id, project_id: project.id,
+                                   old_status_id: new_status.id, field_name: 'due_date', rule: 'required')
+        WorkflowPermission.create!(tracker_id: tracker.id, role_id: role.id, project_id: nil,
+                                   old_status_id: new_status.id, field_name: 'due_date', rule: 'readonly')
+
+        get :compare, params: compare_params(rule_type: ProjectWorkflowScope::PERMISSIONS)
+
+        title = "#{I18n.t(:field_due_date)} (#{new_status.name}):"
+        changed = css_select(%(table.project-workflow-comparison-matrix.fields_permissions td[title^="#{title}"])).first
+        expect(changed['class'].split).to include('changed', 'diff_in')
+        expect(changed.text).to include(I18n.t(:label_required))
+        expect(changed.css('del.diff_out').text).to eq(I18n.t(:label_readonly))
+      end
+
+      it 'draws no matrix while the project inherits' do
+        generic_transition(new_status, assigned)
+
+        get :compare, params: compare_params
+
+        expect(css_select('table.project-workflow-comparison-matrix')).to be_empty
+      end
+
+      it 'draws no matrix when the two are identical, only the message' do
+        give_own_workflow(project, tracker, role)
+        generic_transition(new_status, assigned)
+        own_transition(new_status, assigned)
+
+        get :compare, params: compare_params
+
+        expect(css_select('table.project-workflow-comparison-matrix')).to be_empty
+        expect(response.body)
+          .to include(ERB::Util.html_escape(I18n.t(:text_project_workflow_compare_identical)))
+      end
+    end
+
     describe 'the link to it' do
       render_views
 

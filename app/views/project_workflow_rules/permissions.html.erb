@@ -1,4 +1,5 @@
-<%= render partial: 'project_workflow_rules/action_menu', locals: { current: nil } %>
+<%= render partial: 'project_workflow_rules/action_menu',
+           locals: { current: nil, rule_type: ProjectWorkflowScope::PERMISSIONS } %>
 
 <%= project_workflow_matrix_title l(:label_fields_permissions) %>
 <%= project_workflow_compatibility_banner %>

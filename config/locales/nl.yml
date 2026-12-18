@@ -95,6 +95,9 @@ nl:
   label_project_workflow_compare_condition: Geldt voor
   label_project_workflow_compare_in_project: In dit project
   label_project_workflow_compare_in_generic: In de algemene workflow
+  label_project_workflow_compare_both: In beide
+  label_project_workflow_compare_neither: In geen van beide
+  label_project_workflow_compare_list: Verschillen als lijst
   label_project_workflow_condition_always: Iedereen met deze rol
   label_project_workflow_condition_author: Ook wanneer de gebruiker de auteur is
   label_project_workflow_condition_assignee: Ook wanneer de gebruiker de toegewezen persoon is

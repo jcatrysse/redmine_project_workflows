@@ -87,6 +87,10 @@ get   'project_workflow_rules/permissions',        to: 'project_workflow_rules#p
                                                    as: 'permissions_project_workflow_rules'
 patch 'project_workflow_rules/update_permissions', to: 'project_workflow_rules#update_permissions',
                                                    as: 'update_permissions_project_workflow_rules'
+# The generic workflow as a drawing (Jan, 2026-12-18): a project's drawing is
+# on the project's own path, and the generic workflow has no project.
+get   'project_workflow_rules/graph',              to: 'project_workflow_rules#graph',
+                                                   as: 'graph_project_workflow_rules'
 get   'project_workflow_rules/copy',               to: 'project_workflow_rules#copy',
                                                    as: 'copy_project_workflow_rules'
 post  'project_workflow_rules/duplicate',          to: 'project_workflow_rules#duplicate',

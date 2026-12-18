@@ -132,6 +132,44 @@ describe RedmineProjectWorkflows::Services::WorkflowGraphQuery do
     end
   end
 
+  # The administration screen's drawing (Jan, 2026-12-18): the generic workflow
+  # itself, with no project and therefore no scope.
+  describe 'the generic workflow' do
+    def generic_graph(role_ids: [role.id])
+      described_class.new(project: nil, tracker: tracker, role_ids: role_ids, generic: true).result
+    end
+
+    it 'draws the generic rows and none of a project that has its own' do
+      transition(new_status, assigned)
+      give_own_workflow(project, tracker, role)
+      transition(new_status, closed, project_id: project.id)
+
+      graph = generic_graph
+
+      expect(stored_pairs(graph)).to eq([[new_status.id, assigned.id]])
+      expect(graph.role_states.map(&:state)).to eq([:generic])
+    end
+
+    it 'names project_id IS NULL in every statement it issues against workflows' do
+      transition(new_status, assigned)
+
+      workflow_statements = statements_during { generic_graph }.grep(workflows_table)
+
+      expect(workflow_statements).not_to be_empty
+      expect(workflow_statements).to all(match(/project_id/i))
+    end
+
+    # A nil project without the word stays what it was: nothing to draw.
+    it 'draws nothing for a nil project unless asked for the generic workflow' do
+      transition(new_status, assigned)
+
+      graph = described_class.new(project: nil, tracker: tracker, role_ids: [role.id]).result
+
+      expect(graph.role_states).to be_empty
+      expect(graph.edges).to be_empty
+    end
+  end
+
   describe 'the three states of INV-3' do
     it 'reports an own empty workflow rather than inheritance' do
       # The defect the whole scope model exists to fix: no rows must not mean

@@ -1,0 +1,45 @@
+<%#
+  One transitions grid of the comparison (Jan, 2026-12-18, "matrix met
+  kleuren"): the edit screen's rows and columns, every cell saying where the
+  move is allowed -- only here, only in the generic workflow, in both, or in
+  neither. The diagonal is core's: a status may always stay itself.
+
+  Locals: name (always, author or assignee), project_pairs, generic_pairs --
+  Sets of [old_status_id, new_status_id].
+%>
+<table class="list workflows transitions transitions-<%= name %> project-workflow-comparison-matrix">
+<thead>
+  <tr>
+    <th><%= l(:label_current_status) %></th>
+    <th colspan="<%= @statuses.length %>"><%= l(:label_new_statuses_allowed) %></th>
+  </tr>
+  <tr>
+    <td></td>
+    <% @statuses.each do |new_status| %>
+      <td style="width:<%= 75 / @statuses.size %>%;"><%= new_status.name %></td>
+    <% end %>
+  </tr>
+</thead>
+<tbody>
+  <% ([nil] + @statuses).each do |old_status| %>
+  <% next if old_status.nil? && name != 'always' %>
+  <tr>
+    <td class="name">
+      <% old_status_name = old_status ? old_status.name : l(:label_issue_new) %>
+      <%= old_status ? old_status_name : content_tag('em', old_status_name) %>
+    </td>
+    <% @statuses.each do |new_status| %>
+      <% pair = [old_status ? old_status.id : 0, new_status.id]
+         state = if old_status == new_status
+                   :both
+                 else
+                   project_workflow_compare_state(project_pairs.include?(pair), generic_pairs.include?(pair))
+                 end %>
+      <%= content_tag :td, project_workflow_compare_mark(state),
+                      class: "no-tooltip #{project_workflow_compare_class(state)}",
+                      title: "#{old_status_name} » #{new_status.name}: #{project_workflow_compare_state_label(state)}" %>
+    <% end %>
+  </tr>
+  <% end %>
+</tbody>
+</table>

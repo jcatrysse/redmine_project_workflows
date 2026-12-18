@@ -162,6 +162,7 @@ class ProjectWorkflowsController < ApplicationController
     # a project screen that can change it.
     @offered_field_names = RedmineProjectWorkflows::Services::PermissionFields.names_for_trackers([@tracker]).to_set +
                            @custom_fields_by_name.keys
+    load_comparison_matrix
   end
 
   # Every tracker and role this project has a say in, and the state of each:
@@ -334,6 +335,19 @@ class ProjectWorkflowsController < ApplicationController
       role_ids: Role.all.select(&:consider_workflow?).map(&:id)
     )
     IssueStatus.where(id: status_ids).sorted.to_a.presence
+  end
+
+  # The comparison as a matrix (Jan, 2026-12-18): the edit screen's statuses,
+  # rows and fields, plus any status a difference names that the status filter
+  # would leave out -- a difference outside the grid would be one nobody sees.
+  def load_comparison_matrix
+    load_statuses
+    named = @comparison.differences.flat_map { |diff| diff.to_h.values_at(:old_status, :new_status, :status) }
+    @statuses = (@statuses | named.compact).sort
+    return if @rule_type == ProjectWorkflowScope::TRANSITIONS
+
+    @fields = RedmineProjectWorkflows::Services::PermissionFields.for_trackers([@tracker])
+    @custom_fields = @tracker.custom_fields.to_a.sort
   end
 
   # A save while the project inherits is refused rather than accepted.

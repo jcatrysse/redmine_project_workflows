@@ -53,9 +53,13 @@ class ProjectWorkflowRulesController < ApplicationController
   helper ProjectWorkflowMatrixHelper
   # The inventory link and the state vocabulary shared with the project screens.
   helper ProjectWorkflowsHelper
+  # The generic workflow's drawing, which is the project screen's drawing with
+  # no project in it.
+  helper ProjectWorkflowGraphsHelper
+  helper ProjectWorkflowMapsHelper
 
   before_action :require_admin
-  before_action :find_trackers_roles_and_statuses, only: %i[edit update permissions update_permissions]
+  before_action :find_trackers_roles_and_statuses, only: %i[edit update permissions update_permissions graph]
 
   # The summary: a grid of trackers and roles counting the rules of whichever
   # workflow the selector names.
@@ -131,6 +135,26 @@ class ProjectWorkflowRulesController < ApplicationController
                    :replace_permissions_for_project_id, strip_no_change(params[:permissions]))
     end
     redirect_to permissions_project_workflow_rules_path(matrix_redirect_params)
+  end
+
+  # The generic workflow as a drawing, for one tracker and the selected roles
+  # (Jan, 2026-12-18, option A). A project's drawing stays on the project's own
+  # screen, authorized against that project (INV-7); the generic workflow has no
+  # project to authorize against, so it is drawn here, administrator-only like
+  # every other screen of the area. 404 for anything but one tracker, and with
+  # the drawing switched off, as the project screen answers (WP14).
+  def graph
+    return if invalid_selection?
+
+    render_404 unless RedmineProjectWorkflows::Services::GraphBudget.enabled? && Array(@trackers).one?
+    return if performed?
+
+    @tracker = @trackers.first
+    @graph = RedmineProjectWorkflows::Services::WorkflowGraphQuery.new(
+      project: nil, tracker: @tracker, role_ids: Array(@roles).map(&:id), generic: true
+    ).result
+    @graph_edge_ceiling = RedmineProjectWorkflows::Services::GraphBudget.edge_ceiling
+    @graph_over_ceiling = RedmineProjectWorkflows::Services::GraphBudget.over_ceiling?(@graph.edges.size)
   end
 
   def copy

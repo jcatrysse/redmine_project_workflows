@@ -1,0 +1,29 @@
+<%#
+  The generic workflow as a drawing (Jan, 2026-12-18, option A): the project
+  screen's drawing, its diagnostics and its table, with no project in it. No
+  scope box, because the generic workflow has no scope; the sentence above the
+  picture says which workflow it is instead.
+%>
+<div class="contextual">
+  <%= link_to l(:label_project_workflow_open_matrix),
+              edit_project_workflow_rules_path(project_id: ['global'], tracker_id: [@tracker.id],
+                                               role_id: Array(@roles).map(&:id)) %>
+</div>
+
+<%= project_workflow_matrix_title l(:label_project_workflow_graph) %>
+
+<p>
+  <strong><%= l(:label_tracker) %>:</strong> <%= @tracker.name %>
+  &nbsp;
+  <strong><%= l(:label_workflow) %>:</strong>
+  <%= l(:label_project_workflows_global) %>
+  <% if @graph.roles.any? %>
+    <em>(<%= l(:label_role_plural) %>: <%= @graph.roles.map(&:name).join(', ') %>)</em>
+  <% end %>
+</p>
+
+<% if @graph.role_states.empty? %>
+  <p class="nodata"><%= l(:text_project_workflow_graph_no_roles) %></p>
+<% else %>
+  <%= render partial: 'project_workflows/graph_body', locals: { multiple_roles: @graph.role_states.size > 1 } %>
+<% end %>

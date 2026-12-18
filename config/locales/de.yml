@@ -95,6 +95,9 @@ de:
   label_project_workflow_compare_condition: Gilt für
   label_project_workflow_compare_in_project: In diesem Projekt
   label_project_workflow_compare_in_generic: Im allgemeinen Workflow
+  label_project_workflow_compare_both: In beiden
+  label_project_workflow_compare_neither: In keinem
+  label_project_workflow_compare_list: Unterschiede als Liste
   label_project_workflow_condition_always: Alle mit dieser Rolle
   label_project_workflow_condition_author: Auch wenn der Benutzer der Autor ist
   label_project_workflow_condition_assignee: Auch wenn der Benutzer der Bearbeiter ist

@@ -1,0 +1,50 @@
+<%#
+  The field-permissions grid of the comparison (Jan, 2026-12-18): the edit
+  screen's rows and columns, each cell this project's value, and where the
+  generic workflow says something else, its value struck through beside it.
+
+  Locals: project_rules, generic_rules -- [status_id, field_name] to the sorted
+  distinct rules, as WorkflowComparison reads them.
+%>
+<table class="list workflows fields_permissions project-workflow-comparison-matrix">
+<thead>
+  <tr>
+    <th></th>
+    <th colspan="<%= @statuses.length %>"><%= l(:label_issue_status) %></th>
+  </tr>
+  <tr>
+    <td></td>
+    <% @statuses.each do |status| %>
+      <td style="width:<%= 75 / @statuses.size %>%;"><%= status.name %></td>
+    <% end %>
+  </tr>
+</thead>
+<tbody>
+  <% [[l(:field_core_fields), @fields.map { |field, name| [field, name] }],
+      [l(:label_custom_field_plural), @custom_fields.map { |field| [field, field.name] }]].each do |group, entries| %>
+    <% next if entries.empty? %>
+    <tr class="group open">
+      <td colspan="<%= @statuses.size + 1 %>">
+        <%= project_workflows_row_group_expander %>
+        <%= group %>
+      </td>
+    </tr>
+    <% entries.each do |field, name| %>
+    <tr>
+      <td class="name">
+        <%= name %> <%= content_tag('span', '*', class: 'required') if field_required?(field) %>
+      </td>
+      <% key = field.is_a?(CustomField) ? field.id.to_s : field %>
+      <% @statuses.each do |status| %>
+        <% mine = project_rules[[status.id, key]] || []
+           theirs = generic_rules[[status.id, key]] || []
+           state = project_workflow_compare_permission_state(mine, theirs) %>
+        <%= content_tag :td, project_workflow_compare_permission(mine, theirs),
+                        class: project_workflow_compare_class(state),
+                        title: "#{name} (#{status.name}): #{project_workflow_compare_state_label(state)}" %>
+      <% end %>
+    </tr>
+    <% end %>
+  <% end %>
+</tbody>
+</table>

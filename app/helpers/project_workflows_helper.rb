@@ -197,6 +197,68 @@ module ProjectWorkflowsHelper
             title: label, class: 'icon-only icon-history project-workflow-compare-link')
   end
 
+  # The comparison as a matrix (Jan, 2026-12-18, "matrix met kleuren"): where
+  # a rule is, :project_only, :generic_only, :both, or nil for neither.
+  def project_workflow_compare_state(in_project, in_generic)
+    if in_project && in_generic then :both
+    elsif in_project then :project_only
+    elsif in_generic then :generic_only
+    end
+  end
+
+  # Core's own diff colours, the ones its repository diff draws with: .diff_in
+  # for what only this project has, .diff_out for what only the generic
+  # workflow has. Never the colour alone: the generic side is struck through,
+  # the title names the state, and the legend says what each look means.
+  PROJECT_WORKFLOW_COMPARE_CLASSES = { project_only: 'diff_in', changed: 'diff_in', generic_only: 'diff_out' }.freeze
+  PROJECT_WORKFLOW_COMPARE_MARK = "\u2713"
+
+  def project_workflow_compare_class(state)
+    ['project-workflow-compare-cell', state, PROJECT_WORKFLOW_COMPARE_CLASSES[state]].compact.join(' ')
+  end
+
+  # The mark of a transition cell: a tick in either workflow, struck through
+  # where only the generic one has it, nothing where neither has it.
+  def project_workflow_compare_mark(state)
+    case state
+    when :generic_only then content_tag(:del, PROJECT_WORKFLOW_COMPARE_MARK)
+    when :both then content_tag(:span, PROJECT_WORKFLOW_COMPARE_MARK, class: 'project-workflow-compare-both',
+                                                                      style: 'color: var(--oc-gray-6, #868e96);')
+    when :project_only then PROJECT_WORKFLOW_COMPARE_MARK
+    end
+  end
+
+  # A field-permission cell: this project's value; where the generic workflow
+  # says something else, its value as well, struck through, so the difference
+  # is readable without hovering (a touch screen has no hover).
+  def project_workflow_compare_permission(project_rules, generic_rules)
+    mine = project_workflow_permission_labels(project_rules)
+    return mine if project_rules == generic_rules || generic_rules.blank?
+
+    theirs = content_tag(:del, project_workflow_permission_labels(generic_rules), class: 'diff_out')
+    mine.present? ? safe_join([mine, theirs], ' ') : theirs
+  end
+
+  # The same states for a field: :changed where both workflows say something
+  # and not the same thing.
+  def project_workflow_compare_permission_state(project_rules, generic_rules)
+    return (:both if project_rules.any?) if project_rules == generic_rules
+    return :generic_only if project_rules.empty?
+    return :project_only if generic_rules.empty?
+
+    :changed
+  end
+
+  def project_workflow_compare_state_label(state)
+    case state
+    when :project_only then l(:label_project_workflow_compare_project_only)
+    when :generic_only then l(:label_project_workflow_compare_generic_only)
+    when :changed then l(:label_project_workflow_compare_changed)
+    when :both then l(:label_project_workflow_compare_both)
+    else l(:label_project_workflow_compare_neither)
+    end
+  end
+
   # One line of the comparison, labelled with the side it is on (WP6). Three
   # states, in words, with the class carrying nothing but colour -- the same rule
   # as the scope state above.

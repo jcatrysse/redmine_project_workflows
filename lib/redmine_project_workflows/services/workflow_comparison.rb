@@ -45,8 +45,14 @@ module RedmineProjectWorkflows
                                         :state, keyword_init: true)
 
       # +differences+ is ordered for display and is empty when the two agree.
+      #
+      # +project_side+ and +generic_side+ are the two workflows whole, for the
+      # comparison matrix (Jan, 2026-12-18): for transitions the three grids,
+      # GROUPS to a Set of [old_status_id, new_status_id]; for field permissions
+      # [status_id, field_name] to the sorted distinct rules. Read from the same
+      # rows as the differences, so the matrix and the list cannot disagree.
       Result = Struct.new(:rule_type, :differences, :project_rule_count, :generic_rule_count,
-                          keyword_init: true) do
+                          :project_side, :generic_side, keyword_init: true) do
         def identical?
           differences.empty?
         end
@@ -92,7 +98,9 @@ module RedmineProjectWorkflows
           rule_type: @rule_type,
           differences: sort_transition_differences(differences),
           project_rule_count: project_rows,
-          generic_rule_count: generic_rows
+          generic_rule_count: generic_rows,
+          project_side: project,
+          generic_side: generic
         )
       end
 
@@ -172,7 +180,9 @@ module RedmineProjectWorkflows
           rule_type: @rule_type,
           differences: sort_permission_differences(differences),
           project_rule_count: project_rows,
-          generic_rule_count: generic_rows
+          generic_rule_count: generic_rows,
+          project_side: project,
+          generic_side: generic
         )
       end
 

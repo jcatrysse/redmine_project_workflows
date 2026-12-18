@@ -1,4 +1,5 @@
-<%= render partial: 'project_workflow_rules/action_menu', locals: { current: nil } %>
+<%= render partial: 'project_workflow_rules/action_menu',
+           locals: { current: nil, rule_type: ProjectWorkflowScope::TRANSITIONS } %>
 
 <%= project_workflow_matrix_title l(:label_status_transitions) %>
 <%= project_workflow_compatibility_banner %>

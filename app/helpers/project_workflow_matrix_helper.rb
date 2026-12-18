@@ -237,6 +237,48 @@ module ProjectWorkflowMatrixHelper
     title(*crumbs, matrix_label)
   end
 
+  # Option A of 2026-12-18 (Jan): with one tracker and exactly one workflow
+  # selected -- the generic one, or one project's -- the Diagram and Compare
+  # links the project's own matrix carries. Compare only for a project with its
+  # own workflow and one role, because there is nothing to compare otherwise; a
+  # selection of several workflows gets neither (DECISIONS: measured too heavy
+  # to stack).
+  def project_workflow_admin_workflow_links(rule_type)
+    return [] unless @trackers && @roles && @trackers.one?
+
+    tracker = @trackers.first
+    projects = Array(@selected_projects)
+    return project_workflow_generic_graph_links(tracker) if @global_selected && !@all_selected && projects.empty?
+    return [] if @global_selected || !projects.one?
+
+    project_workflow_project_links(projects.first, tracker, rule_type)
+  end
+
+  def project_workflow_generic_graph_links(tracker)
+    return [] unless RedmineProjectWorkflows::Services::GraphBudget.enabled?
+
+    [project_workflows_icon_link('workflows', l(:label_project_workflow_graph),
+                                 graph_project_workflow_rules_path(tracker_id: [tracker.id],
+                                                                   role_id: @roles.map(&:id)))]
+  end
+
+  def project_workflow_project_links(project, tracker, rule_type)
+    links = []
+    if project_workflow_graph_offered?(project)
+      links << project_workflows_icon_link('workflows', l(:label_project_workflow_graph),
+                                           project_workflow_graph_path(project, tracker_id: tracker.id,
+                                                                                role_id: @roles.map(&:id)))
+    end
+    state = @project_workflow_scope_state
+    if @roles.one? && state && state.state != :inherits
+      links << project_workflows_icon_link('history', l(:label_project_workflow_compare),
+                                           project_workflow_compare_path(project, tracker_id: tracker.id,
+                                                                                  role_id: @roles.first.id,
+                                                                                  rule_type: rule_type))
+    end
+    links
+  end
+
   # The one workflow the selection names, or nil for several.
   def project_workflow_selection_name
     return nil if @all_selected.present?

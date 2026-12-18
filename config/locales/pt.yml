@@ -95,6 +95,9 @@ pt:
   label_project_workflow_compare_condition: Aplica-se a
   label_project_workflow_compare_in_project: Neste projeto
   label_project_workflow_compare_in_generic: No fluxo de trabalho genérico
+  label_project_workflow_compare_both: Em ambos
+  label_project_workflow_compare_neither: Em nenhum
+  label_project_workflow_compare_list: Diferenças em lista
   label_project_workflow_condition_always: Qualquer pessoa com esta função
   label_project_workflow_condition_author: Também quando o utilizador é o autor
   label_project_workflow_condition_assignee: Também quando o utilizador é o responsável
