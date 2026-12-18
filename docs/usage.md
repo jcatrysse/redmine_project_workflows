@@ -56,7 +56,7 @@ matrix for that role and tracker; the same selection sits above the matrix, so
 another combination is one choice away, and the address keeps the selection for
 reload, back and bookmarks.
 
-![The Project-specific workflows tab in project settings](images/project-workflow-tab.png)
+![The Project-specific workflows tab: Role, Tracker and Edit](images/project-workflow-tab.png)
 
 Above the matrix is the state of the combination, own workflow or following the
 generic one, with the actions to take it over, empty it and give it back.

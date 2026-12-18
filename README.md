@@ -9,7 +9,7 @@ are the generic workflow and behave exactly as before; rows with one belong to
 that project and **replace** the generic rules for the tracker and role they
 cover.
 
-![The Project-specific workflows tab in project settings](docs/images/project-workflow-tab.png)
+![A project's own workflow, edited from its Project-specific workflows tab](docs/images/project-matrix.png)
 
 > **Please read this before installing.** This plugin is new. Every supported
 > combination of Redmine version and database can be tested in CI (started by hand), with a

@@ -5,105 +5,94 @@
 > on are carried over from the previous state (`claude/dev`, 2026-08-29) because
 > they are still true; the one trap that UX-07 made false is marked so.
 
-## Current position (2026-12-17, branch `fix/ux-round1`)
+## Current position (2026-12-18, branch `fix/edit-screen-first`)
 
-- **The UX fix round 1 is built**, on `fix/ux-round1` (from
-  `audit/ux-walkthrough-2026-12` 99c4aa0 with `fix/core-drift-tracker` e2bde17
-  merged in as 6ad0998). It fixes every major and minor finding of
-  `docs/audit/ux-walkthrough-2026-12-16.md`; the report is
-  `docs/audit/ux-fix-round1-2026-12-17.md`.
-- **Jan decided five things on 2026-12-16/17** and they are built:
-  the copy screen preselects nothing (UX-09, reverses C01); the project tab is
-  *Project-specific workflows* (UX-20); the diagnostics page measures every
-  Redmine, a tested minor included (UX-07, ADR-002 amended); an administration
-  matrix whose projects all follow the generic workflow is read-only (UX-10);
-  the diagram is laid out by ELK in the browser (UX-25). The core hook study
-  (`study/core-copies-2026-12`) waits for his choice; the copied core methods
-  are untouched.
-- **What a user can do now that they could not:** read the workflow diagram of a
-  hub-shaped workflow (every arrowhead in its own place, a two-way move as one
-  line, scaled to the page); find a project's workflows from a tab that is an
-  overview rather than a wall of links; copy a workflow without overwriting the
-  generic one by accident, and be told what was copied where; stay inside
-  Administration while editing one project's workflow; see on the diagnostics
-  page that a stable branch has moved on under the plugin; be told after a
-  generic save which projects it does not reach.
-- **Pushed to `fix/ux-round1` only.** Jan's rule of 2026-12-15 overrides
-  CLAUDE.md's pinned branch for this work: the coordinator moves it onward. No
-  pull request.
+- **Both workflow areas now open on the edit screen**, as core's
+  *Administration → Workflow* does (Jan, 2026-12-18). Built on
+  `fix/edit-screen-first` from `redmine70-migration` 25970ff.
+  - *Administration → Project workflows* opens on Project, Role, Tracker (with
+    *Only display statuses…*) and Edit; the matrix and its tabs follow Edit.
+    Copy, Summary, Workflow inventory, diagnostics and *Redmine's own workflow*
+    are the contextual links. The summary keeps its content
+    (*Project workflows » Summary*); its counts open the edit screen with the
+    selection filled in. Menu item, core's cross-link and every crumb of the
+    area lead to the edit screen.
+  - A project's *Project-specific workflows* tab opens on Role, Tracker and
+    Edit; the matrix head carries the same selection form above the state box.
+    The old per-tracker list is the tab's *Summary* link,
+    `/projects/:id/workflow/summary` (the one new route), content unchanged.
+  - The selection lives in the address: reload, bookmarks and the tabs keep it.
+- **No new permission, setting, migration or locale key.** `summary` was added
+  to both existing permissions' action lists; the words are core's own keys.
+- **Pushed to `fix/edit-screen-first` only.** Jan's rule of 2026-12-15 overrides
+  CLAUDE.md's pinned branch: the coordinator moves the work onward. No pull
+  request.
 
 ## What this session produced
 
-Commits on `fix/ux-round1` after the merge, oldest first: UX-09; UX-10; UX-06 +
-UX-11; UX-18; UX-13 + UX-14; UX-25 (ELK); UX-01..04 + UX-15 + UX-20; UX-12;
-UX-07 (+ a RuboCop fix-up); UX-05/08/17/21..24; decisions, changelog, design and
-the walk scripts; two fixes the walk found (the copy count, the link's space);
-the e2e scenarios on the new screens; the report and this file.
-
-New code worth knowing:
-
-- `Services::GenericFollowers` — which projects follow the generic workflow for
-  a set of trackers and roles, and which run their own (UX-09's confirmation,
-  UX-21's notice). Reads the scope table only.
-- `Services::WorkflowGraphDrawing` — what the browser draws; replaces
-  `WorkflowGraphLayout`, `-Ranking` and `-Extent`, which are gone.
-- `assets/javascripts/project_workflow_graph.js` and the vendored
-  `elk.bundled.js` (elkjs 0.12.2, GPL-3.0-or-later; licence beside it).
-- `Patches::GenericSaveNoticePatch` — an `after_action` on core's two workflow
-  saves (UX-21); listed on the diagnostics page.
-- `dev/check-copy-js.mjs` and `dev/check-graph-js.mjs` — two more JavaScript
-  gates, in the CI `javascript` job beside `check-bulk-js.mjs`. The graph check
-  reads `test/graph/*.json` (pinned to the helper's output by
-  `spec/services/workflow_graph_drawing_spec.rb`; `REGENERATE_GRAPH_FIXTURES=1`)
-  and compares with `test/graph/*.svg` (`UPDATE_GRAPH_SNAPSHOTS=1`).
+- The code commit (*Open both workflow areas on the edit screen…*): controller
+  action `ProjectWorkflowsController#summary`, view `project_workflows/summary`,
+  the partial `project_workflows/_selection_form`, the rewritten
+  `_settings_tab` and `_matrix_header`, the admin menu entry on `edit`, the
+  selection order Project → Role → Tracker on the administration screen, the
+  crumbs and the cross-link on `edit_project_workflow_rules_path`; specs for
+  the landings, the summary, the selection form and the route's authorization.
+- The docs commit: README, `docs/usage.md`, `docs/design.md`, CHANGELOG,
+  DECISIONS, three images regenerated (`project-workflow-tab`,
+  `project-matrix`, `admin-matrix`; the README now shows the matrix), the walk
+  `test/walkthrough/08_edit_first.mjs`, walks 01/02/04/06/07 taught to reach
+  the per-tracker overview through *Summary*, and the evidence in
+  `docs/audit/edit-first-2026-12-18/` with its report
+  `docs/audit/edit-first-2026-12-18.md`.
 
 ## Evidence
 
-See the report's *Counts* and *UI and workflow validation*. In short: RSpec on
-PostgreSQL 16 and MySQL 8, base 1389/0/2 pending on both, head green on both;
-every step of `.github/workflows/specs.yml` exit 0 on both; RuboCop 0 offences;
-the three JavaScript gates OK; the walk (`test/walkthrough/`) run standalone in
-Chromium and Firefox at 1366 and 1024 (400 inside walk 02) and combined with all
-44 GEOxyz plugins.
+See the report. In short: RSpec on PostgreSQL 16 and MySQL 8, base 1427/0/2
+pending, head 1454/0/2 on both (the two pending need redmine_itil_priority);
+the head's specs over the base code fail 50 times; RuboCop 0 offences on base
+and head; `check-plugin-pr.sh` PASS; the plugin's CI steps exit 0 on
+PostgreSQL; the three JavaScript gates OK; walk 08 standalone and combined in
+Chromium and Firefox at 1366 and 1024, in English and Dutch.
 
 ## Exact next step
 
-Jan reads `docs/audit/ux-fix-round1-2026-12-17.md` and answers the six choices
-under *Open — for Jan — 2026-12-17* in `docs/DECISIONS.md`; the coordinator moves
-`fix/ux-round1` onward after his OK. Then: regenerate `docs/images/` with
-`dev/e2e/docshots.mjs` (the README still shows the old tab and diagram).
+Jan reads `docs/audit/edit-first-2026-12-18.md` and answers the one choice under
+*Open — for Jan — 2026-12-18* in `docs/DECISIONS.md` (tabs on the project tab's
+landing); the coordinator moves `fix/edit-screen-first` onward after his OK.
 
 ## Open choices
 
-The six of `docs/DECISIONS.md` *Open — for Jan — 2026-12-17*: how the copy
-confirmation asks (built: in the browser); the header actions on one-workflow
-matrices (built: kept); UX-05 as a sixth override (built: documented); UX-24's
-behaviour (built: wording only); UX-19 (not built); an unreachable status as a
-dashed box or a group box (built: dashed box). And, carried: removing the
-*alpha* warning (A3, Jan's).
+*Open — for Jan — 2026-12-18*: rule-type tabs on the project tab's landing
+(built: none). Still open from 2026-12-17: the six choices of UX fix round 1.
+And, carried: removing the *alpha* warning (A3, Jan's).
 
 ## Traps met this session
 
-- **`db:drop` in the development environment drops the *test* database too.**
-  Rails does that by design; on a host whose `config/database.yml` points `test`
-  at the database another suite is using, it removes it mid-session. Give a
-  development host its own test database name, or recreate it after.
-- **A copied Redmine host keeps `db/schema.rb`.** Migrating a fresh database on a
-  copy that already ran the plugin's migrations fails with "column project_id
-  already exists"; delete `db/schema.rb` first.
-- **The diagram is drawn after `load`.** A browser check must wait for
-  `svg.project-workflow-graph-svg`, and open a folded `<details>` first: the
-  script draws a folded figure when it is opened, because it has no width before.
-- **The Yes / No / (No change) row and column actions are in a closed `.drdn`
-  menu since UX-12.** A browser script clicks the `…` trigger in the same row or
-  header first; clicking the hidden link waits 30 s and fails. Two e2e scenarios
-  (`admin_rules`, `core_workflow`) stopped there until they did.
-- **The walk's `t.go` and the e2e harness count every accepted `confirm` as a
-  "problem" line.** They are the confirmations the step asks for.
+- **Walk 08 needs a fresh seed.** It takes Bug × Developer of Alpha over;
+  walk 02 does the same first. Run it on its own after `seed.rb`
+  (`run.sh 08_edit_first`).
+- **The project tab's address is the edit screen now.** A browser script that
+  wants the per-tracker rows clicks *Summary* in the contextual area first, as
+  walks 01/02/04/06/07 now do.
+- **Combined host, default data:** `redmine:load_default_data` can print
+  "Default configuration data was not loaded" and still exit 0 (a neighbour's
+  query filter asks `allowed_to?` before the built-in groups exist). Check that
+  `roles` is not empty; load it with `User.current` set to the admin, and run
+  `GroupAnonymous.load_instance; GroupNonMember.load_instance` if every page
+  answers 500 with `undefined method 'id' for nil` in `User#roles`.
+- **Carried from 2026-12-17, still true:** the diagram is drawn after `load`
+  (wait for `svg.project-workflow-graph-svg`, open a folded `<details>` first);
+  the Yes / No / (No change) row and column actions sit in a closed `.drdn`
+  menu (click the `…` trigger first); the walk and the e2e harness count every
+  accepted `confirm` as a "problem" line.
+- **The development `db:drop` drops the test database too** (carried), and a
+  copied host keeps `db/schema.rb` (carried): delete it before migrating a fresh
+  database.
 - **Combined host:** `geoxyz-redmine-framework/harness/redmine7/kit` with
   `H=/home/user/r70h`; write `config/database.yml` (own dev and test databases)
-  before `02_db.sh`, and attach the private plugins first (agile, contacts,
-  contacts_helpdesk, tags, zenedit, people, checklists, ai_triage).
+  before `02_db.sh`, attach the private plugins first (agile, contacts,
+  contacts_helpdesk, tags, zenedit, people, checklists, ai_triage), and unset
+  bundler's `without development test` if a development server is wanted.
 
 ## Rebuilding the 45-plugin host (for a release check, not for ordinary work)
 

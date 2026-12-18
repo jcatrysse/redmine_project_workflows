@@ -16,6 +16,7 @@ await t.menu(/^Projects$/, '#top-menu');
 await t.clickLink(/^Delta$/, '#content');
 await t.menu(/^Settings$/, '#main-menu');
 await t.clickLink(/^Project-specific workflows$/, '.tabs');
+await t.clickLink('Summary', '#content .contextual');
 await t.step('D01-tab', 'Projects > Delta > Settings > Project-specific workflows', 'WT Hub x Developer: own workflow, 31 rules');
 // Grouped by tracker since UX-13; the diagram is the row's icon at its end.
 const row = p().locator('xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="Developer"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="WT Hub"]]').first();
@@ -104,6 +105,7 @@ await t.menu(/^Projects$/, '#top-menu');
 await t.clickLink(/^Alpha$/, '#content');
 await t.menu(/^Settings$/, '#main-menu');
 await t.clickLink(/^Project-specific workflows$/, '.tabs');
+await t.clickLink('Summary', '#content .contextual');
 const chainRow = p().locator('xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="Developer"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="Feature"]]').first();
 if (await chainRow.count()) {
   await t.click(chainRow.locator('a.project-workflow-graph-link').first());

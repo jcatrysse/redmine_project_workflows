@@ -23,6 +23,7 @@ These are Playwright scripts, not specs: `rspec` never loads them (it reads
 | `05_rake.sh` | The rake tasks, transcripts to `rake-*.txt`. **Destructive**: runs uninstall and migrates back up |
 | `06_neighbours.mjs` | Combined installation only: redmine_itil_priority's Impact and Urgency, redmine_custom_workflows' settings tab |
 | `07_diagram.mjs` | The workflow diagram on a hub-shaped workflow (project Delta, tracker WT Hub): reached by the visible controls, then measured (shared arrowheads, arrows through boxes, two-way pairs, empty area); saves the SVG |
+| `08_edit_first.mjs` | Both areas starting on the edit screen, as core's Administration → Workflow does: the administrator's landing next to core's, the selection kept in the address, the Summary links into the edit screen and back; the project tab as manager, viewer and refused, in Dutch. Needs a fresh seed, so it is not in `run.sh`'s default list: `run.sh 08_edit_first`. `WT_PHASE=before` records only the landings, for a before/after pair |
 | `summary.mjs` | Reads every log and prints what differs between runs |
 | `run.sh` | Seeds, then runs the walks in order |
 

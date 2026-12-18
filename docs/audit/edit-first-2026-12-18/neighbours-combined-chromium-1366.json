@@ -1,0 +1,149 @@
+{
+  "walk": "neighbours",
+  "install": "combined",
+  "browser": "chromium",
+  "width": 1366,
+  "base": "http://127.0.0.1:3001",
+  "steps": [
+    {
+      "id": "N00",
+      "note": "redmine_itil_priority: true, redmine_custom_workflows: true"
+    },
+    {
+      "id": "N01-impact-row",
+      "note": "Impact row on core Fields permissions: 0"
+    },
+    {
+      "id": "N01-core-impact-required",
+      "user": "admin",
+      "did": "Core Workflow > Fields permissions, Bug x Developer: Impact required for New, Save",
+      "expected": "Saved for the generic workflow",
+      "url": "/workflows/permissions?role_id%5B%5D=12&tracker_id%5B%5D=7&used_statuses_only=0&used_statuses_only=1",
+      "title": "Workflow - Redmine",
+      "h2": "Workflow",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Workflow",
+      "settingsTab": "Fields permissions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N01-core-impact-required-chromium-1366.png"
+    },
+    {
+      "id": "N02-rows",
+      "note": "rows on the plugin's Fields permissions for Beta: Project * | Tracker * | Subject * | Private * | Assignee | Category | Target version | Parent task | Start date | Due date | Estimated time | % Done | Description | Priority * | Checklist | Impact | Urgency | WT Customer ref | WT Severity"
+    },
+    {
+      "id": "N02-plugin-permissions-beta",
+      "user": "admin",
+      "did": "Project workflows > Fields permissions, Beta, Bug x Developer",
+      "expected": "Impact and Urgency rows, as on core's screen",
+      "url": "/project_workflow_rules/permissions?project_id%5B%5D=3&role_id%5B%5D=12&tracker_id%5B%5D=7&used_statuses_only=0&used_statuses_only=1",
+      "title": "Fields permissions - Beta - Project workflows - Redmine",
+      "h2": "Project workflows » Beta » Fields permissions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Fields permissions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N02-plugin-permissions-beta-chromium-1366.png"
+    },
+    {
+      "id": "N03-alpha-sub",
+      "note": "Alpha Sub: Impact field present 1, required false"
+    },
+    {
+      "id": "N03-alpha-sub",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Alpha Sub sync error\" (Alpha Sub)",
+      "expected": "Alpha Sub follows the generic workflow: Impact required",
+      "url": "/issues/62",
+      "title": "Bug #62: Alpha Sub sync error - Alpha Sub - Redmine",
+      "h2": "Bug #62",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N03-alpha-sub-chromium-1366.png"
+    },
+    {
+      "id": "N04-beta",
+      "note": "Beta: Impact field present 1, required false"
+    },
+    {
+      "id": "N04-beta",
+      "user": "wt-dev",
+      "did": "wt-dev edits \"Beta upload rejected\" (Beta)",
+      "expected": "Beta runs its own field permissions: whatever applies to Impact, a screen says so",
+      "url": "/issues/63",
+      "title": "Bug #63: Beta upload rejected - Beta - Redmine",
+      "h2": "Bug #63",
+      "mainMenuCurrent": "Issues",
+      "adminMenuCurrent": null,
+      "settingsTab": "Issues",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N04-beta-chromium-1366.png"
+    },
+    {
+      "id": "N05-rows",
+      "note": "rows on Beta's own Fields permissions: Project * | Tracker * | Subject * | Private * | Assignee | Category | Target version | Parent task | Start date | Due date | Estimated time | % Done | Description | Priority * | Checklist | Impact | Urgency | WT Customer ref | WT Severity"
+    },
+    {
+      "id": "N05-project-permissions",
+      "user": "wt-manager",
+      "did": "Beta > Settings > Project-specific workflows > Bug x Developer field permissions",
+      "expected": "Impact and Urgency rows, or a sentence saying they follow / do not follow the generic rule",
+      "url": "/projects/wt-beta/workflow/permissions?role_id=12&tracker_id=7",
+      "title": "Fields permissions - Bug · Developer - Project-specific workflows - Settings - Beta - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Fields permissions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N05-project-permissions-chromium-1366.png"
+    },
+    {
+      "id": "N06-compare",
+      "user": "wt-manager",
+      "did": "Compare with the generic workflow",
+      "expected": "Lists Impact required for New as only in the generic workflow",
+      "url": "/projects/wt-beta/workflow/compare?role_id=12&rule_type=permissions&tracker_id=7",
+      "title": "Workflow comparison - Bug · Developer - Project-specific workflows - Settings - Beta - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Workflow comparison",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N06-compare-chromium-1366.png"
+    },
+    {
+      "id": "N07-tabs",
+      "note": "settings tabs (admin): + | New issue | New category | New version | Log time | New wiki page | Overview | Activity | Issues | Spent time | Wiki | Settings | Project | Members | Issue tracking | Versions | Issue categories | Time tracking | Checklist templates | Custom field configuration | Custom workflows | ITIL priority | Project-specific workflows | Edit | Preview"
+    },
+    {
+      "id": "N07-settings-tabs",
+      "user": "admin",
+      "did": "Beta > Settings as admin, with redmine_custom_workflows installed",
+      "expected": "Two workflow tabs whose names say how they differ",
+      "url": "/projects/wt-beta/settings",
+      "title": "Settings - Beta - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "combined-neighbours-N07-settings-tabs-chromium-1366.png"
+    }
+  ]
+}

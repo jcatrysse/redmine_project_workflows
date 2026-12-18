@@ -34,7 +34,10 @@ if (await cross.count()) {
 }
 
 await t.clickLink('Project workflows', '#admin-menu');
-await t.step('A06-plugin-summary', 'Click Project workflows in the admin menu', 'Summary, menu item current, title names page');
+await t.step('A06-plugin-landing', 'Click Project workflows in the admin menu', 'Edit screen, menu item current, title names page');
+// The summary is one of the area's contextual links since 2026-12-18.
+await t.clickLink('Summary', '#content .contextual');
+await t.step('A06-plugin-summary', 'Click Summary top right', 'Summary, menu item still current');
 
 // Summary with a project selected.
 const sel = p().locator('select#project_id, select[name="project_id[]"]').first();

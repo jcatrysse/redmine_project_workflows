@@ -1,0 +1,77 @@
+{
+  "walk": "edit-first",
+  "install": "standalone",
+  "browser": "chromium",
+  "width": 1024,
+  "base": "http://127.0.0.1:3000",
+  "steps": [
+    {
+      "id": "E00-home",
+      "user": "admin",
+      "did": "Log in as admin",
+      "expected": "Home page",
+      "url": "/my/page",
+      "title": "My page - Redmine",
+      "h2": "My page",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": null,
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E00-home-chromium-1024.jpg"
+    },
+    {
+      "id": "E01-core-workflow",
+      "user": "admin",
+      "did": "Administration > Workflow (core), for comparison",
+      "expected": "Core: tabs, Role and Tracker preselected, Edit, no matrix; Copy and Summary top right",
+      "url": "/workflows/edit",
+      "title": "Workflow - Redmine",
+      "h2": "Workflow",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Workflow",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E01-core-workflow-chromium-1024.jpg"
+    },
+    {
+      "id": "E02-landing",
+      "user": "admin",
+      "did": "Administration > Project workflows",
+      "expected": "Before the change: the summary",
+      "url": "/project_workflow_rules",
+      "title": "Summary - Project workflows - Redmine",
+      "h2": "Project workflows » Summary",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E02-landing-chromium-1024.jpg"
+    },
+    {
+      "id": "E02-controls",
+      "note": "selects: project_id[]; contextual: Copy | Workflow inventory | Project workflow diagnostics | Redmine's own workflow; crumbs: (none)"
+    },
+    {
+      "id": "P01-tab",
+      "user": "wt-manager",
+      "did": "wt-manager: Projects > Alpha > Settings > Project-specific workflows",
+      "expected": "Before the change: the per-tracker list",
+      "url": "/projects/wt-alpha/settings/project_workflows",
+      "title": "Settings - Alpha - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-P01-tab-chromium-1024.jpg"
+    }
+  ]
+}

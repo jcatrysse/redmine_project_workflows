@@ -1122,3 +1122,28 @@ Each is built on the safest reversible default; the build did not wait.
   - **Options:** A) a dashed box wherever ELK places it, named in the legend and the diagnostics (built; no band, so no line can cross one). B) a labelled group box around those statuses (ELK compound nodes).
   - **Recommendation:** A; B if a real workflow shows several of them scattered.
   - **Urgent?** no.
+
+## Decided (Jan) — 2026-12-18, the edit screen first
+
+Built on branch `fix/edit-screen-first`.
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-18 | Where *Administration → Project workflows* opens | **On the edit screen, shaped like core's `workflows/edit`** | Project, Role, Tracker (with *Only display statuses…*), Edit; then the matrix and its tabs. Copy, Summary, Workflow inventory, diagnostics and *Redmine's own workflow* are the contextual links. The summary keeps its content, titled *Project workflows » Summary*; its counts open the edit screen with the selection filled in. The menu item, core's cross-link and every crumb of the area lead to the edit screen. |
+| 2026-12-18 | Where a project's *Project-specific workflows* tab opens | **On an edit screen for that project: Role and Tracker, Edit; the matrix with its state and take-over/give-back actions after Edit** | The per-tracker list becomes the tab's *Summary* link (`/projects/:id/workflow/summary`), content unchanged, its links into the edit screen. |
+| 2026-12-18 | Default selection | **As core: selects shown with the first role and tracker preselected, no matrix until Edit; the selection lives in the address** | Reload, a bookmark and the tabs keep it. |
+
+## Decided (autonomous) — 2026-12-18, the edit screen first
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-18 | One new route, `GET projects/:project_id/workflow/summary` | **Needed: the tab's address now holds the edit screen, so the overview needs its own** | Class A. Same controller, same authorization (`authorize`, the existing two permissions); `summary` added to both permissions' action lists, no new permission. The authorization matrix spec covers it, including foreign tracker and role ids, which the page ignores. |
+| 2026-12-18 | The project matrix head | **The selection form (Role, Tracker, Edit, the status filter) above the state box, as core's edit page keeps its selects above the matrix; *Settings* in the contextual menu becomes *Summary*** | Class A. The crumb `Settings » Project-specific workflows` still leads back to the tab. |
+| 2026-12-18 | Labels | **No new locale keys: core's `field_summary`, `button_edit`, `text_workflow_edit`, `label_role`, `label_tracker`, `label_display_used_statuses_only`** | Class A: the same words as core's own workflow screen, in every language Redmine ships. |
+
+## Open — for Jan — 2026-12-18, the edit screen first
+
+- **Choice:** the *Status transitions* / *Fields permissions* tabs on the project tab's landing, before Edit.
+  - **Options:** A) none on the landing (built): Edit opens the transitions, the tabs appear with the matrix. B) the two tabs on the landing too, as core's `workflows/edit` shows them, each Edit opening its own kind.
+  - **Recommendation:** A: the settings page already draws a row of tabs above it, and a second row before anything is chosen reads as clutter; B is a small change if field permissions turn out to be the common entry.
+  - **Urgent?** no — we continued with A.

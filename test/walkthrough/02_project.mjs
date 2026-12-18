@@ -16,6 +16,9 @@ async function openSettingsTab(projectName) {
   const tab = p().locator('.tabs a', { hasText: /^Project-specific workflows$|^Projectspecifieke workflows$/ }).first();
   if (!(await tab.count())) return false;
   await t.click(tab);
+  // The tab opens on the edit screen since 2026-12-18; this walk works from
+  // its per-tracker Summary, one of the tab's contextual links.
+  await t.clickLink(/Summary|Samenvatting/, '#content .contextual');
   return true;
 }
 
@@ -33,15 +36,15 @@ async function headAction(tracker, role, text) {
 await t.login('wt-manager');
 await t.step('P01-home', 'Log in as wt-manager (Manager + WT workflow manager in Alpha)', 'My page');
 await openSettingsTab('Alpha');
-await t.step('P02-tab', 'Projects > Alpha > Settings > Workflow', 'One line per tracker and role, all follow the generic workflow');
+await t.step('P02-tab', 'Projects > Alpha > Settings > Workflow > Summary', 'One line per tracker and role, all follow the generic workflow');
 t.note('P02-tabs', `settings tabs: ${(await p().locator('.tabs a').allInnerTexts()).join(' | ')}`);
 t.note('P02-rows', `rows: ${(await p().locator('table.project-workflow-settings tbody tr').count())}`);
 
 // Look before taking over: the generic workflow of Bug x Developer, read-only.
 await t.click(cell('Bug', 'Developer', 'transitions').locator('a').first());
 await t.step('P03-readonly-generic', 'Click the count of Bug x Developer before taking it over', 'Generic shown read-only');
-await t.clickLink('Settings', '#content .contextual');
-await t.step('P04-back', 'Click Settings in the contextual menu of the matrix', 'Back on the Workflow tab');
+await t.clickLink('Summary', '#content .contextual');
+await t.step('P04-back', 'Click Summary in the contextual menu of the matrix', 'Back on the summary');
 
 // Take over Bug x Developer transitions as a copy, from the matrix head.
 await headAction('Bug', 'Developer', 'Give own workflow (copy');
@@ -104,8 +107,8 @@ await headAction('Support', 'Reporter', 'Give own empty workflow');
 await t.step('P14-own-empty', 'Open Support x Reporter, Give own empty workflow', 'State Own empty workflow');
 await t.click(p().locator('.project-workflow-scope a', { hasText: 'Return to the generic workflow' }).first());
 await t.step('P15-returned', 'Return to the generic workflow on Support x Reporter', 'State Follows the generic workflow');
-await t.clickLink('Settings', '#content .contextual');
-await t.step('P15b-tab', 'Settings in the contextual menu', 'Back on the tab, Support x Reporter follows the generic workflow');
+await t.clickLink('Summary', '#content .contextual');
+await t.step('P15b-tab', 'Summary in the contextual menu', 'Back on the summary, Support x Reporter follows the generic workflow');
 
 // A save that changes nothing.
 await t.click(cell('Bug', 'Developer', 'transitions').locator('a').first());

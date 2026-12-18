@@ -35,6 +35,7 @@ if (itil) {
 
   // The plugin's own administration matrix for Beta (own field permissions).
   await t.clickLink('Project workflows', '#admin-menu');
+  await t.clickLink('Summary', '#content .contextual');
   await t.click(p().locator('#content table.list tbody tr', { hasText: 'Bug' }).first().locator('a').nth(1));
   await t.clickLink('Fields permissions', '.tabs');
   await p().selectOption('#project_id', { label: 'Beta' });
@@ -75,6 +76,7 @@ if (itil) {
   await t.clickLink(/^Beta$/, '#content');
   await t.clickLink('Settings', '#main-menu');
   await t.clickLink(/^Project-specific workflows$/, '.tabs');
+  await t.clickLink('Summary', '#content .contextual');
   // Grouped by tracker since UX-13: the Developer line under the Bug group.
   const row = p().locator('xpath=//table[contains(@class,"project-workflow-settings")]//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="Developer"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="Bug"]]').first();
   await t.click(row.locator('td.project-workflow-permissions a').first());

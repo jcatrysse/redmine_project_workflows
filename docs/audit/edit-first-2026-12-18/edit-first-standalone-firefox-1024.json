@@ -1,0 +1,709 @@
+{
+  "walk": "edit-first",
+  "install": "standalone",
+  "browser": "firefox",
+  "width": 1024,
+  "base": "http://127.0.0.1:3000",
+  "steps": [
+    {
+      "id": "E00-home",
+      "user": "admin",
+      "did": "Log in as admin",
+      "expected": "Home page",
+      "url": "/my/page",
+      "title": "My page - Redmine",
+      "h2": "My page",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": null,
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E00-home-firefox-1024.jpg"
+    },
+    {
+      "id": "E01-core-workflow",
+      "user": "admin",
+      "did": "Administration > Workflow (core), for comparison",
+      "expected": "Core: tabs, Role and Tracker preselected, Edit, no matrix; Copy and Summary top right",
+      "url": "/workflows/edit",
+      "title": "Workflow - Redmine",
+      "h2": "Workflow",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Workflow",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E01-core-workflow-firefox-1024.jpg"
+    },
+    {
+      "id": "E02-landing",
+      "user": "admin",
+      "did": "Administration > Project workflows",
+      "expected": "Edit screen: heading Project workflows, Project, Role, Tracker, Edit, no matrix; Copy, Summary, inventory, diagnostics, Redmine's own top right",
+      "url": "/project_workflow_rules/edit",
+      "title": "Project workflows - Redmine",
+      "h2": "Project workflows",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E02-landing-firefox-1024.jpg"
+    },
+    {
+      "id": "E02-controls",
+      "note": "selects: project_id[] role_id[] tracker_id[]; contextual: Copy | Summary | Workflow inventory | Project workflow diagnostics | Redmine's own workflow; crumbs: (none)"
+    },
+    {
+      "id": "E02-defaults",
+      "note": "project=Generic role=Manager tracker=Bug; matrix drawn: false"
+    },
+    {
+      "id": "E03-edit-beta",
+      "user": "admin",
+      "did": "Pick Beta, Developer, Bug and press Edit",
+      "expected": "Project workflows » Beta » Status transitions, the scope panel (own workflow), the editable matrix",
+      "url": "/project_workflow_rules/edit?project_id%5B%5D=3&role_id%5B%5D=4&tracker_id%5B%5D=1&used_statuses_only=0&used_statuses_only=1",
+      "title": "Status transitions - Beta - Project workflows - Redmine",
+      "h2": "Project workflows » Beta » Status transitions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E03-edit-beta-firefox-1024.jpg"
+    },
+    {
+      "id": "E04-reload",
+      "user": "admin",
+      "did": "Reload the page",
+      "expected": "Same selection, same matrix",
+      "url": "/project_workflow_rules/edit?project_id%5B%5D=3&role_id%5B%5D=4&tracker_id%5B%5D=1&used_statuses_only=0&used_statuses_only=1",
+      "title": "Status transitions - Beta - Project workflows - Redmine",
+      "h2": "Project workflows » Beta » Status transitions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "sameUrl": true,
+      "project": [
+        "Beta"
+      ],
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "E05-permissions",
+      "user": "admin",
+      "did": "Click the Fields permissions tab",
+      "expected": "Same selection, permissions matrix",
+      "url": "/project_workflow_rules/permissions?project_id%5B%5D=3&role_id%5B%5D=4&tracker_id%5B%5D=1",
+      "title": "Fields permissions - Beta - Project workflows - Redmine",
+      "h2": "Project workflows » Beta » Fields permissions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Fields permissions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E05-permissions-firefox-1024.jpg",
+      "project": [
+        "Beta"
+      ],
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "E06-saved",
+      "user": "admin",
+      "did": "Toggle transitions[0][1][always] and Save",
+      "expected": "Flash Successful update, back on the same selection with the change kept",
+      "url": "/project_workflow_rules/edit?project_id%5B%5D=3&role_id%5B%5D=4&tracker_id%5B%5D=1&used_statuses_only=",
+      "title": "Status transitions - Beta - Project workflows - Redmine",
+      "h2": "Project workflows » Beta » Status transitions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": "Successful update.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E06-saved-firefox-1024.jpg",
+      "kept": true,
+      "project": [
+        "Beta"
+      ],
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "E07-summary",
+      "user": "admin",
+      "did": "Click Summary top right",
+      "expected": "Project workflows » Summary, menu item current",
+      "url": "/project_workflow_rules",
+      "title": "Summary - Project workflows - Redmine",
+      "h2": "Project workflows » Summary",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E07-summary-firefox-1024.jpg"
+    },
+    {
+      "id": "E07-crumbs",
+      "note": "Project workflows -> /project_workflow_rules/edit"
+    },
+    {
+      "id": "E08-count-into-edit",
+      "user": "admin",
+      "did": "Pick Beta, Apply, click the Bug x Developer count",
+      "expected": "The edit screen with Beta, Developer and Bug selected and the matrix drawn",
+      "url": "/project_workflow_rules/edit?project_id%5B%5D=3&role_id=4&tracker_id=1",
+      "title": "Status transitions - Beta - Project workflows - Redmine",
+      "h2": "Project workflows » Beta » Status transitions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E08-count-into-edit-firefox-1024.jpg",
+      "project": [
+        "Beta"
+      ],
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "E09-back",
+      "user": "admin",
+      "did": "Browser back",
+      "expected": "The summary again, Beta still selected",
+      "url": "/project_workflow_rules?project_id%5B%5D=3",
+      "title": "Summary - Project workflows - Redmine",
+      "h2": "Project workflows » Summary",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "project": [
+        "Beta"
+      ]
+    },
+    {
+      "id": "E10-crumb-home",
+      "user": "admin",
+      "did": "Click Project workflows in the heading",
+      "expected": "The landing again: selectors, no matrix",
+      "url": "/project_workflow_rules/edit",
+      "title": "Project workflows - Redmine",
+      "h2": "Project workflows",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    },
+    {
+      "id": "E11-copy",
+      "user": "admin",
+      "did": "Click Copy top right",
+      "expected": "That page, menu item current, its heading leads back to the edit screen",
+      "url": "/project_workflow_rules/copy",
+      "title": "Copy - Project workflows - Redmine",
+      "h2": "Project workflows » Copy",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-E11-copy-firefox-1024.jpg",
+      "crumbs": [
+        "Project workflows -> /project_workflow_rules/edit"
+      ]
+    },
+    {
+      "id": "E12-inventory",
+      "user": "admin",
+      "did": "Click Workflow inventory top right",
+      "expected": "That page, menu item current, its heading leads back to the edit screen",
+      "url": "/project_workflow_inventories",
+      "title": "Workflow inventory - Project workflows - Redmine",
+      "h2": "Project workflows » Workflow inventory",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "crumbs": [
+        "Project workflows -> /project_workflow_rules/edit"
+      ]
+    },
+    {
+      "id": "E13-diagnostics",
+      "user": "admin",
+      "did": "Click diagnostics top right",
+      "expected": "That page, menu item current, its heading leads back to the edit screen",
+      "url": "/project_workflow_diagnostics",
+      "title": "Project workflow diagnostics - Project workflows - Redmine",
+      "h2": "Project workflows » Project workflow diagnostics",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": null,
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "crumbs": [
+        "Project workflows -> /project_workflow_rules/edit"
+      ]
+    },
+    {
+      "id": "E14-from-core",
+      "user": "admin",
+      "did": "From core's Workflow, click Project workflows top right",
+      "expected": "The edit screen, as the menu opens it",
+      "url": "/project_workflow_rules/edit",
+      "title": "Project workflows - Redmine",
+      "h2": "Project workflows",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Status transitions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    },
+    {
+      "id": "P01-tab",
+      "user": "wt-manager",
+      "did": "wt-manager: Projects > Alpha > Settings > Project-specific workflows",
+      "expected": "Edit screen: Role and Tracker of Alpha, Edit, no matrix; Summary top right",
+      "url": "/projects/wt-alpha/settings/project_workflows",
+      "title": "Settings - Alpha - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-P01-tab-firefox-1024.jpg"
+    },
+    {
+      "id": "P01-controls",
+      "note": "role options: Manager | Developer | Reporter | WT workflow manager | WT workflow viewer; tracker options: Bug | Feature | Support; defaults: Manager / Bug"
+    },
+    {
+      "id": "P02-edit",
+      "user": "wt-manager",
+      "did": "Pick Developer and Bug, Edit",
+      "expected": "Settings » Project-specific workflows » Bug · Developer » Status transitions; selects show the pair; state Follows the generic workflow with the actions; generic rules read-only",
+      "url": "/projects/wt-alpha/workflow/transitions?role_id=4&tracker_id=1&used_statuses_only=0&used_statuses_only=1",
+      "title": "Status transitions - Bug · Developer - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Status transitions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-P02-edit-firefox-1024.jpg",
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "P03-taken-over",
+      "user": "wt-manager",
+      "did": "Give own workflow (copy of the generic one), confirm",
+      "expected": "Flash, state Own workflow, editable matrix, selection unchanged",
+      "url": "/projects/wt-alpha/workflow/transitions?role_id=4&tracker_id=1",
+      "title": "Status transitions - Bug · Developer - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Status transitions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": "1 workflow copied from the generic one.",
+      "hScroll": false,
+      "problems": [
+        "dialog(confirm): Give this project its own workflow for this tracker and role, starting as a copy of the generic one?"
+      ],
+      "screenshot": "standalone-edit-first-P03-taken-over-firefox-1024.jpg",
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "P04-switch",
+      "user": "wt-manager",
+      "did": "Pick Feature in the Tracker select above the matrix, Edit",
+      "expected": "Feature · Developer, follows the generic workflow",
+      "url": "/projects/wt-alpha/workflow/transitions?role_id=4&tracker_id=2&used_statuses_only=0&used_statuses_only=1",
+      "title": "Status transitions - Feature · Developer - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Feature · Developer » Status transitions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-P04-switch-firefox-1024.jpg",
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Feature"
+      ]
+    },
+    {
+      "id": "P05-permissions",
+      "user": "wt-manager",
+      "did": "Fields permissions tab",
+      "expected": "Same pair, permissions",
+      "url": "/projects/wt-alpha/workflow/permissions?role_id=4&tracker_id=2&used_statuses_only=1",
+      "title": "Fields permissions - Feature · Developer - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Feature · Developer » Fields permissions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Feature"
+      ]
+    },
+    {
+      "id": "P06-permissions-switch",
+      "user": "wt-manager",
+      "did": "Pick Bug, Edit, on the permissions tab",
+      "expected": "Bug · Developer field permissions: stays on the permissions tab",
+      "url": "/projects/wt-alpha/workflow/permissions?role_id=4&tracker_id=1&used_statuses_only=0&used_statuses_only=1",
+      "title": "Fields permissions - Bug · Developer - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Fields permissions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "onPermissions": true
+    },
+    {
+      "id": "P07-summary",
+      "user": "wt-manager",
+      "did": "Click Summary top right",
+      "expected": "Settings » Project-specific workflows » Summary: the per-tracker list, Settings current",
+      "url": "/projects/wt-alpha/workflow/summary",
+      "title": "Summary - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Summary",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-P07-summary-firefox-1024.jpg"
+    },
+    {
+      "id": "P08-summary-into-edit",
+      "user": "wt-manager",
+      "did": "Click Developer under Bug in the summary",
+      "expected": "The edit screen with Developer and Bug selected",
+      "url": "/projects/wt-alpha/workflow/transitions?role_id=4&tracker_id=1",
+      "title": "Status transitions - Bug · Developer - Project-specific workflows - Settings - Alpha - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Status transitions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "role": [
+        "Developer"
+      ],
+      "tracker": [
+        "Bug"
+      ]
+    },
+    {
+      "id": "P09-crumb-tab",
+      "user": "wt-manager",
+      "did": "Click Project-specific workflows in the heading",
+      "expected": "The tab: selectors, no matrix, tab marked",
+      "url": "/projects/wt-alpha/settings/project_workflows",
+      "title": "Settings - Alpha - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    },
+    {
+      "id": "P10-gamma",
+      "user": "wt-manager",
+      "did": "Projects > Gamma > Settings",
+      "expected": "No Project-specific workflows tab",
+      "url": "/projects/wt-gamma/settings",
+      "title": "Settings - Gamma - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "tab": false
+    },
+    {
+      "id": "V01-tab",
+      "user": "wt-viewer",
+      "did": "wt-viewer: Beta > Settings > Project-specific workflows",
+      "expected": "Selectors and Summary, no actions",
+      "url": "/projects/wt-beta/settings/project_workflows",
+      "title": "Settings - Beta - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-V01-tab-firefox-1024.jpg"
+    },
+    {
+      "id": "V02-matrix",
+      "user": "wt-viewer",
+      "did": "Developer, Bug, Edit",
+      "expected": "Beta's own workflow read-only, no Save, no take-over or give-back actions",
+      "url": "/projects/wt-beta/workflow/transitions?role_id=4&tracker_id=1&used_statuses_only=0&used_statuses_only=1",
+      "title": "Status transitions - Bug · Developer - Project-specific workflows - Settings - Beta - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Status transitions",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-V02-matrix-firefox-1024.jpg",
+      "save": false,
+      "actions": false
+    },
+    {
+      "id": "V03-summary",
+      "user": "wt-viewer",
+      "did": "Summary",
+      "expected": "The per-tracker list, read-only",
+      "url": "/projects/wt-beta/workflow/summary",
+      "title": "Summary - Project-specific workflows - Settings - Beta - Redmine",
+      "h2": "Settings » Project-specific workflows » Summary",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    },
+    {
+      "id": "R-wt-reporter-tab",
+      "user": "wt-reporter",
+      "did": "wt-reporter: Projects > Alpha (> Settings)",
+      "expected": "No Project-specific workflows tab",
+      "url": "/projects/wt-alpha",
+      "title": "Overview - Alpha - Redmine",
+      "h2": "Overview",
+      "mainMenuCurrent": "Overview",
+      "adminMenuCurrent": null,
+      "settingsTab": "Overview",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "tab": false
+    },
+    {
+      "id": "R-wt-reporter-summary-url",
+      "user": "wt-reporter",
+      "did": "wt-reporter: typed address of Alpha's summary",
+      "expected": "403 for a member, 403/404 for an outsider",
+      "url": "/projects/wt-alpha/workflow/summary",
+      "title": "403 - Redmine",
+      "h2": "403",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": null,
+      "settingsTab": null,
+      "flash": "You are not authorized to access this page.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "status": 403
+    },
+    {
+      "id": "R-wt-reporter-admin-url",
+      "user": "wt-reporter",
+      "did": "wt-reporter: typed address of Administration > Project workflows",
+      "expected": "403",
+      "url": "/project_workflow_rules/edit",
+      "title": "403 - Redmine",
+      "h2": "403",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": null,
+      "settingsTab": null,
+      "flash": "You are not authorized to access this page.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "status": 403
+    },
+    {
+      "id": "R-wt-outsider-tab",
+      "user": "wt-outsider",
+      "did": "wt-outsider: Projects > Alpha (> Settings)",
+      "expected": "No Project-specific workflows tab",
+      "url": "/projects",
+      "title": "Projects - Redmine",
+      "h2": "Projects",
+      "mainMenuCurrent": "Projects",
+      "adminMenuCurrent": null,
+      "settingsTab": "Projects",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "tab": false
+    },
+    {
+      "id": "R-wt-outsider-summary-url",
+      "user": "wt-outsider",
+      "did": "wt-outsider: typed address of Alpha's summary",
+      "expected": "403 for a member, 403/404 for an outsider",
+      "url": "/projects/wt-alpha/workflow/summary",
+      "title": "403 - Redmine",
+      "h2": "403",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": null,
+      "settingsTab": null,
+      "flash": "You are not authorized to access this page.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "status": 403
+    },
+    {
+      "id": "R-wt-outsider-admin-url",
+      "user": "wt-outsider",
+      "did": "wt-outsider: typed address of Administration > Project workflows",
+      "expected": "403",
+      "url": "/project_workflow_rules/edit",
+      "title": "403 - Redmine",
+      "h2": "403",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": null,
+      "settingsTab": null,
+      "flash": "You are not authorized to access this page.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "status": 403
+    },
+    {
+      "id": "NL01-tab",
+      "user": "wt-beheerder",
+      "did": "wt-beheerder (Dutch): Alpha > Instellingen > Projectspecifieke workflows",
+      "expected": "The tab in Dutch: Rol, Tracker, Bewerken, Samenvatting",
+      "url": "/projects/wt-alpha/settings/project_workflows",
+      "title": "Instellingen - Alpha - Redmine",
+      "h2": "Instellingen",
+      "mainMenuCurrent": "Instellingen",
+      "adminMenuCurrent": null,
+      "settingsTab": "Instellingen",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-edit-first-NL01-tab-firefox-1024.jpg"
+    },
+    {
+      "id": "NL02-matrix",
+      "user": "wt-beheerder",
+      "did": "Bewerken",
+      "expected": "The matrix head in Dutch",
+      "url": "/projects/wt-alpha/workflow/transitions?role_id=3&tracker_id=1&used_statuses_only=0&used_statuses_only=1",
+      "title": "Statustransitie - Bug · Manager - Projectspecifieke workflows - Instellingen - Alpha - Redmine",
+      "h2": "Instellingen » Projectspecifieke workflows » Bug · Manager » Statustransitie",
+      "mainMenuCurrent": "Instellingen",
+      "adminMenuCurrent": null,
+      "settingsTab": "Instellingen",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    },
+    {
+      "id": "NL03-summary",
+      "user": "wt-beheerder",
+      "did": "Samenvatting",
+      "expected": "The summary in Dutch",
+      "url": "/projects/wt-alpha/workflow/summary",
+      "title": "Samenvatting - Projectspecifieke workflows - Instellingen - Alpha - Redmine",
+      "h2": "Instellingen » Projectspecifieke workflows » Samenvatting",
+      "mainMenuCurrent": "Instellingen",
+      "adminMenuCurrent": null,
+      "settingsTab": "Instellingen",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    }
+  ]
+}

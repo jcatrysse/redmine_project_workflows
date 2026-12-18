@@ -52,6 +52,7 @@ await t.step('C03-core-summary', 'Look at Administration > Workflow > Summary', 
 
 // A matrix over two projects: Alpha (follows generic) and Beta (own) for Bug x Developer.
 await toArea();
+await t.clickLink('Summary', '#content .contextual');
 await t.click(p().locator('#content table.list tbody tr', { hasText: 'Bug' }).first().locator('a').nth(1));
 await t.step('M01-generic-matrix', 'Click the Bug x Developer count in the summary (Generic)', 'Generic matrix, editable');
 // Make the project selector multiple with its (+) toggle, as core's own selectors work.
