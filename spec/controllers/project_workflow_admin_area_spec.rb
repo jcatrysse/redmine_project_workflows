@@ -137,6 +137,25 @@ describe ProjectWorkflowRulesController, type: :controller do
       expect(selected_option('tracker_id[]')).to eq([Tracker.sorted.first.name])
     end
 
+    # Jan, 2026-12-18 (option B), as core's workflows/edit: both matrices are
+    # tabs before anything is chosen, carrying no selection, and the Fields
+    # permissions one opens its own landing. Red on a958c88, whose landing
+    # tabs carried the preselected Generic.
+    it 'shows both matrices as tabs on the landing, Status transitions selected, no selection carried' do
+      get :edit
+
+      expect(css_select('#content div.tabs a').map { |a| [a.text.squish, a['href'], a['class']] }).to eq(
+        [[I18n.t(:label_status_transitions), '/project_workflow_rules/edit', 'selected'],
+         [I18n.t(:label_fields_permissions), '/project_workflow_rules/permissions', nil]]
+      )
+
+      get :permissions
+
+      expect(response).to have_http_status(:ok)
+      expect(css_select('#content div.tabs a.selected').map(&:text)).to eq([I18n.t(:label_fields_permissions)])
+      expect(css_select('#workflow_form, table.fields_permissions')).to be_empty
+    end
+
     it 'leads to the summary, the copy screen, the inventory, the diagnostics and core\'s screen' do
       get :edit
 

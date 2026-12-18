@@ -251,7 +251,8 @@ administration screens edit a selection at once and need a third "no change"
 state in every cell for it; here the edit screen picks one role and one tracker
 of the project, so every cell is a plain yes or no. The settings tab opens that
 edit screen as core's Administration → Workflow opens its own (Jan,
-2026-12-18): the selection, and no matrix until **Edit**; the per-tracker list
+2026-12-18): the two matrices as tabs (the second reopens the settings tab with
+`rule_type=permissions`), the selection, and no matrix until **Edit**; the per-tracker list
 it used to be is its *Summary*, `projects/:project_id/workflow/summary`. The tracker and the
 role are matched against the two lists above rather than queried, because Rails
 resolves `where(id: ['1e5'])` to record 1 and the shape of an id is therefore

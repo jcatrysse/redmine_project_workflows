@@ -17,7 +17,9 @@
     (*Project workflows » Summary*); its counts open the edit screen with the
     selection filled in. Menu item, core's cross-link and every crumb of the
     area lead to the edit screen.
-  - A project's *Project-specific workflows* tab opens on Role, Tracker and
+  - A project's *Project-specific workflows* tab opens on the *Status
+    transitions* / *Fields permissions* tabs (Jan's option B, same day; the
+    second reopens the tab with `rule_type=permissions`), Role, Tracker and
     Edit; the matrix head carries the same selection form above the state box.
     The old per-tracker list is the tab's *Summary* link,
     `/projects/:id/workflow/summary` (the one new route), content unchanged.
@@ -44,11 +46,15 @@
   the per-tracker overview through *Summary*, and the evidence in
   `docs/audit/edit-first-2026-12-18/` with its report
   `docs/audit/edit-first-2026-12-18.md`.
+- The tabs commit (Jan's option B): both matrices as tabs on the project tab's
+  landing, drawn by `project_workflow_rules/_tabs` (which now takes the project
+  screens' URLs as locals), and no selection carried by the administration
+  landing's tabs; four examples red on the previous head.
 
 ## Evidence
 
 See the report. In short: RSpec on PostgreSQL 16 and MySQL 8, base 1427/0/2
-pending, head 1454/0/2 on both (the two pending need redmine_itil_priority);
+pending, 1454/0/2 after the code commit, 1459/0/2 after the tabs commit, on both (the two pending need redmine_itil_priority);
 the head's specs over the base code fail 50 times; RuboCop 0 offences on base
 and head; `check-plugin-pr.sh` PASS; the plugin's CI steps exit 0 on
 PostgreSQL; the three JavaScript gates OK; walk 08 standalone and combined in
@@ -56,14 +62,12 @@ Chromium and Firefox at 1366 and 1024, in English and Dutch.
 
 ## Exact next step
 
-Jan reads `docs/audit/edit-first-2026-12-18.md` and answers the one choice under
-*Open — for Jan — 2026-12-18* in `docs/DECISIONS.md` (tabs on the project tab's
-landing); the coordinator moves `fix/edit-screen-first` onward after his OK.
+Jan reads `docs/audit/edit-first-2026-12-18.md`; the coordinator moves
+`fix/edit-screen-first` onward after his OK.
 
 ## Open choices
 
-*Open — for Jan — 2026-12-18*: rule-type tabs on the project tab's landing
-(built: none). Still open from 2026-12-17: the six choices of UX fix round 1.
+None new: Jan answered the tabs on the landing (B) the same day. Still open from 2026-12-17: the six choices of UX fix round 1.
 And, carried: removing the *alpha* warning (A3, Jan's).
 
 ## Traps met this session

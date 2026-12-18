@@ -10,6 +10,10 @@
   ones the matrix accepts: those with members here, plus any role that already
   has a scope here (finding F05).
 
+  The two matrices are tabs here before anything is chosen, as on core's
+  screen (Jan, 2026-12-18): *Fields permissions* reopens this tab with
+  rule_type=permissions, and Edit then opens that matrix.
+
   The overview of every tracker and role that this tab used to be is its
   *Summary* link, top right, the way core places Summary.
 
@@ -21,11 +25,19 @@
 <% if trackers.empty? || roles.empty? %>
   <p class="nodata"><%= l(:text_project_workflow_tab_nothing_to_configure) %></p>
 <% else %>
+  <% permissions = params[:rule_type] == ProjectWorkflowScope::PERMISSIONS
+     edit_url = permissions ? project_workflow_permissions_path(@project) : project_workflow_transitions_path(@project) %>
+  <%= render partial: 'project_workflow_rules/tabs',
+             locals: { selected: permissions ? :permissions : :transitions,
+                       transitions_url: settings_project_path(@project, tab: 'project_workflows'),
+                       permissions_url: settings_project_path(@project, tab: 'project_workflows',
+                                                                        rule_type: ProjectWorkflowScope::PERMISSIONS) } %>
+  <%# After the tabs, not beside them: floated beside them it cut their rule short. %>
   <div class="contextual">
     <%= project_workflows_icon_link('summary', l(:field_summary), project_workflow_summary_path(@project)) %>
   </div>
   <p><%= l(:text_workflow_edit) %>:</p>
   <%= render partial: 'project_workflows/selection_form',
-             locals: { url: project_workflow_transitions_path(@project), trackers: trackers, roles: roles,
+             locals: { url: edit_url, trackers: trackers, roles: roles,
                        tracker: nil, role: nil, used_statuses_only: true } %>
 <% end %>

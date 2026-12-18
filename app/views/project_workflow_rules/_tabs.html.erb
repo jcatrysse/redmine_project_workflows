@@ -3,17 +3,29 @@
   :permissions. The selection travels between them, which is what makes them
   tabs rather than two links: switching matrix keeps the workflow, the trackers
   and the roles you were looking at.
+
+  The project screens pass their own transitions_url and permissions_url, each
+  carrying the project's selection or none on the tab's landing; without them
+  the tabs are the administration area's.
 %>
-<% selection = { role_id: @roles, tracker_id: @trackers,
-                 project_id: project_workflow_selection_values } %>
+<% unless local_assigns[:transitions_url] && local_assigns[:permissions_url]
+     # Nothing chosen yet, nothing carried: the landing's tabs, as core's.
+     selection = if @roles || @trackers
+                   { role_id: @roles, tracker_id: @trackers, project_id: project_workflow_selection_values }
+                 else
+                   {}
+                 end
+     transitions_url = edit_project_workflow_rules_path(selection)
+     permissions_url = permissions_project_workflow_rules_path(selection)
+   end %>
 <div class="tabs">
   <ul>
     <li>
-      <%= link_to l(:label_status_transitions), edit_project_workflow_rules_path(selection),
+      <%= link_to l(:label_status_transitions), transitions_url,
                   class: (selected == :transitions ? 'selected' : nil) %>
     </li>
     <li>
-      <%= link_to l(:label_fields_permissions), permissions_project_workflow_rules_path(selection),
+      <%= link_to l(:label_fields_permissions), permissions_url,
                   class: (selected == :permissions ? 'selected' : nil) %>
     </li>
   </ul>

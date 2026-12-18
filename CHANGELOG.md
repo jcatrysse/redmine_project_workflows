@@ -10,8 +10,9 @@ The workflow as a drawing.
   Administration → Workflow does.** *Administration → Project workflows* opens on
   Project, Role and Tracker with **Edit**, and the matrix after it; Copy, Summary,
   the inventory, diagnostics and Redmine's own workflow are links top right. A
-  project's *Project-specific workflows* tab opens on a Role and a Tracker of the
-  project with **Edit**; the matrix carries the same selection above it, and the
+  project's *Project-specific workflows* tab opens on the *Status transitions*
+  and *Fields permissions* tabs with a Role and a Tracker of the project and
+  **Edit**; the matrix carries the same selection above it, and the
   per-tracker overview the tab used to be is its **Summary** link. The selection
   stays in the address, and the summary links open the edit screen with it filled
   in.

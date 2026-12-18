@@ -14,6 +14,9 @@ const PHASE = process.env.WT_PHASE || 'after';
 const selected = async name => (await p().locator(`select[name="${name}"] option:checked`).allInnerTexts())
   .map(s => s.trim());
 const contextual = async () => (await p().locator('#content .contextual a').allInnerTexts()).map(s => s.trim());
+// The two matrices as tabs: text, address, selected (Jan's option B, 2026-12-18).
+const innerTabs = async scope => p().locator(`${scope} div.tabs a`).evaluateAll(as => as.map(a =>
+  `${a.textContent.trim()}${a.classList.contains('selected') ? ' [selected]' : ''} -> ${a.getAttribute('href')}`));
 const crumbs = async () => p().locator('#content h2 a').evaluateAll(as => as.map(a => `${a.textContent.trim()} -> ${a.getAttribute('href')}`));
 
 async function openProjectTab(projectName, tabText = /^Project-specific workflows$|^Projectspecifieke workflows$/) {
@@ -44,6 +47,22 @@ t.note('E02-controls', `selects: ${(await p().locator('#content form select').ev
 if (PHASE !== 'before') {
   t.note('E02-defaults', `project=${await selected('project_id[]')} role=${await selected('role_id[]')} tracker=${await selected('tracker_id[]')}; ` +
     `matrix drawn: ${await t.has('#workflow_form')}`);
+
+  // The landing's tabs: Status transitions selected, nothing carried; the
+  // Fields permissions tab opens its own landing, and Edit that matrix.
+  t.note('T01-admin-tabs', (await innerTabs('#content')).join(' | '));
+  await t.clickLink('Fields permissions', '#content .tabs');
+  await t.step('T02-admin-permissions-landing', 'On the landing, click the Fields permissions tab',
+    'Fields permissions selected, the same selectors, no matrix, menu item current', {
+      extra: { tabs: await innerTabs('#content'), matrix: await t.has('#workflow_form') } });
+  await p().locator('select[name="project_id[]"]').selectOption({ label: 'Beta' });
+  await p().locator('select[name="role_id[]"]').selectOption({ label: 'Developer' });
+  await p().locator('select[name="tracker_id[]"]').selectOption({ label: 'Bug' });
+  await t.click(p().locator('#content input[type=submit][value="Edit"]').first());
+  await t.step('T03-admin-permissions-edit', 'Pick Beta, Developer, Bug and press Edit',
+    'Project workflows » Beta » Fields permissions, the tabs carrying the selection', {
+      extra: { tabs: await innerTabs('#content') } });
+  await t.clickLink('Project workflows', '#admin-menu');
 
   // Pick Beta / Developer / Bug and press Edit.
   await p().locator('select[name="project_id[]"]').selectOption({ label: 'Beta' });
@@ -113,6 +132,20 @@ await t.step('P01-tab', 'wt-manager: Projects > Alpha > Settings > Project-speci
     'Edit screen: Role and Tracker of Alpha, Edit, no matrix; Summary top right');
 
 if (PHASE !== 'before') {
+  const tabScope = '#tab-content-project_workflows';
+  t.note('T04-project-tabs', (await innerTabs(tabScope)).join(' | '));
+  await t.clickLink('Fields permissions', `${tabScope} .tabs`);
+  await t.step('T05-project-permissions-landing', 'On the tab, click the Fields permissions tab',
+    'The same tab, Fields permissions selected, Role and Tracker, Edit, no matrix, Settings current', {
+      extra: { tabs: await innerTabs(tabScope), matrix: await t.has('#workflow_form') } });
+  await p().locator(`${tabScope} select[name=role_id]`).selectOption({ label: 'Developer' });
+  await p().locator(`${tabScope} select[name=tracker_id]`).selectOption({ label: 'Bug' });
+  await t.click(p().locator(`${tabScope} input[type=submit][value="Edit"]`).first());
+  await t.step('T06-project-permissions-edit', 'Pick Developer and Bug, Edit',
+    'Settings » Project-specific workflows » Bug · Developer » Fields permissions', {
+      extra: { tabs: await innerTabs('#content') } });
+  await openProjectTab('Alpha');
+
   t.note('P01-controls', `role options: ${(await p().locator('#tab-content-project_workflows select[name=role_id] option').allInnerTexts()).join(' | ')}; ` +
     `tracker options: ${(await p().locator('#tab-content-project_workflows select[name=tracker_id] option').allInnerTexts()).join(' | ')}; ` +
     `defaults: ${await selected('role_id')} / ${await selected('tracker_id')}`);
@@ -157,7 +190,12 @@ if (PHASE !== 'before') {
   // ----------------------------------------------------------- viewer
   await t.login('wt-viewer');
   await openProjectTab('Beta');
-  await t.step('V01-tab', 'wt-viewer: Beta > Settings > Project-specific workflows', 'Selectors and Summary, no actions');
+  await t.step('V01-tab', 'wt-viewer: Beta > Settings > Project-specific workflows', 'Tabs, selectors and Summary, no actions', {
+    extra: { tabs: await innerTabs('#tab-content-project_workflows') } });
+  await t.clickLink('Fields permissions', '#tab-content-project_workflows .tabs');
+  await t.step('T07-viewer-permissions-landing', 'wt-viewer: the Fields permissions tab', 'Fields permissions selected, no matrix', {
+    shot: false, extra: { tabs: await innerTabs('#tab-content-project_workflows') } });
+  await t.clickLink('Status transitions', '#tab-content-project_workflows .tabs');
   await p().locator('#tab-content-project_workflows select[name=role_id]').selectOption({ label: 'Developer' });
   await p().locator('#tab-content-project_workflows select[name=tracker_id]').selectOption({ label: 'Bug' });
   await t.click(p().locator('#tab-content-project_workflows input[type=submit][value="Edit"]').first());

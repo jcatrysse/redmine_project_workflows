@@ -49,9 +49,10 @@ counts per project.
 ## Project settings → Project-specific workflows
 
 Anyone with one of the plugin's two permissions gets this tab. It opens the way
-Redmine's own **Administration → Workflow** does: a **Role** and a **Tracker** of
-this project, **Edit**, and *Only display statuses that are used by this
-tracker*. The roles are those somebody holds in the project. **Edit** opens the
+Redmine's own **Administration → Workflow** does: the *Status transitions* and
+*Fields permissions* tabs, a **Role** and a **Tracker** of this project, **Edit**,
+and *Only display statuses that are used by this tracker*. **Edit** opens the
+matrix of the tab you are on. The roles are those somebody holds in the project. **Edit** opens the
 matrix for that role and tracker; the same selection sits above the matrix, so
 another combination is one choice away, and the address keeps the selection for
 reload, back and bookmarks.

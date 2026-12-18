@@ -1141,9 +1141,11 @@ Built on branch `fix/edit-screen-first`.
 | 2026-12-18 | The project matrix head | **The selection form (Role, Tracker, Edit, the status filter) above the state box, as core's edit page keeps its selects above the matrix; *Settings* in the contextual menu becomes *Summary*** | Class A. The crumb `Settings » Project-specific workflows` still leads back to the tab. |
 | 2026-12-18 | Labels | **No new locale keys: core's `field_summary`, `button_edit`, `text_workflow_edit`, `label_role`, `label_tracker`, `label_display_used_statuses_only`** | Class A: the same words as core's own workflow screen, in every language Redmine ships. |
 
-## Open — for Jan — 2026-12-18, the edit screen first
+## Decided (Jan) — 2026-12-18, tabs on the landing
 
-- **Choice:** the *Status transitions* / *Fields permissions* tabs on the project tab's landing, before Edit.
-  - **Options:** A) none on the landing (built): Edit opens the transitions, the tabs appear with the matrix. B) the two tabs on the landing too, as core's `workflows/edit` shows them, each Edit opening its own kind.
-  - **Recommendation:** A: the settings page already draws a row of tabs above it, and a second row before anything is chosen reads as clutter; B is a small change if field permissions turn out to be the common entry.
-  - **Urgent?** no — we continued with A.
+Answer to the open choice that stood here (*the Status transitions / Fields
+permissions tabs on the project tab's landing*; built first as A, none).
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-18 | The two matrices as tabs before anything is chosen | **B: as core's `workflows/edit`, always shown, *Status transitions* selected on the landing; *Fields permissions* carries the current selection, none on the landing** | On the project tab *Fields permissions* reopens the tab with `rule_type=permissions` (no new route), and Edit opens that matrix. Both areas draw the tabs with `project_workflow_rules/_tabs`; the administration landing's tabs no longer carry the preselected *Generic*. Autonomous, class A: the tab's *Summary* link sits below the two tabs, because floated beside them it cut their rule short. |

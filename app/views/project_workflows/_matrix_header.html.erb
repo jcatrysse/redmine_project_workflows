@@ -23,22 +23,11 @@
                                    project_workflow_rule_type_label(@rule_type) %>
 <%= project_workflow_compatibility_banner %>
 
-<div class="tabs">
-  <ul>
-    <li>
-      <%= link_to l(:label_status_transitions),
-                  project_workflow_transitions_path(@project, tracker_id: @tracker.id, role_id: @role.id,
-                                                              used_statuses_only: params[:used_statuses_only]),
-                  class: (@rule_type == ProjectWorkflowScope::TRANSITIONS ? 'selected' : nil) %>
-    </li>
-    <li>
-      <%= link_to l(:label_fields_permissions),
-                  project_workflow_permissions_path(@project, tracker_id: @tracker.id, role_id: @role.id,
-                                                              used_statuses_only: params[:used_statuses_only]),
-                  class: (@rule_type == ProjectWorkflowScope::PERMISSIONS ? 'selected' : nil) %>
-    </li>
-  </ul>
-</div>
+<% selection = { tracker_id: @tracker.id, role_id: @role.id, used_statuses_only: params[:used_statuses_only] } %>
+<%= render partial: 'project_workflow_rules/tabs',
+           locals: { selected: @rule_type.to_sym,
+                     transitions_url: project_workflow_transitions_path(@project, selection),
+                     permissions_url: project_workflow_permissions_path(@project, selection) } %>
 
 <p><%= l(:text_workflow_edit) %>:</p>
 

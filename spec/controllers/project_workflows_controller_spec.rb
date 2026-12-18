@@ -82,6 +82,20 @@ describe ProjectWorkflowsController, type: :controller do
       end
     end
 
+    # The tabs come from the administration area's partial since 2026-12-18;
+    # they still carry this pair and the status filter, and mark the matrix.
+    it 'offers the two matrices as tabs carrying the pair and the status filter' do
+      log_in(2, :view_project_workflow_rules)
+      pair = { tracker_id: tracker.id, role_id: role.id, used_statuses_only: '0' }
+
+      get :permissions, params: transitions_params(pair)
+
+      expect(css_select('#content div.tabs a').map { |a| [a['href'], a['class']] }).to eq(
+        [[project_workflow_transitions_path(project, pair), nil],
+         [project_workflow_permissions_path(project, pair), 'selected']]
+      )
+    end
+
     it 'keeps the status filter of the request' do
       log_in(2, :view_project_workflow_rules)
 

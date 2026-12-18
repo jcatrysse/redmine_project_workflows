@@ -108,6 +108,45 @@ describe ProjectsController, type: :controller do
         .to eq([[I18n.t(:field_summary), project_workflow_summary_path(project)]])
     end
 
+    def inner_tabs
+      tab.css('div.tabs a').map { |a| [a.text.squish, a['href'], a['class']] }
+    end
+
+    # Jan, 2026-12-18 (option B): both matrices are tabs before anything is
+    # chosen, Status transitions selected, as on core's workflows/edit. Red on
+    # a958c88, whose landing had no tabs.
+    it 'shows both matrices as tabs on the landing, Status transitions selected, no selection carried' do
+      log_in(2, :view_project_workflow_rules)
+
+      get :settings, params: { id: project.id }
+
+      expect(inner_tabs).to eq(
+        [[I18n.t(:label_status_transitions), settings_project_path(project, tab: 'project_workflows'), 'selected'],
+         [I18n.t(:label_fields_permissions),
+          settings_project_path(project, tab: 'project_workflows', rule_type: 'permissions'), nil]]
+      )
+    end
+
+    it 'opens the Fields permissions tab of the landing with Edit leading to that matrix' do
+      log_in(2, :view_project_workflow_rules)
+
+      get :settings, params: { id: project.id, rule_type: 'permissions' }
+
+      expect(inner_tabs.map { |text, _href, css| [text, css] })
+        .to eq([[I18n.t(:label_status_transitions), nil], [I18n.t(:label_fields_permissions), 'selected']])
+      expect(selection_form['action']).to eq(project_workflow_permissions_path(project))
+      expect(tab.css('#workflow_form, table.transitions-always, table.project-workflow-settings')).to be_empty
+    end
+
+    it 'treats any other rule_type as the Status transitions tab' do
+      log_in(2, :view_project_workflow_rules)
+
+      get :settings, params: { id: project.id, rule_type: 'bogus' }
+
+      expect(inner_tabs.map(&:last)).to eq(['selected', nil])
+      expect(selection_form['action']).to eq(project_workflow_transitions_path(project))
+    end
+
     # F05: the role list is the one the matrix accepts, so a workflow already in
     # force for a role without members here can be opened from the tab.
     it 'offers a role with no member that already has a scope' do
@@ -127,7 +166,7 @@ describe ProjectsController, type: :controller do
       get :settings, params: { id: project.id }
 
       expect(tab.css('p.nodata').text.squish).to eq(I18n.t(:text_project_workflow_tab_nothing_to_configure))
-      expect(tab.css('form.project-workflow-selection, div.contextual')).to be_empty
+      expect(tab.css('form.project-workflow-selection, div.contextual, div.tabs')).to be_empty
     end
 
     # ProjectsController#update calls the settings method itself and then renders
