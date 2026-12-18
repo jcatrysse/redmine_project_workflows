@@ -18,6 +18,9 @@ module RedmineProjectWorkflows
       # from their own heading, so one anchor reaches the whole area in one
       # click.
       #
+      # It opens the area where the administration menu does, on its edit
+      # screen (Jan, 2026-12-18).
+      #
       # It used to carry a second link, to the inventory. That went with the
       # project dimension: "which projects have taken a workflow over" is a
       # question about projects, and it is now asked from the plugin's own
@@ -34,7 +37,7 @@ module RedmineProjectWorkflows
         insert_bottom: 'div.contextual',
         text: <<~ERB
           <%= project_workflows_icon_link('workflows', l(:label_project_workflow_rules),
-                                          project_workflow_rules_path) %>
+                                          edit_project_workflow_rules_path) %>
         ERB
       )
     end

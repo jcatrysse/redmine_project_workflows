@@ -13,8 +13,8 @@
 #
 # One tracker and one role at a time, deliberately. The administration screens
 # edit a selection at once and need a third "no change" state in every cell for
-# it; here the settings tab lists the combinations and each one opens its own
-# matrix, which keeps every cell a plain yes or no. Bulk editing is WP5.
+# it; here the edit screen picks one role and one tracker of this project,
+# which keeps every cell a plain yes or no. Bulk editing is WP5.
 class ProjectWorkflowsController < ApplicationController
   # The submitted matrix, with core's "(No change)" stripped out. Extracted
   # because Metrics/ClassLength crossed at 203/200, and that limit is already
@@ -56,7 +56,7 @@ class ProjectWorkflowsController < ApplicationController
   # its selection out of a list of its own rather than through the single-role
   # finder. Both finders intersect a request parameter with a list built from the
   # project and never query on the parameter itself (INV-7).
-  before_action :find_tracker_and_role, except: %i[graph]
+  before_action :find_tracker_and_role, except: %i[graph summary]
   before_action :find_tracker_and_roles, only: %i[graph]
   # WP14. The drawing is a feature an installation can turn off, and a screen
   # that is not offered must not be reachable by typing its path either.
@@ -164,6 +164,12 @@ class ProjectWorkflowsController < ApplicationController
                            @custom_fields_by_name.keys
   end
 
+  # Every tracker and role this project has a say in, and the state of each:
+  # the overview the settings tab used to be. The tab opens the edit screen
+  # since 2026-12-18 (Jan); this is its *Summary* link. The rows are built by
+  # ProjectWorkflowsHelper#project_workflow_settings_rows, as they were there.
+  def summary; end
+
   # The whole of this project's transitions workflow for one tracker and a
   # selection of roles, as a drawing with a table beneath it (WP9).
   #
@@ -239,7 +245,8 @@ class ProjectWorkflowsController < ApplicationController
     return if performed?
 
     options = RedmineProjectWorkflows::Services::ProjectOptions
-    @tracker = options.trackers(@project).detect { |tracker| tracker.id.to_s == params[:tracker_id].to_s }
+    @tracker_options = options.trackers(@project)
+    @tracker = @tracker_options.detect { |tracker| tracker.id.to_s == params[:tracker_id].to_s }
     find_role
     render_404 if @tracker.nil? || @role.nil?
   end
@@ -252,7 +259,8 @@ class ProjectWorkflowsController < ApplicationController
   def find_role
     options = RedmineProjectWorkflows::Services::ProjectOptions
     offered = options.roles(@project)
-    @role = options.visible_roles(@project, offered).detect { |role| role.id.to_s == params[:role_id].to_s }
+    @role_options = options.visible_roles(@project, offered)
+    @role = @role_options.detect { |role| role.id.to_s == params[:role_id].to_s }
     @role_offered = @role.present? && offered.any? { |role| role.id == @role.id }
   end
 

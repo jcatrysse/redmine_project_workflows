@@ -2,15 +2,18 @@
   Which workflow, which trackers and which roles the matrix below is about.
 
   Core's own edit and permissions screens carry this as a bare <p> of three
-  controls; the project selector is the plugin's fourth. Locals: none -- it reads
-  the same instance variables core's views do, plus @projects and the two
-  selection flags WorkflowSelection sets.
+  controls; the project selector is the plugin's fourth, and comes first because
+  it names the workflow the other two narrow (Jan, 2026-12-18). Locals: none --
+  it reads the same instance variables core's views do, plus @projects and the
+  two selection flags WorkflowSelection sets.
 
   The submit button is core's `button_edit`, which reads as "show me this one"
   rather than as a save; the Save button below the matrix is the one that writes.
 %>
 <%= form_tag({}, method: 'get') do %>
   <p>
+    <%= render partial: 'project_workflow_rules/project_selector' %>
+
     <label>
       <%= l(:label_role) %>:
       <%= options_for_workflow_select 'role_id[]', Role.sorted.select(&:consider_workflow?), @roles,
@@ -24,8 +27,6 @@
                                       id: 'tracker_id', class: 'expandable' %>
       <%= project_workflows_toggle_multiselect_tag %>
     </label>
-
-    <%= render partial: 'project_workflow_rules/project_selector' %>
 
     <%= submit_tag l(:button_edit), name: nil %>
 

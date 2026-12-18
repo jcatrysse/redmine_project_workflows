@@ -2,10 +2,11 @@
   The head of both project matrices: where you are, which of the two matrices
   you are on, and what state this combination is in.
 
-  The tracker and the role are shown rather than chosen. On the administration
-  screens they are multiple selects, because a system administrator edits a
-  selection at once; here the settings tab is the list and each line opens one
-  matrix, which is what keeps every cell a plain yes or no.
+  The tracker and the role are chosen one of each, in the selection form the
+  settings tab opens with (Jan, 2026-12-18). On the administration screens they
+  are multiple selects, because a system administrator edits a selection at
+  once; here one role and one tracker is what keeps every cell a plain yes or
+  no.
 %>
 <div class="contextual">
   <%# The drawing, for this tracker and this role. Offered on both matrices even
@@ -13,7 +14,9 @@
       is the fastest way to see the flow the permissions hang off. %>
   <%= project_workflow_graph_link(@project, @tracker, @role) %>
   <%= project_workflow_compare_link(@project, @tracker, @role, @rule_type, @scope_state.state) %>
-  <%= link_to l(:label_settings), settings_project_path(@project, tab: 'project_workflows') %>
+  <%# The tab's overview, as on the tab itself; the way back to the tab is the
+      heading. %>
+  <%= project_workflows_icon_link('summary', l(:field_summary), project_workflow_summary_path(@project)) %>
 </div>
 
 <%= project_workflow_project_title "#{@tracker.name} · #{@role.name}",
@@ -37,11 +40,17 @@
   </ul>
 </div>
 
-<p>
-  <strong><%= l(:label_tracker) %>:</strong> <%= @tracker.name %>
-  &nbsp;
-  <strong><%= l(:label_role) %>:</strong> <%= @role.name %>
-</p>
+<p><%= l(:text_workflow_edit) %>:</p>
+
+<%# Into the matrix this is, so the tab you are on stays the tab you are on. %>
+<% selection_url = if @rule_type == ProjectWorkflowScope::PERMISSIONS
+                     project_workflow_permissions_path(@project)
+                   else
+                     project_workflow_transitions_path(@project)
+                   end %>
+<%= render partial: 'project_workflows/selection_form',
+           locals: { url: selection_url, trackers: @tracker_options, roles: @role_options,
+                     tracker: @tracker, role: @role, used_statuses_only: @used_statuses_only } %>
 
 <div class="box project-workflow-scope">
   <p>
@@ -69,19 +78,4 @@
       come from Deface overrides on core's workflows/_form, which a read-only
       project matrix does not render -- it renders the plugin's own grid. %>
   <%= render partial: 'redmine_project_workflows/bulk_undo' %>
-<% end %>
-
-<%= form_tag({}, method: :get) do %>
-<p>
-  <%= hidden_field_tag 'tracker_id', @tracker.id, id: nil %>
-  <%= hidden_field_tag 'role_id', @role.id, id: nil %>
-  <%# The hidden field has to precede the checkbox: unchecked, it is the only
-      value submitted, and Rack keeps the last one when both are sent. %>
-  <%= hidden_field_tag 'used_statuses_only', '0', id: nil %>
-  <label>
-    <%= check_box_tag 'used_statuses_only', '1', @used_statuses_only %>
-    <%= l(:label_display_used_statuses_only) %>
-  </label>
-  <%= submit_tag l(:button_apply), name: nil %>
-</p>
 <% end %>

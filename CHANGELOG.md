@@ -6,6 +6,15 @@ The workflow as a drawing.
 
 ### Changed — the UX walk of 2026-12-16
 
+- **Both workflow areas open on the edit screen, as Redmine's own
+  Administration → Workflow does.** *Administration → Project workflows* opens on
+  Project, Role and Tracker with **Edit**, and the matrix after it; Copy, Summary,
+  the inventory, diagnostics and Redmine's own workflow are links top right. A
+  project's *Project-specific workflows* tab opens on a Role and a Tracker of the
+  project with **Edit**; the matrix carries the same selection above it, and the
+  per-tracker overview the tab used to be is its **Summary** link. The selection
+  stays in the address, and the summary links open the edit screen with it filled
+  in.
 - **The workflow diagram is laid out by ELK, in the browser** (`elkjs` 0.12.2,
   shipped with the plugin, GPL-3.0-or-later; loaded on the diagram page only,
   never from a CDN). Every arrow has its own place on a box, a two-way move is one
@@ -13,8 +22,9 @@ The workflow as a drawing.
   and the drawing fits the page with a *Full size* toggle. A status a new issue
   cannot reach is a dashed box; there is no band below the drawing any more. The
   table under it stays, and is what a browser without JavaScript shows.
-- **The project settings tab is called *Project-specific workflows*** and is an
-  overview: grouped by tracker, one line per role, the role's name as the way in,
+- **The project settings tab is called *Project-specific workflows***, and its
+  overview (the tab's *Summary* since the change above) is grouped by tracker,
+  one line per role, the role's name as the way in,
   each kind of rule's state in words with the rule count, the last change, and the
   diagram and the comparison as icons. Taking a workflow over, emptying it and
   giving it back are at the top of the matrix itself.

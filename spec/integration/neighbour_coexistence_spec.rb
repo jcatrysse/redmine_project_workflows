@@ -427,7 +427,7 @@ describe WorkflowsController, type: :controller do
         # This screen carries the action-menu override rather than the row
         # actions, and its link is drawn by VersionHelper -- which reaches the
         # page through the same one attachment.
-        expect(css_select("div.contextual a[href='#{project_workflow_rules_path}']")).not_to be_empty
+        expect(css_select("div.contextual a[href='#{edit_project_workflow_rules_path}']")).not_to be_empty
       end
     end
 
@@ -443,7 +443,7 @@ describe WorkflowsController, type: :controller do
 
         expect(response).to have_http_status(:ok)
         expect(NeighbourCallLog.calls).to be_empty
-        expect(css_select("div.contextual a[href='#{project_workflow_rules_path}']")).not_to be_empty
+        expect(css_select("div.contextual a[href='#{edit_project_workflow_rules_path}']")).not_to be_empty
       end
     end
   end

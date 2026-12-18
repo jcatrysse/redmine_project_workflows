@@ -50,6 +50,55 @@ describe ProjectWorkflowsController, type: :controller do
     @request.session[:user_id] = user_id
   end
 
+  # Jan, 2026-12-18: the matrix is the edit screen the settings tab opens, so it
+  # carries core's selection form -- a role and a tracker of this project, and
+  # Edit -- where it used to name the pair as text. Red on the code before.
+  describe 'the selection form above the matrix' do
+    render_views
+
+    def selection_form
+      css_select('form.project-workflow-selection').first
+    end
+
+    def options_of(name)
+      selection_form.css("select[name='#{name}'] option").map { |option| [option.text, option['selected'].present?] }
+    end
+
+    %i[transitions permissions].each do |action|
+      it "on #{action}, names this project's roles and trackers with the current pair selected" do
+        log_in(2, :view_project_workflow_rules)
+        other_tracker = project.trackers.sorted.to_a.last
+
+        get action, params: transitions_params(tracker_id: other_tracker.id, role_id: other_role.id)
+
+        expect(response).to have_http_status(:ok)
+        expect(options_of('role_id')).to eq([[role.name, false], [other_role.name, true]])
+        expect(options_of('tracker_id')).to eq(
+          project.trackers.sorted.map { |enabled| [enabled.name, enabled == other_tracker] }
+        )
+        # The same matrix for the new choice: the form submits to the page it is on.
+        expect(selection_form['action']).to eq(public_send(:"project_workflow_#{action}_path", project))
+        expect(selection_form['method']).to eq('get')
+      end
+    end
+
+    it 'keeps the status filter of the request' do
+      log_in(2, :view_project_workflow_rules)
+
+      get :transitions, params: transitions_params(used_statuses_only: '0')
+
+      expect(selection_form.css('input[type=checkbox][name=used_statuses_only]').first['checked']).to be_nil
+    end
+
+    it 'leads to the summary, where the tab does' do
+      log_in(2, :view_project_workflow_rules)
+
+      get :transitions, params: transitions_params
+
+      expect(css_select('div.contextual a').map { |a| a['href'] }).to include(project_workflow_summary_path(project))
+    end
+  end
+
   describe 'authorization' do
     it 'sends an anonymous visitor to the login page' do
       get :transitions, params: transitions_params

@@ -150,7 +150,7 @@ describe WorkflowsController, type: :controller do
   # **A** by Jan on 2026-08-28.
   #
   # Scoped to core's own action menu, and that scoping is the whole assertion.
-  # `href="/project_workflow_rules"` appears on **every** administration page
+  # `href="/project_workflow_rules/edit"` appears on **every** administration page
   # whatever this override does, because the admin_menu entry WP12 registered is
   # in the `admin` layout -- so the unscoped version of this example stayed green
   # with the link deleted from the override and the page rendered without it.
@@ -160,7 +160,7 @@ describe WorkflowsController, type: :controller do
     render_transitions
 
     expect(response).to have_http_status(:ok)
-    expect(css_select('div.contextual a[href="/project_workflow_rules"]')).to be_present
+    expect(css_select('div.contextual a[href="/project_workflow_rules/edit"]')).to be_present
   end
 
   # It reaches the field permissions screen too, which is the other of the two
@@ -169,7 +169,7 @@ describe WorkflowsController, type: :controller do
     get :permissions, params: { role_id: [role.id], tracker_id: [tracker.id] }
 
     expect(response).to have_http_status(:ok)
-    expect(css_select('div.contextual a[href="/project_workflow_rules"]')).to be_present
+    expect(css_select('div.contextual a[href="/project_workflow_rules/edit"]')).to be_present
   end
 
   # The inventory link went with the project dimension: "which projects have

@@ -2280,13 +2280,14 @@ describe ProjectWorkflowRulesController, type: :controller do
   # delete ten of them: `Redmine::MenuManager.map :admin_menu` is a stable
   # extension point on all three supported versions.
   describe 'the way in' do
-    it 'is registered in the administration menu, pointing at the summary' do
+    # The edit screen, as core's own Workflow entry is (Jan, 2026-12-18).
+    it 'is registered in the administration menu, pointing at the edit screen' do
       item = Redmine::MenuManager.items(:admin_menu).detect { |node| node.name == :project_workflow_rules }
 
       expect(item).to be_present
       # Redmine's MenuManager roots the controller when it stores the item, so the
       # leading slash is core's and not something init.rb passed.
-      expect(item.url).to eq(controller: '/project_workflow_rules', action: 'index')
+      expect(item.url).to eq(controller: '/project_workflow_rules', action: 'edit')
     end
   end
 

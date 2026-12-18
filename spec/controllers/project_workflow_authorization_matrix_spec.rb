@@ -30,6 +30,7 @@ PROJECT_WORKFLOW_ACTIONS = [
   [:get,   :permissions,        {}],
   [:get,   :compare,            { rule_type: ProjectWorkflowScope::TRANSITIONS }],
   [:get,   :graph,              {}],
+  [:get,   :summary,            {}],
   [:patch, :update_transitions, { transitions: {} }],
   [:patch, :update_permissions, { permissions: {} }],
   [:post,  :enable,             { rule_type: ProjectWorkflowScope::TRANSITIONS, source: 'empty' }],
@@ -41,6 +42,10 @@ PROJECT_WORKFLOW_ACTIONS = [
 # is a stronger claim than the status code -- a 403 rendered after the write
 # would still be a 403.
 PROJECT_WORKFLOW_WRITES = %i[update_transitions update_permissions enable inherit clear].freeze
+
+# Which of them read no tracker and no role at all: the project's summary lists
+# every combination, so a tracker or a role in the request names nothing there.
+PROJECT_WORKFLOW_UNSELECTED = %i[summary].freeze
 
 describe ProjectWorkflowsController, type: :controller do
   fixtures :projects, :roles, :trackers, :issue_statuses, :users, :members,
@@ -240,6 +245,8 @@ describe ProjectWorkflowsController, type: :controller do
     end
 
     PROJECT_WORKFLOW_ACTIONS.each do |verb, action, action_params|
+      next if PROJECT_WORKFLOW_UNSELECTED.include?(action)
+
       it "answers 404 for a role with no member and no scope here, from ##{action}" do
         call(verb, action, action_params, role_id: roles(:roles_004).id)
 
@@ -255,6 +262,19 @@ describe ProjectWorkflowsController, type: :controller do
         call(verb, action, action_params, tracker_id: foreign_tracker.id)
 
         expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    # ...and the action that reads neither answers for this project alone,
+    # whatever the request names.
+    PROJECT_WORKFLOW_UNSELECTED.each do |action|
+      it "ignores a foreign tracker and role on ##{action}, and answers for this project" do
+        project.trackers = project.trackers - [foreign_tracker]
+
+        get action, params: params_for({}, tracker_id: foreign_tracker.id, role_id: roles(:roles_004).id)
+
+        expect(response).to have_http_status(:ok)
+        expect(assigns(:project)).to eq(project)
       end
     end
   end

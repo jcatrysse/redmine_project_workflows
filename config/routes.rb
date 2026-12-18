@@ -29,6 +29,11 @@ get    'projects/:project_id/workflow/permissions',   to: 'project_workflows#per
 patch  'projects/:project_id/workflow/permissions',   to: 'project_workflows#update_permissions'
 get    'projects/:project_id/workflow/compare',       to: 'project_workflows#compare',
                                                       as: 'project_workflow_compare'
+# The per-tracker overview that used to be the settings tab itself. Since the tab
+# opens the edit screen, as core's Administration -> Workflow does (Jan,
+# 2026-12-18), the overview needs an address of its own to be linked to.
+get    'projects/:project_id/workflow/summary',       to: 'project_workflows#summary',
+                                                      as: 'project_workflow_summary'
 # The whole workflow as a drawing (WP9). Behind view_project_workflow_rules like every
 # other action on this controller; the role selection travels as role_id[] and is
 # intersected with the roles the project offers before anything reads it.

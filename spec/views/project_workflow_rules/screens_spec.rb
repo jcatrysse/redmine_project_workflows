@@ -550,7 +550,7 @@ describe ProjectWorkflowRulesController, type: :controller do
       heading = css_select('h2').first
       expect(heading.text.squish).to eq("#{I18n.t(:label_project_workflow_rules)} » #{project.name} » " \
                                         "#{I18n.t(:label_status_transitions)}")
-      expect(heading.css('a').first['href']).to eq('/project_workflow_rules')
+      expect(heading.css('a').first['href']).to eq('/project_workflow_rules/edit')
       expect(html_title).to start_with("#{I18n.t(:label_status_transitions)} - #{project.name} - " \
                                        "#{I18n.t(:label_project_workflow_rules)}")
     end

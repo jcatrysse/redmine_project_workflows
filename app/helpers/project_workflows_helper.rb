@@ -47,16 +47,14 @@ module ProjectWorkflowsHelper
     link_to(l(:label_project_workflow_diagnostics), project_workflow_diagnostics_path)
   end
 
-  # The settings tab's rows: one per (tracker, role) this project can decide for,
+  # The Summary page's rows: one per (tracker, role) this project can decide for,
   # with the state and the project's own rule count for each kind of rule.
   #
   # Built here rather than in a patched ProjectsController#settings, because the
   # plugin deliberately holds nothing inside that controller either -- see
   # Patches::ProjectsHelperPatch#apply! for what an alias chain does to a
-  # prepended method. Redmine renders every settings tab's partial on every visit
-  # to the page, so this runs whenever somebody who may see the tab opens
-  # project settings; it is InventoryQuery over a single project, which is a fixed
-  # number of collection queries whatever the number of trackers and roles, and
+  # prepended method. It drew the settings tab itself until 2026-12-18. It is
+  # InventoryQuery over a single project, which is a fixed number of collection queries whatever the number of trackers and roles, and
   # never one per row (G6) -- three for the two lists, and three or four for the
   # rows depending on whether the audit line names anybody.
   #
@@ -87,6 +85,14 @@ module ProjectWorkflowsHelper
       # them at once. The administration inventory is the paged screen.
       query.rows(offset: 0, limit: query.total)
     end
+  end
+
+  # The trackers and the roles the settings tab's selection form offers: the
+  # lists ProjectWorkflowsController accepts, so nothing chosen there can end
+  # in a 404. Three queries, whatever the number of trackers and roles.
+  def project_workflow_edit_options(project)
+    options = RedmineProjectWorkflows::Services::ProjectOptions
+    [options.trackers(project), options.visible_roles(project)]
   end
 
   # Whether this project may be offered a workflow of its own for this role, as

@@ -82,24 +82,28 @@ to expect on a large MySQL installation.
    project's workflow* and *Manage the project's workflow*. Skip this if only
    administrators will use the plugin.
 
-2. **Open a project's *Project-specific workflows* tab.** Project settings now has one. It lists
-   every tracker and role combination the project can decide for, and each starts
-   out following the generic workflow.
+2. **Open a project's *Project-specific workflows* tab.** Project settings now has one. Like
+   Redmine's own **Administration → Workflow** it opens on the edit screen: pick
+   a role and a tracker of the project and press **Edit**. Every combination
+   starts out following the generic workflow. **Summary**, top right, lists them
+   all with their state.
 
 3. **Give one of them its own workflow.** *Give own workflow (copy of the generic
    one)* copies the generic rules so you can edit from a working starting point.
    *Give own empty workflow* starts from nothing, which permits nothing — useful,
    but not where to begin.
 
-4. **Edit it.** Click the rule count to open the matrix. It is Redmine's own
-   grid, with a panel above it saying which workflow you are looking at.
+4. **Edit it.** The matrix is Redmine's own grid, with a panel above it saying
+   which workflow you are looking at; the role and tracker selection above it
+   switches to another combination.
 
 5. **Check what you changed.** *Compare with the generic workflow* lists the
    differences in both directions. *Workflow diagram* draws the result.
 
 To edit many projects at once, use **Administration → Project workflows**. That
-screen takes a selection of trackers, roles and projects, with the generic
-workflow as one more entry in the list.
+screen opens like Redmine's own *Workflow* screen and takes a selection of
+projects, roles and trackers, with the generic workflow as one more entry in the
+list.
 
 ## The one rule to learn first
 

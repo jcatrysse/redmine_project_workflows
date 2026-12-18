@@ -91,6 +91,109 @@ describe ProjectWorkflowRulesController, type: :controller do
   end
 end
 
+# Jan, 2026-12-18: the area opens on the edit screen, the way core's own
+# Administration -> Workflow does -- the selectors, the project first, and no
+# matrix until Edit -- with the summary as one of the contextual links. Red on
+# the code before, where the menu opened the summary and the edit screen was
+# headed by the generic workflow and the matrix before anything was chosen.
+describe ProjectWorkflowRulesController, type: :controller do
+  include ProjectWorkflowAdminAreaExamples
+
+  def selection_form
+    css_select('#content form[method=get]').first
+  end
+
+  def selected_option(name)
+    selection_form.css("select[name='#{name}'] option[selected]").map(&:text)
+  end
+
+  def heading
+    css_select('#content h2').first.text.squish
+  end
+
+  describe 'the edit screen as the way in' do
+    it 'is what the administration menu opens' do
+      get :edit
+
+      expect(css_select('#admin-menu a.selected').map { |a| a['href'] }).to eq(['/project_workflow_rules/edit'])
+    end
+
+    it 'opens with the selectors, the project first, and no matrix, headed by the area alone' do
+      get :edit
+
+      expect(response).to have_http_status(:ok)
+      expect(heading).to eq(I18n.t(:label_project_workflow_rules))
+      expect(selection_form.css('select').map { |select| select['name'] })
+        .to eq(%w[project_id[] role_id[] tracker_id[]])
+      expect(selection_form.css('input[type=submit]').map { |input| input['value'] }).to eq([I18n.t(:button_edit)])
+      expect(css_select('#workflow_form, table.transitions-always')).to be_empty
+    end
+
+    it 'starts on the generic workflow and on the first role and tracker, as core does' do
+      get :edit
+
+      expect(selected_option('project_id[]')).to eq([I18n.t(:label_project_workflows_global)])
+      expect(selected_option('role_id[]')).to eq([Role.sorted.find(&:consider_workflow?).name])
+      expect(selected_option('tracker_id[]')).to eq([Tracker.sorted.first.name])
+    end
+
+    it 'leads to the summary, the copy screen, the inventory, the diagnostics and core\'s screen' do
+      get :edit
+
+      expect(contextual_hrefs).to eq([area_path(:copy), area_path(:summary), area_path(:inventory),
+                                      area_path(:diagnostics), '/workflows/edit'])
+    end
+
+    it 'keeps the selection in the address once Edit is pressed' do
+      project = projects(:projects_001)
+
+      get :edit, params: { project_id: [project.id.to_s], role_id: ['1'], tracker_id: ['2'] }
+
+      expect(selected_option('project_id[]')).to eq([project.name])
+      expect(selected_option('role_id[]')).to eq([Role.find(1).name])
+      expect(selected_option('tracker_id[]')).to eq([Tracker.find(2).name])
+      expect(heading).to eq("#{I18n.t(:label_project_workflow_rules)} » #{project.name} » " \
+                            "#{I18n.t(:label_status_transitions)}")
+      expect(css_select('#content h2 a').first['href']).to eq('/project_workflow_rules/edit')
+      permissions_tab = css_select('div.tabs a').map { |a| a['href'] }.find { |href| href.include?('permissions') }
+      expect(Rack::Utils.parse_query(URI.parse(permissions_tab).query))
+        .to include('project_id[]' => project.id.to_s, 'role_id[]' => '1', 'tracker_id[]' => '2')
+    end
+
+    it 'is refused to a member who may manage project workflows, being Administration' do
+      roles(:roles_001).add_permission!(:view_project_workflow_rules, :manage_project_workflow_rules)
+      @request.session[:user_id] = 2
+
+      get :edit
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
+
+  describe 'the summary' do
+    it 'is headed as a page of the area, leading back to the edit screen' do
+      get :index
+
+      expect(heading).to eq("#{I18n.t(:label_project_workflow_rules)} » #{I18n.t(:field_summary)}")
+      expect(css_select('#content h2 a').map { |a| a['href'] }).to eq(['/project_workflow_rules/edit'])
+    end
+
+    it 'opens the edit screen with the selection of a count filled in' do
+      project = projects(:projects_001)
+      get :index, params: { project_id: [project.id.to_s] }
+      href = css_select('table.list td a').first['href']
+
+      get :edit, params: Rack::Utils.parse_nested_query(URI.parse(href).query)
+
+      expect(URI.parse(href).path).to eq('/project_workflow_rules/edit')
+      expect(selected_option('project_id[]')).to eq([project.name])
+      expect(selected_option('role_id[]')).to eq([Role.sorted.find(&:consider_workflow?).name])
+      expect(selected_option('tracker_id[]')).to eq([Tracker.sorted.first.name])
+      expect(css_select('#workflow_form, p.project-workflow-readonly')).to be_present
+    end
+  end
+end
+
 # UX-04: the entry sits directly after core's own *Workflow*, wherever the
 # plugin happens to load among its neighbours.
 describe 'the administration menu' do

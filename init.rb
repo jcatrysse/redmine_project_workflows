@@ -120,8 +120,11 @@ Redmine::Plugin.register :redmine_project_workflows do
   # Directly after core's *Workflow* (UX-04): on an installation with many
   # plugins the entry otherwise lands wherever its plugin loads, twenty lines
   # from the screen it belongs beside.
+  #
+  # It opens the edit screen, as core's *Workflow* entry does (Jan,
+  # 2026-12-18); the summary is one of the area's contextual links.
   menu :admin_menu, :project_workflow_rules,
-       { controller: 'project_workflow_rules', action: 'index' },
+       { controller: 'project_workflow_rules', action: 'edit' },
        after: :workflows,
        caption: :label_project_workflow_rules,
        icon: 'workflows',
@@ -130,11 +133,11 @@ Redmine::Plugin.register :redmine_project_workflows do
   project_module :issue_tracking do
     permission :view_project_workflow_rules,
                { projects: :settings,
-                 project_workflows: %i[transitions permissions compare graph] },
+                 project_workflows: %i[transitions permissions compare graph summary] },
                read: true
     permission :manage_project_workflow_rules,
                { projects: :settings,
-                 project_workflows: %i[transitions permissions compare graph update_transitions
+                 project_workflows: %i[transitions permissions compare graph summary update_transitions
                                        update_permissions enable inherit clear] },
                require: :member
   end

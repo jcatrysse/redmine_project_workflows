@@ -1,83 +1,31 @@
 <%#
-  Project settings -> Workflow: the overview of every tracker and role this
-  project has a say in -- the trackers it has enabled times the roles somebody
-  holds in it, plus any role that already has a scope here however it got one
-  (finding F05).
+  Project settings -> Project-specific workflows: the start of the edit screen,
+  as core's Administration -> Workflow starts (Jan, 2026-12-18). A role and a
+  tracker of this project, and Edit; the matrix, the state of the selection and
+  the actions to take it over or give it back are on the screen Edit opens,
+  which carries the same selection form so another pair is one choice away.
 
-  Since UX-13/UX-14 (walk of 2026-12-16) it is an overview and nothing else, the
-  way Settings -> Members is: grouped by tracker, one line per role, the role's
-  name as the link into its matrix, each kind of rule's state in words with the
-  project's own rule count as text, the last change, and the diagram and the
-  comparison as icons at the end of the line. It used to render every action in
-  every cell -- thirty copies of the same pair of long links on a project with
-  three trackers and five roles, and a 0 as the only way into a workflow that
-  follows the generic one. Taking a workflow over, emptying it and giving it
-  back are in the matrix's own head (_matrix_header), one click away, where the
-  state they change is shown.
+  Nothing is drawn until Edit, as on core's screen, and the selects start on
+  the first role and the first tracker the way core's do. The roles are the
+  ones the matrix accepts: those with members here, plus any role that already
+  has a scope here (finding F05).
 
-  The rows come from project_workflow_settings_rows, a fixed number of
-  collection queries for the whole tab and never one per row (G6). It is a
-  helper rather than an instance variable set in ProjectsController on purpose:
-  the plugin holds nothing inside that controller -- see
-  RedmineProjectWorkflows::Patches::ProjectsHelperPatch#apply!.
+  The overview of every tracker and role that this tab used to be is its
+  *Summary* link, top right, the way core places Summary.
 
-  The tab is only in the list for somebody allowed to open it, and every link
-  here leads to a screen that checks again (INV-7).
+  The tab is only in the list for somebody allowed to open it, and the screen
+  Edit opens checks again (INV-7).
 %>
 <%= project_workflow_compatibility_banner %>
-<% rows = project_workflow_settings_rows(@project) %>
-<% rule_types = ProjectWorkflowScope::RULE_TYPES %>
-<% if rows.empty? %>
+<% trackers, roles = project_workflow_edit_options(@project) %>
+<% if trackers.empty? || roles.empty? %>
   <p class="nodata"><%= l(:text_project_workflow_tab_nothing_to_configure) %></p>
 <% else %>
-  <p><%= l(:text_project_workflow_tab_description) %></p>
-  <div class="autoscroll">
-  <table class="list project-workflow-settings">
-    <thead>
-      <tr>
-        <th><%= l(:label_role) %></th>
-        <% rule_types.each do |rule_type| %>
-          <th><%= project_workflow_rule_type_label(rule_type) %></th>
-        <% end %>
-        <th><%= l(:label_project_workflow_last_change) %></th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% rows.group_by(&:tracker).each do |tracker, tracker_rows| %>
-      <tr class="group open">
-        <td colspan="<%= rule_types.size + 3 %>">
-          <%= project_workflows_row_group_expander %>
-          <span class="name"><%= tracker.name %></span>
-          <span class="badge badge-count count"><%= tracker_rows.size %></span>
-        </td>
-      </tr>
-      <% tracker_rows.each do |row| %>
-      <tr class="project-workflow-row">
-        <td class="name">
-          <%= link_to row.role.name,
-                      project_workflow_matrix_path(@project, row.tracker, row.role, ProjectWorkflowScope::TRANSITIONS),
-                      title: l(:label_project_workflow_open_matrix) %>
-        </td>
-        <% rule_types.each do |rule_type| %>
-          <% cell = row.cells[rule_type] %>
-          <td class="project-workflow-<%= rule_type %>">
-            <%= project_workflow_state_link(cell, row, rule_type) %>
-          </td>
-        <% end %>
-        <td class="project-workflow-last-change">
-          <%= project_workflow_audit_tag(project_workflow_last_changed_cell(row)) %>
-        </td>
-        <td class="buttons">
-          <%= project_workflow_graph_link(@project, row.tracker, row.role, icon: true) %>
-          <%= project_workflow_compare_link(@project, row.tracker, row.role, ProjectWorkflowScope::TRANSITIONS,
-                                            row.cells[ProjectWorkflowScope::TRANSITIONS].state, icon: true) %>
-        </td>
-      </tr>
-      <% end %>
-      <% end %>
-    </tbody>
-  </table>
+  <div class="contextual">
+    <%= project_workflows_icon_link('summary', l(:field_summary), project_workflow_summary_path(@project)) %>
   </div>
-  <p class="project-workflow-scope-help"><em><%= l(:text_project_workflow_scope_help) %></em></p>
+  <p><%= l(:text_workflow_edit) %>:</p>
+  <%= render partial: 'project_workflows/selection_form',
+             locals: { url: project_workflow_transitions_path(@project), trackers: trackers, roles: roles,
+                       tracker: nil, role: nil, used_statuses_only: true } %>
 <% end %>

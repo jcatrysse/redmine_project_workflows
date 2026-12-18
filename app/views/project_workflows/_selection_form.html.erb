@@ -1,0 +1,38 @@
+<%#
+  Which role and which tracker of this project the matrix is about: core's own
+  selection form, one of each, since a project matrix is one workflow and every
+  cell a plain yes or no. On the settings tab it opens the transitions matrix;
+  on a matrix it opens the same matrix for the new choice, so the tab you are on
+  stays the tab you are on.
+
+  Locals: url, the lists (trackers, roles) the controller accepts, the current
+  tracker and role (nil before a choice, which selects the first of each as
+  core does), and used_statuses_only.
+%>
+<%= form_tag(url, method: :get, class: 'project-workflow-selection') do %>
+  <p>
+    <label>
+      <%= l(:label_role) %>:
+      <%= select_tag 'role_id',
+                     options_from_collection_for_select(roles, :id, :name, (role || roles.first).id),
+                     id: 'project_workflow_role_id' %>
+    </label>
+
+    <label>
+      <%= l(:label_tracker) %>:
+      <%= select_tag 'tracker_id',
+                     options_from_collection_for_select(trackers, :id, :name, (tracker || trackers.first).id),
+                     id: 'project_workflow_tracker_id' %>
+    </label>
+
+    <%= submit_tag l(:button_edit), name: nil %>
+
+    <%# The hidden field has to precede the checkbox: unchecked, it is the only
+        value submitted, and Rack keeps the last one when both are sent. %>
+    <%= hidden_field_tag 'used_statuses_only', '0', id: nil %>
+    <label>
+      <%= check_box_tag 'used_statuses_only', '1', used_statuses_only %>
+      <%= l(:label_display_used_statuses_only) %>
+    </label>
+  </p>
+<% end %>

@@ -241,14 +241,18 @@ As built:
 | `projects/:project_id/workflow/transitions` | the transitions matrix | either |
 | `projects/:project_id/workflow/permissions` | the field permissions matrix | either |
 | `projects/:project_id/workflow/compare` | this project's workflow against the generic one | either |
+| `projects/:project_id/workflow/summary` | every tracker and role of the project with its state (the settings tab's *Summary*) | either |
 | `PATCH` on either matrix | save that matrix | manage |
 | `projects/:project_id/workflow/scope` | enable (`POST`) / return to inheritance (`DELETE`) | manage |
 | `projects/:project_id/workflow/scope/clear` | empty the matrix | manage |
 
 The project matrix edits **one tracker and one role at a time**. The
 administration screens edit a selection at once and need a third "no change"
-state in every cell for it; the settings tab is the list here, and each line
-opens its own matrix, so every cell is a plain yes or no. The tracker and the
+state in every cell for it; here the edit screen picks one role and one tracker
+of the project, so every cell is a plain yes or no. The settings tab opens that
+edit screen as core's Administration → Workflow opens its own (Jan,
+2026-12-18): the selection, and no matrix until **Edit**; the per-tracker list
+it used to be is its *Summary*, `projects/:project_id/workflow/summary`. The tracker and the
 role are matched against the two lists above rather than queried, because Rails
 resolves `where(id: ['1e5'])` to record 1 and the shape of an id is therefore
 not something to rely on.
@@ -679,7 +683,9 @@ the repeats inside a project but not across projects. Recorded as finding G02.
 
 `ProjectWorkflowRulesController`, under `/project_workflow_rules`, with four
 screens: the summary, the two matrices and the copy form. Reached from an
-`admin_menu` entry, so no Deface anchor is involved in getting there.
+`admin_menu` entry, so no Deface anchor is involved in getting there. The entry
+opens the transitions matrix with nothing selected, as core's *Workflow* entry
+opens `workflows/edit` (Jan, 2026-12-18); the summary is a contextual link.
 
 Everything about *projects* belongs here. Redmine's own Administration →
 Workflow screens go on doing exactly what Redmine does, for the generic
@@ -762,7 +768,7 @@ reaches the rendered page (**INV-9**), with an assertion that only that override
 can satisfy. That rule was learned from the pair that is now gone — the selector
 and the hidden field both rendered `project_id[]`, so a shared assertion would
 have let either of them stop matching unnoticed — and the cross-link nearly
-repeated it in another form: an unscoped `include('href="/project_workflow_rules"')`
+repeated it in another form: an unscoped `include('href="/project_workflow_rules/edit"')`
 is true of every administration page whatever the override does, because WP12's
 `admin_menu` entry renders that href into the `admin` layout. The assertion is
 scoped to `div.contextual`, the element the override writes into.

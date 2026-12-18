@@ -48,18 +48,25 @@ counts per project.
 
 ## Project settings → Project-specific workflows
 
-Anyone with one of the plugin's two permissions gets this tab. It is an
-overview, grouped by tracker the project has enabled, with one line per role
-somebody holds in it.
+Anyone with one of the plugin's two permissions gets this tab. It opens the way
+Redmine's own **Administration → Workflow** does: a **Role** and a **Tracker** of
+this project, **Edit**, and *Only display statuses that are used by this
+tracker*. The roles are those somebody holds in the project. **Edit** opens the
+matrix for that role and tracker; the same selection sits above the matrix, so
+another combination is one choice away, and the address keeps the selection for
+reload, back and bookmarks.
 
 ![The Project-specific workflows tab in project settings](images/project-workflow-tab.png)
 
-Each line shows, for status transitions and for field permissions, the state in
-words and, for a workflow of the project's own, how many rules it holds; then
-who changed it last, and at the end the diagram and the comparison as icons.
-Click the role, or a state, to open that matrix. Taking a workflow over,
-emptying it and giving it back are done at the top of the matrix itself, where
-its state is shown.
+Above the matrix is the state of the combination, own workflow or following the
+generic one, with the actions to take it over, empty it and give it back.
+
+**Summary**, top right on the tab and on the matrix, is the overview: grouped by
+tracker the project has enabled, one line per role. Each line shows, for status
+transitions and for field permissions, the state in words and, for a workflow of
+the project's own, how many rules it holds; then who changed it last, and at the
+end the diagram and the comparison as icons. Click the role, or a state, to open
+that matrix with the selection filled in.
 
 Three things to know:
 
@@ -69,8 +76,9 @@ Three things to know:
   generic workflow, so you can see what you would be copying.
 - **The built-in roles are not offered here.** *Non member* and *Anonymous* have
   no members in any project. An administrator can still give a project its own
-  workflow for them from the administration area; if one has, the row does
-  appear, so the project can see it and hand it back.
+  workflow for them from the administration area; if one has, the role does
+  appear, in the selection and in the summary, so the project can see it and
+  hand it back.
 
 ### The two permissions
 
@@ -78,7 +86,7 @@ Under *Issue tracking* in **Administration → Roles**:
 
 | Permission | What it allows |
 |---|---|
-| **View the project's workflow** | Read the tab, the matrices, the comparison and the diagram. |
+| **View the project's workflow** | Read the tab, its summary, the matrices, the comparison and the diagram. |
 | **Manage the project's workflow** | Take a workflow over, edit it, empty it, and return it to the generic one — for that project only. |
 
 Editing a project's own matrix looks like Redmine's own workflow grid, with a
@@ -92,9 +100,15 @@ This is the plugin's own screen. Redmine's **Administration → Workflow** is
 unchanged and still edits the workflow every project shares; it carries a link
 across to this one.
 
-It has four screens: **Summary**, the transitions and field permissions
-matrices, and **Copy**. Next to them are links to the **Workflow inventory** and
-to **Diagnostics**.
+It opens on the edit screen, as Redmine's own *Workflow* does: **Project**,
+**Role** and **Tracker**, **Edit**, then the matrix, with the tabs *Status
+transitions* and *Fields permissions*. Nothing is drawn until you press
+**Edit**; the selection starts on the generic workflow and on the first role and
+tracker, as Redmine's does, and is kept in the address.
+
+Top right are **Copy**, **Summary** (the tracker × role count grid, per project
+selection; a count opens the matrix with that selection), the **Workflow
+inventory**, **Diagnostics**, and a link to Redmine's own workflow screen.
 
 The inventory answers the question the summary grid cannot — which projects have
 taken a workflow over:
@@ -160,7 +174,7 @@ and restores the value each cell held before that action.
 
 ## Comparing with the generic workflow
 
-From the *Project-specific workflows* tab, from either project matrix, and from the inventory,
+From the tab's *Summary*, from either project matrix, and from the inventory,
 **Compare with the generic workflow** lists exactly which rules differ for one
 tracker, one role and one kind of rule.
 
@@ -181,7 +195,7 @@ changed, so re-saving a matrix does not look like a fresh decision.
 
 ## The workflow diagram
 
-**Workflow diagram**, from the *Project-specific workflows* tab, the top of both matrices and the
+**Workflow diagram**, from the tab's *Summary*, the top of both matrices and the
 issue-form panel, draws a project's status transitions for one tracker.
 
 ![The workflow diagram](images/workflow-diagram.png)

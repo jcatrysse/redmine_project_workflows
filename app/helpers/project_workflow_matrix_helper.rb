@@ -225,8 +225,13 @@ module ProjectWorkflowMatrixHelper
   # the area, the workflow the selection names when it names one, and the
   # matrix -- `Project workflows » Beta » Status transitions`. A selection of
   # several workflows is described by the selector right below.
+  #
+  # Before a role and a tracker are chosen the screen is the area's start, and
+  # its heading is the area alone, as core's own Workflow screen is headed.
   def project_workflow_matrix_title(matrix_label)
-    crumbs = [[l(:label_project_workflow_rules), project_workflow_rules_path]]
+    return title(l(:label_project_workflow_rules)) unless @trackers && @roles
+
+    crumbs = [[l(:label_project_workflow_rules), edit_project_workflow_rules_path]]
     name = project_workflow_selection_name
     crumbs << name if name
     title(*crumbs, matrix_label)
