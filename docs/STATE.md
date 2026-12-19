@@ -5,63 +5,49 @@
 > on are carried over from the previous state (`claude/dev`, 2026-08-29) because
 > they are still true; the one trap that UX-07 made false is marked so.
 
-## Current position (2026-12-19, branch `feature/compare-matrix`)
+## Current position (2026-12-19, branch `fix/admin-graph-roles`)
 
-- **The comparison is the edit screen's matrix with colours** (Jan,
-  2026-12-18, "matrix met kleuren"). Built on `feature/compare-matrix` from
-  `redmine70-migration` 3c3ac21.
-  - `projects/:id/workflow/compare` draws both tabs read-only, laid out as the
-    edit screen: green (core's `diff_in`) only in this project, red and struck
-    (`diff_out`) only in the generic workflow, grey in both, empty in neither;
-    a legend above; in the field grid the project's value with the generic value
-    struck through beside it where they differ. The old list is kept, folded, as
-    *Differences as a list*; the *inherits* and *identical* messages are
-    unchanged. Statuses: the tracker's own plus any a difference names.
-  - `WorkflowComparison::Result` carries `project_side` / `generic_side`; the
-    view helpers are `compare_state`, `compare_class`, `compare_mark`,
-    `compare_permission*` in `ProjectWorkflowsHelper`.
-- **Administration → Project workflows: option A** (Jan, after the stacked
-  variant was measured, 30 diagrams 1.9 s / 690 queries / 2.1 MB plus
-  ELK layout per diagram in the browser). With exactly one project or Generic
-  selected (one tracker), *Workflow diagram* is offered, and *Compare with the
-  generic workflow* for a project with its own workflow. Generic has its own
-  diagram: `GET /project_workflow_rules/graph`, admin only (`require_admin`),
-  drawn by `WorkflowGraphQuery(generic: true)` through the shared partial
-  `project_workflows/_graph_body`. Decision and numbers in `docs/DECISIONS.md`.
-- **One new route** (`project_workflow_rules/graph`): the generic workflow has
-  no project to authorize a project route against. No new permission, setting,
-  migration or gem. Three locale keys (`label_project_workflow_compare_both`,
-  `_neither`, `_list`) in all eight files.
-- **Pushed to `feature/compare-matrix` only.** The coordinator moves the work
-  onward. No pull request.
+- **The administration links into a project name only what the project uses.**
+  Built on `fix/admin-graph-roles` from 8521f1d (now on `redmine70-migration`),
+  after Jan's 404: *Administration → Project workflows*, one project, Role =
+  *all*, one tracker; the *Workflow diagram* link named roles the project has no
+  member for, and the project's diagram answers 404 for those (F05, kept).
+  - `ProjectWorkflowMatrixHelper#project_workflow_admin_project_target`
+    intersects the selection with `ProjectOptions.trackers` and
+    `.visible_roles` of the one project; the Diagram link names that
+    intersection, Compare needs one role, a scope, and `allowed_to?` on the
+    project (an archived project's Compare answered 403).
+  - A line under the selection (`project_workflow_admin_link_note`) names the
+    roles left out, or says why there is no link (no role used there, tracker
+    not enabled). Three keys in all eight locales.
+  - The two links sit in a second `div.contextual`: in one row with the area's
+    five, the row ran off the page at 1024 px.
+- **The previous branch, `feature/compare-matrix` (8521f1d)**: the comparison
+  as a coloured matrix and option A for the admin links; its report is
+  `docs/audit/compare-matrix-2026-12-18.md`.
+- **No new route, permission, setting, migration or gem.**
+- **Pushed to `fix/admin-graph-roles` only.** No pull request.
 
 ## What this session produced
 
-- The code commit (*Compare as a coloured matrix; Diagram and Compare in the
-  admin area*): comparison sides, `load_comparison_matrix`, the partials
-  `_compare_transitions`, `_compare_permissions`, `_compare_list`,
-  `_compare_legend`, the generic graph mode and action, `_graph_body`
-  extracted from `graph.html.erb`, the admin links in `_action_menu`; specs
-  for the matrix (6), the generic graph query (3) and the admin links (12).
-- The docs commit: README, `docs/usage.md`, `docs/design.md`, CHANGELOG,
-  DECISIONS, `docs/images/compare.png` regenerated, the walk
-  `test/walkthrough/09_compare_matrix.mjs`, and the evidence in
-  `docs/audit/compare-matrix-2026-12-18/` with its report
-  `docs/audit/compare-matrix-2026-12-18.md`.
+- On `feature/compare-matrix`: aac4fb2 (code) and 8521f1d (docs, evidence).
+- On `fix/admin-graph-roles`: the fix above; `spec/integration/admin_workflow_links_spec.rb`,
+  the plugin's first request spec, which renders the admin matrix and follows
+  each link it offers; the seed role *WT reviewer*; walk 09 steps A10-A13 and
+  an HTTP status on every link the admin steps follow; the report
+  `docs/audit/admin-graph-roles-2026-12-19.md` with its evidence.
 
 ## Evidence
 
-See the report. In short: RSpec on PostgreSQL 16 and MySQL 8, base 1459/0/2
-pending, head 1480/0/2 on both; 16 of the 21 new examples fail on 3c3ac21
-(the other 5 are guards that hold on both); RuboCop 0 offences on base and
-head; `check-plugin-pr.sh` PASS; the plugin's CI migration steps (up, `VERSION=0`,
-up) exit 0; walk 09 standalone and combined in Chromium and Firefox at 1366
-and 1024, before shots on 3c3ac21.
+See the two reports. Fix branch: RSpec 1488/0/2 pending on PostgreSQL 16 and
+MySQL 8 (1480/0/2 on 8521f1d); 6 of the 8 new examples fail on 8521f1d;
+RuboCop 0/0; `check-plugin-pr.sh` PASS; walk 09 in both installations,
+Chromium and Firefox at 1366 and 1024.
 
 ## Exact next step
 
-Jan reads `docs/audit/compare-matrix-2026-12-18.md`; the coordinator moves
-`feature/compare-matrix` onward after his OK.
+Jan reads `docs/audit/admin-graph-roles-2026-12-19.md`; the coordinator moves
+`fix/admin-graph-roles` onward after his OK.
 
 ## Open choices
 
@@ -70,6 +56,13 @@ And, carried: removing the *alpha* warning (A3, Jan's).
 
 ## Traps met this session
 
+- **A link between the two areas has to be followed, not only rendered.** The
+  admin screen selects from the whole installation; the project screens accept
+  only what the project offers. The request spec follows every link; the walk
+  records the HTTP status of each one it clicks.
+- **Core's `.contextual` does not wrap.** Past about six links it runs off the
+  left of the page at 1024 px and Playwright reports "element is outside of
+  the viewport"; split the links over two `div.contextual` floats.
 - **Walk 09 changes the generic workflow.** P0 sets *Due date* Required in the
   first status of Generic × Developer × Bug through the UI and P9 removes it;
   a run stopped between the two leaves that rule behind. Reseed before a rerun.

@@ -119,6 +119,13 @@ generic workflow** follows it. A selection of several workflows, trackers, or th
 generic workflow beside a project offers neither: drawing them one under the
 other was measured too slow to be useful (`docs/DECISIONS.md`, 2026-12-18).
 
+A project's own screens know only its trackers and the roles it uses (a member
+holds the role, or the project has its own workflow for it), so the links name
+only those. Select *all* roles and the diagram is drawn for the roles the
+project uses, and a line under the selection names the ones it leaves out. If
+none of the selected roles is used there, or the tracker is not enabled in that
+project, there is no link and that line says why.
+
 The inventory answers the question the summary grid cannot — which projects have
 taken a workflow over:
 

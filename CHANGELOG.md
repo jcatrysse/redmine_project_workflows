@@ -26,7 +26,12 @@ The workflow as a drawing.
 - **Administration → Project workflows offers *Workflow diagram* and *Compare
   with the generic workflow*** when one tracker and one workflow are selected,
   as a project's own matrix does, and the generic workflow has a diagram of its
-  own there.
+  own there. The links name only what the project uses: with *all* roles
+  selected the diagram is drawn for the project's roles and a line under the
+  selection names the ones left out; a tracker the project has not enabled, or
+  a selection of roles none of which it uses, gets no link and that line says
+  why. (Before, such a link opened a "page not found".) At a narrow width the
+  two links drop under the area's other links instead of running off the page.
 - **The workflow diagram is laid out by ELK, in the browser** (`elkjs` 0.12.2,
   shipped with the plugin, GPL-3.0-or-later; loaded on the diagram page only,
   never from a CDN). Every arrow has its own place on a box, a two-way move is one
