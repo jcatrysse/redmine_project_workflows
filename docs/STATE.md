@@ -39,8 +39,8 @@
 
 ## Evidence
 
-See the two reports. Fix branch: RSpec 1488/0/2 pending on PostgreSQL 16 and
-MySQL 8 (1480/0/2 on 8521f1d); 6 of the 8 new examples fail on 8521f1d;
+See the two reports. Fix branch: RSpec 1489/0/2 pending on PostgreSQL 16 and
+MySQL 8 (1480/0/2 on 8521f1d); 6 of the 9 new examples fail on 8521f1d;
 RuboCop 0/0; `check-plugin-pr.sh` PASS; walk 09 in both installations,
 Chromium and Firefox at 1366 and 1024.
 
@@ -60,6 +60,10 @@ And, carried: removing the *alpha* warning (A3, Jan's).
   admin screen selects from the whole installation; the project screens accept
   only what the project offers. The request spec follows every link; the walk
   records the HTTP status of each one it clicks.
+- **Walk 09 is long now** (about 6 minutes a run): A14 and C3b follow every
+  link in every selection variant. The seed's irregular data (a locked user,
+  a closed project, Anonymous with `add_issues`) is on the development
+  databases only.
 - **Core's `.contextual` does not wrap.** Past about six links it runs off the
   left of the page at 1024 px and Playwright reports "element is outside of
   the viewport"; split the links over two `div.contextual` floats.

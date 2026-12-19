@@ -57,8 +57,8 @@ answer 404.
 
 ## Results
 
-Walk 09 grew from 24 to 30 steps: A5b and A10-A13 are new, and A2, A4, A5,
-A5b, A10b and A13 record the HTTP status of the page the click opened.
+Walk 09 grew from 24 to 32 steps: A5b, A10-A14 and C3b are new, and A2, A4,
+A5, A5b, A10b and A13 record the HTTP status of the page the click opened.
 
 | Scenario | 8521f1d (combined, Chromium 1366) | After |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ A5b, A10b and A13 record the HTTP status of the page the click opened.
 | A12 | *Workflow diagram* offered (a 404 behind it) | no link; note: *WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it.* |
 | A13 | 200 | 200 |
 
-After: standalone and combined, Chromium and Firefox, 1366 and 1024 (8 runs, 30
+After: standalone and combined, Chromium and Firefox, 1366 and 1024 (8 runs, 32
 steps each): every followed link 200, no horizontal scroll, no problems besides
 the confirmation C5 asks for and the 403s C8 and A8 ask for.
 
@@ -94,6 +94,38 @@ the confirmation C5 asks for and the 403s C8 and A8 ask for.
   it lists them all, as a sentence, rather than truncating.
 - The tracker sentence is shown even where no link would have been offered for
   another reason (an archived project); it is still true.
+
+## Irregular data, every link followed (rule of 2026-12-19)
+
+Added the same day, after the plugin-sessions rules changed: seed the irregular
+data a real installation has, and follow every link and button the walk shows
+in every variant of the selection that produces it.
+
+Seed, beside *WT reviewer* and *WT Hub*: *WT auditor*, held in Beta only by the
+locked user `wt-locked`; Anonymous with `add_issues`, so Non member and
+Anonymous are both selectable; Zeta, a closed project with its own Bug x
+Developer transitions (reached through *Jump to a project*, as the default
+project list leaves closed projects out). Archived projects are not in the
+administration selector, so the request spec covers them instead.
+
+| Step | What is followed | Per run |
+| --- | --- | --- |
+| A14 | Generic, Beta, Zeta x all, Developer, Non member, Anonymous, WT reviewer, WT auditor x Bug, WT Hub x both tabs: every Diagram and Compare link on the administration matrix | 72 selections, 37 links |
+| C3b | wt-manager, Beta and Zeta: every role x tracker the project tab offers, both matrices: every contextual link (Summary, Workflow diagram, Compare) | 112 links |
+
+A link fails on a status of 400 or more, Redmine's error page (403, 404, 500) or
+a flash error. Result: none failed, in any of the eight runs. In Beta, Role =
+*all* now leaves out WT reviewer, Non member and Anonymous; WT auditor is kept,
+because a locked member still holds it (see *Open* below). The request spec
+gained the built-in roles and a closed project (9 examples, 6 red on 8521f1d).
+
+## Open, for Jan
+
+- **A role held only by locked users counts as used by the project.**
+  `ProjectOptions.roles` counts every membership, whatever the user's status,
+  so WT auditor is offered in Beta: the link and the project screens agree, so
+  nothing breaks. Whether a locked member should still make a role "used" is a
+  product question (the project tab has always counted it).
 
 ## Evidence
 

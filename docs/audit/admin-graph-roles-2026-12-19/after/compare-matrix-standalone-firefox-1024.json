@@ -97,6 +97,377 @@
       }
     },
     {
+      "id": "C3b-project-links",
+      "user": "wt-manager",
+      "did": "wt-manager: Beta and Zeta (closed) > Settings > Project-specific workflows; every role x tracker, both matrices; every contextual link followed",
+      "expected": "No link opens an error page",
+      "url": "/projects/wt-zeta/settings/project_workflows",
+      "title": "Settings - Zeta - Redmine",
+      "h2": "Settings",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "followed": 112,
+      "failed": [],
+      "projectVariants": [
+        {
+          "project": "Beta",
+          "role": "Manager",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Manager",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Manager",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 3,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 3,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 3,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Reporter",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Reporter",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "Reporter",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT workflow manager",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT workflow manager",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT workflow manager",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT workflow viewer",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT workflow viewer",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT workflow viewer",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "Manager",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "Manager",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "Manager",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 3,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "WT workflow manager",
+          "tracker": "Bug",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "WT workflow manager",
+          "tracker": "Feature",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        },
+        {
+          "project": "Zeta",
+          "role": "WT workflow manager",
+          "tracker": "Support",
+          "transitions": {
+            "followed": 2,
+            "errors": []
+          },
+          "permissions": {
+            "followed": 2,
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
       "id": "C4-alpha-inherits",
       "user": "wt-manager",
       "did": "Alpha, Developer, Bug, Edit",
@@ -487,14 +858,14 @@
         "Redmine's own workflow",
         "Workflow diagram"
       ],
-      "note": "The workflow diagram of Beta leaves out WT reviewer and Non member: no member of the project holds them and the project has no workflow of its own for them."
+      "note": "The workflow diagram of Beta leaves out WT reviewer, Non member, and Anonymous: no member of the project holds them and the project has no workflow of its own for them."
     },
     {
       "id": "A10b-all-roles-diagram",
       "user": "admin",
       "did": "Workflow diagram",
       "expected": "Beta's diagram for the roles Beta offers, HTTP 200",
-      "url": "/projects/wt-beta/workflow/graph?role_id%5B%5D=3&role_id%5B%5D=4&role_id%5B%5D=5&role_id%5B%5D=6&role_id%5B%5D=7&tracker_id=1",
+      "url": "/projects/wt-beta/workflow/graph?role_id%5B%5D=3&role_id%5B%5D=4&role_id%5B%5D=5&role_id%5B%5D=6&role_id%5B%5D=7&role_id%5B%5D=9&tracker_id=1",
       "title": "Workflow diagram - Bug - Project-specific workflows - Settings - Beta - Redmine",
       "h2": "Settings » Project-specific workflows » Bug » Workflow diagram",
       "mainMenuCurrent": "Settings",
@@ -510,7 +881,8 @@
         "Developer",
         "Reporter",
         "WT workflow manager",
-        "WT workflow viewer"
+        "WT workflow viewer",
+        "WT auditor"
       ]
     },
     {
@@ -566,7 +938,7 @@
       "user": "admin",
       "did": "Generic, Role all, Bug, Edit, Workflow diagram",
       "expected": "The generic diagram, HTTP 200",
-      "url": "/project_workflow_rules/graph?role_id%5B%5D=3&role_id%5B%5D=4&role_id%5B%5D=5&role_id%5B%5D=6&role_id%5B%5D=7&role_id%5B%5D=8&role_id%5B%5D=1&tracker_id%5B%5D=1",
+      "url": "/project_workflow_rules/graph?role_id%5B%5D=3&role_id%5B%5D=4&role_id%5B%5D=5&role_id%5B%5D=6&role_id%5B%5D=7&role_id%5B%5D=8&role_id%5B%5D=9&role_id%5B%5D=1&role_id%5B%5D=2&tracker_id%5B%5D=1",
       "title": "Workflow diagram - Generic - Project workflows - Redmine",
       "h2": "Project workflows » Generic » Workflow diagram",
       "mainMenuCurrent": null,
@@ -577,6 +949,675 @@
       "problems": [],
       "screenshot": null,
       "status": 200
+    },
+    {
+      "id": "A14-every-variant",
+      "user": "admin",
+      "did": "Generic, Beta, Zeta (closed) x all, Developer, Non member, Anonymous, WT reviewer, WT auditor (locked user only) x Bug, WT Hub x both tabs; every Diagram and Compare link followed",
+      "expected": "No link opens an error page",
+      "url": "/project_workflow_rules/permissions?project_id%5B%5D=129&role_id%5B%5D=9&tracker_id%5B%5D=4",
+      "title": "Fields permissions - Zeta - Project workflows - Redmine",
+      "h2": "Project workflows » Zeta » Fields permissions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Fields permissions",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null,
+      "followed": 37,
+      "failed": [],
+      "absentRoles": [],
+      "variants": [
+        {
+          "project": "Generic",
+          "role": "all",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "all",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "all",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "all",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Developer",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Developer",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Developer",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Developer",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Non member",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Non member",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Non member",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Non member",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Anonymous",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Anonymous",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Anonymous",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "Anonymous",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT reviewer",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT reviewer",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT reviewer",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT reviewer",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT auditor",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Generic",
+          "role": "WT auditor",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Beta",
+          "role": "all",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": "The workflow diagram of Beta leaves out WT reviewer, Non member, and Anonymous: no member of the project holds them and the project has no workflow of its own for them."
+        },
+        {
+          "project": "Beta",
+          "role": "all",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": "The workflow diagram of Beta leaves out WT reviewer, Non member, and Anonymous: no member of the project holds them and the project has no workflow of its own for them."
+        },
+        {
+          "project": "Beta",
+          "role": "all",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "all",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 2,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 2,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "Developer",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "Non member",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Beta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Beta",
+          "role": "Non member",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Beta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Beta",
+          "role": "Non member",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "Non member",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "Anonymous",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Beta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Beta",
+          "role": "Anonymous",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Beta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Beta",
+          "role": "Anonymous",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "Anonymous",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "WT reviewer",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Beta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Beta",
+          "role": "WT reviewer",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Beta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Beta",
+          "role": "WT reviewer",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "WT reviewer",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Beta",
+          "role": "WT auditor",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Beta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "all",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 1,
+          "errors": [],
+          "note": "The workflow diagram of Zeta leaves out Reporter, WT workflow viewer, WT reviewer, WT auditor, Non member, and Anonymous: no member of the project holds them and the project has no workflow of its own for them."
+        },
+        {
+          "project": "Zeta",
+          "role": "all",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": "The workflow diagram of Zeta leaves out Reporter, WT workflow viewer, WT reviewer, WT auditor, Non member, and Anonymous: no member of the project holds them and the project has no workflow of its own for them."
+        },
+        {
+          "project": "Zeta",
+          "role": "all",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "all",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 2,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 1,
+          "errors": [],
+          "note": null
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "Developer",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "Non member",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "Non member",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "Non member",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "Non member",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "Anonymous",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "Anonymous",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "Anonymous",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "Anonymous",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT reviewer",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT reviewer",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT reviewer",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT reviewer",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT auditor",
+          "tracker": "Bug",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "None of the selected roles is held by a member of Zeta or has a workflow of its own there, so there is no workflow diagram."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT auditor",
+          "tracker": "WT Hub",
+          "tab": "Status transitions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        },
+        {
+          "project": "Zeta",
+          "role": "WT auditor",
+          "tracker": "WT Hub",
+          "tab": "Fields permissions",
+          "followed": 0,
+          "errors": [],
+          "note": "WT Hub is not enabled in Zeta, so there is no workflow diagram or comparison for it."
+        }
+      ]
     },
     {
       "id": "A6-inherits",
