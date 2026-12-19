@@ -71,6 +71,14 @@ wf_viewer = wt_role('WT workflow viewer', reporter, %i[view_project_workflow_rul
 # project, so Role = all on the administration screen names a role the project
 # does not offer -- the selection that linked a 404 on 2026-12-19.
 wt_role('WT reviewer', developer, [])
+# And the irregular data a real installation has (plugin-sessions rule of
+# 2026-12-19): a role held in Beta only by a locked user, and the built-in roles
+# selectable on the administration screen. Anonymous gets add_issues so that it
+# takes part in a workflow, as on installations that let visitors report; the
+# walkthrough projects are private, so nothing becomes visible by it.
+wf_auditor = wt_role('WT auditor', developer, [])
+anonymous_role = Role.anonymous
+anonymous_role.add_permission!(:add_issues) unless anonymous_role.permissions.include?(:add_issues)
 # On the combined installation redmine_view_issue_description puts opening an
 # issue behind a permission of its own; grant it where it exists, as production
 # roles have it.
@@ -88,7 +96,8 @@ users = {
   dual: wt_user('wt-dual', 'Duo', password),
   reporter: wt_user('wt-reporter', 'Rita', password),
   outsider: wt_user('wt-outsider', 'Otto', password),
-  beheerder: wt_user('wt-beheerder', 'Bert', password, language: 'nl')
+  beheerder: wt_user('wt-beheerder', 'Bert', password, language: 'nl'),
+  locked: wt_user('wt-locked', 'Lou', password)
 }
 
 trackers = Tracker.where.not(name: 'WT Hub').sorted.to_a
@@ -135,21 +144,26 @@ alpha_sub = wt_project('wt-alpha-sub', 'Alpha Sub', modules, parent: alpha)
 beta = wt_project('wt-beta', 'Beta', modules)
 gamma = wt_project('wt-gamma', 'Gamma', %w[wiki])
 delta = wt_project('wt-delta', 'Delta', modules, trackers: [hub])
-wt_projects = [alpha, alpha_sub, beta, gamma, delta]
+# Closed after its own workflow is seeded, below: read-only, still selectable.
+zeta = wt_project('wt-zeta', 'Zeta', modules)
+wt_projects = [alpha, alpha_sub, beta, gamma, delta, zeta]
 
 memberships = {
   alpha => { manager: [manager_role, wf_manager], viewer: [wf_viewer], dev: [developer], dual: [developer, reporter],
              reporter: [reporter], beheerder: [manager_role, wf_manager] },
   alpha_sub => { manager: [manager_role, wf_manager], dev: [developer] },
   beta => { manager: [manager_role, wf_manager], viewer: [wf_viewer], dev: [developer], dual: [developer, reporter],
-            reporter: [reporter] },
+            reporter: [reporter], locked: [wf_auditor] },
   gamma => { manager: [manager_role, wf_manager] },
-  delta => { manager: [manager_role, wf_manager], dev: [developer] }
+  delta => { manager: [manager_role, wf_manager], dev: [developer] },
+  zeta => { manager: [manager_role, wf_manager], dev: [developer] }
 }
 wt_projects.each { |p| Member.where(project_id: p.id).destroy_all }
 memberships.each do |project, by_user|
   by_user.each { |key, roles| Member.create!(principal: users[key], project: project, roles: roles) }
 end
+
+users[:locked].lock!
 
 # Walk 6 sets generic Impact/Urgency rules for Developer (redmine_itil_priority);
 # remove them so every run starts from the same generic workflow.
@@ -181,6 +195,10 @@ PW::PermissionWriter.replace_permissions(
 )
 PW::ScopeWriter.enable(project_ids: [beta.id], tracker_ids: [feature.id], role_ids: [developer.id],
                        rule_type: ProjectWorkflowScope::TRANSITIONS, copy_generic: false, user: admin)
+
+PW::ScopeWriter.enable(project_ids: [zeta.id], tracker_ids: [bug.id], role_ids: [developer.id],
+                       rule_type: ProjectWorkflowScope::TRANSITIONS, copy_generic: true, user: admin)
+zeta.close
 
 sides = (1..6).map { |i| status["Side #{i}"].id }
 active, closed, reopened, assigned = status.values_at('Active', 'Closed', 'Reopened', 'Assigned').map(&:id)

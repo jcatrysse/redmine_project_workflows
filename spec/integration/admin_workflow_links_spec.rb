@@ -125,9 +125,21 @@ describe 'the administration links into a project', type: :request do
     expect(follow(hrefs.first)).to have_http_status(:ok)
   end
 
+  it 'links the comparison of a closed project, which still answers 200' do
+    own_workflow(developer)
+    project.close
+
+    hrefs = link(admin_matrix(roles: [developer.id]), %r{/workflow/(graph|compare)})
+
+    expect(hrefs.size).to eq(2)
+    hrefs.each { |href| expect(follow(href)).to have_http_status(:ok), href }
+  end
+
   it 'leaves every link the matrix offers answering 200, for each role and tracker alone' do
     own_workflow(developer)
-    roles = [manager, developer, memberless]
+    Role.non_member.add_permission!(:add_issues)
+    Role.anonymous.add_permission!(:add_issues)
+    roles = [manager, developer, memberless, Role.non_member, Role.anonymous]
     trackers = [tracker, unused_tracker]
 
     offered = roles.product(trackers).to_h do |role, each_tracker|

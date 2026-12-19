@@ -37,7 +37,16 @@ const matrix = async () => p().evaluate(() => {
 
 async function openProjectTab(projectName) {
   await t.menu(/^Projects$|^Projecten$/, '#top-menu');
-  await t.clickLink(new RegExp(`^${projectName}$`), '#content');
+  const listed = p().locator('#content a', { hasText: new RegExp(`^${projectName}$`) });
+  if (await listed.count()) {
+    await t.click(listed.first());
+  } else {
+    // A closed project is not in the default project list; a person reaches it
+    // through the header's Jump to a project box.
+    await t.click('#project-jump .drdn-trigger');
+    await p().locator('#projects-quick-search').fill(projectName);
+    await t.click(p().locator('#project-jump .drdn-items a', { hasText: new RegExp(`^\\s*${projectName}\\s*$`) }).first());
+  }
   await t.menu(/^Settings$|^Instellingen$/, '#main-menu');
   await t.click(p().locator('.tabs a', { hasText: /^Project-specific workflows$|^Projectspecifieke workflows$/ }).first());
 }
@@ -54,6 +63,30 @@ async function follow(loc) {
   const nav = p().waitForResponse(r => r.request().isNavigationRequest() && r.request().frame() === p().mainFrame());
   await t.click(loc);
   return (await nav).status();
+}
+// What the opened page is: an error is a status of 400 or more, Redmine's own
+// error page (an h2 of 403, 404 or 500), or a flash error.
+const pageError = async status => {
+  const h2 = (await t.text('#content h2')) || '';
+  const flash = await t.text('#flash_error, #errorExplanation');
+  if (status >= 400 || /^(403|404|500)\b/.test(h2)) return `${status} ${h2}`;
+  return flash ? `flash: ${flash}` : null;
+};
+// Every link of the contextual menus, followed one by one, back to the page
+// that showed them after each (plugin-sessions rule of 2026-12-19). Answers
+// the links that opened an error, and how many were followed.
+async function followAll(only = /./) {
+  const hrefs = [...new Set(await p().locator('#content .contextual a').evaluateAll(as => as.map(a => a.getAttribute('href'))))]
+    .filter(href => href && only.test(href));
+  const errors = [];
+  for (const href of hrefs) {
+    const status = await follow(p().locator(`#content .contextual a[href="${href}"]`).first());
+    const error = await pageError(status);
+    if (error) errors.push(`${href} -> ${error}`);
+    await p().goBack();
+    await t.page.waitForLoadState('load');
+  }
+  return { followed: hrefs.length, errors };
 }
 const graphLink = () => p().locator('#content .contextual a', { hasText: /^\s*Workflow diagram\s*$/ }).first();
 const linkNote = async () => t.text('#content p.project-workflow-admin-link-note');
@@ -106,6 +139,31 @@ await t.step('C3-compare-permissions', 'Fields permissions tab, Compare',
     'The field grid: Beta\'s value per cell, the generic value struck beside it, green on changed cells', { extra: { matrix: await matrix() } });
 
 if (PHASE !== 'before') {
+  // The project screens' own links, every one followed, for every role and
+  // tracker the tab offers, in Beta and in the closed Zeta (plugin-sessions rule
+  // of 2026-12-19). Both matrices: their headers carry Summary, Diagram and
+  // Compare.
+  const projectVariants = [];
+  for (const project of ['Beta', 'Zeta']) {
+    await openProjectTab(project);
+    const roles = await p().locator(`${TAB} select[name=role_id] option`).allInnerTexts();
+    const trackers = await p().locator(`${TAB} select[name=tracker_id] option`).allInnerTexts();
+    for (const role of roles) {
+      for (const tracker of trackers) {
+        await editPair(role.trim(), tracker.trim());
+        const transitions = await followAll();
+        await t.clickLink(/^Fields permissions$/, '#content .tabs');
+        const permissions = await followAll();
+        projectVariants.push({ project, role: role.trim(), tracker: tracker.trim(), transitions, permissions });
+        await openProjectTab(project);
+      }
+    }
+  }
+  await t.step('C3b-project-links', 'wt-manager: Beta and Zeta (closed) > Settings > Project-specific workflows; every role x tracker, both matrices; every contextual link followed',
+    'No link opens an error page', { shot: false, extra: {
+      followed: projectVariants.reduce((n, v) => n + v.transitions.followed + v.permissions.followed, 0),
+      failed: projectVariants.filter(v => v.transitions.errors.length || v.permissions.errors.length), projectVariants } });
+
   // ----------------------------------------------------------- manager, Alpha
   await openProjectTab('Alpha');
   await editPair('Developer', 'Bug');
@@ -226,6 +284,31 @@ if (PHASE !== 'before') {
   status = await follow(graphLink());
   await t.step('A13-generic-all-roles', 'Generic, Role all, Bug, Edit, Workflow diagram', 'The generic diagram, HTTP 200', {
     shot: false, extra: { status } });
+
+  // Every variant of the selection that can produce a Diagram or Compare link,
+  // against the irregular seed data: all roles, the built-in roles, a role
+  // without members, a role held only by a locked user, a tracker switched off,
+  // and a closed project with its own workflow. Every link followed.
+  await adminEdit(['Generic']);
+  const roleOptions = await p().locator('#content select[name="role_id[]"] option').allInnerTexts();
+  const variants = [];
+  for (const project of ['Generic', 'Beta', 'Zeta']) {
+    for (const role of ['all', 'Developer', 'Non member', 'Anonymous', 'WT reviewer', 'WT auditor']) {
+      if (role !== 'all' && !roleOptions.some(o => o.trim() === role)) { variants.push({ project, role, absent: true }); continue; }
+      for (const tracker of ['Bug', 'WT Hub']) {
+        await adminEdit([project], [role === 'all' ? { value: 'all' } : role], [tracker]);
+        for (const tab of ['Status transitions', 'Fields permissions']) {
+          if (tab === 'Fields permissions') await t.clickLink(tab, '#content .tabs');
+          const result = await followAll(/\/workflow\/(graph|compare)|project_workflow_rules\/graph/);
+          variants.push({ project, role, tracker, tab, ...result, note: await linkNote() });
+        }
+      }
+    }
+  }
+  const failed = variants.filter(v => v.errors && v.errors.length);
+  await t.step('A14-every-variant', 'Generic, Beta, Zeta (closed) x all, Developer, Non member, Anonymous, WT reviewer, WT auditor (locked user only) x Bug, WT Hub x both tabs; every Diagram and Compare link followed',
+    'No link opens an error page', { shot: false, extra: {
+      followed: variants.reduce((n, v) => n + (v.followed || 0), 0), failed, absentRoles: variants.filter(v => v.absent).map(v => v.role), variants } });
 
   await adminEdit(['Alpha Sub']);
   await t.step('A6-inherits', 'Alpha Sub (follows generic), Developer, Bug, Edit', 'Workflow diagram only', {
