@@ -97,13 +97,15 @@ to expect on a large MySQL installation.
    which workflow you are looking at; the role and tracker selection above it
    switches to another combination.
 
-5. **Check what you changed.** *Compare with the generic workflow* lists the
-   differences in both directions. *Workflow diagram* draws the result.
+5. **Check what you changed.** *Compare with the generic workflow* draws the
+   matrix again with every cell coloured by the side it is on, and a legend.
+   *Workflow diagram* draws the result.
 
 To edit many projects at once, use **Administration → Project workflows**. That
 screen opens like Redmine's own *Workflow* screen and takes a selection of
 projects, roles and trackers, with the generic workflow as one more entry in the
-list.
+list. With one tracker and one workflow selected, the same *Workflow diagram* and
+*Compare* links are there too, and the generic workflow has a diagram of its own.
 
 ## The one rule to learn first
 

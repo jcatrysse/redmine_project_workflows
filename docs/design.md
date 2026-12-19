@@ -683,7 +683,13 @@ the repeats inside a project but not across projects. Recorded as finding G02.
 ### The plugin's own administration area (WP12, ADR-003)
 
 `ProjectWorkflowRulesController`, under `/project_workflow_rules`, with four
-screens: the summary, the two matrices and the copy form. Reached from an
+screens: the summary, the two matrices and the copy form, plus the generic
+workflow's diagram (`project_workflow_rules/graph`, 2026-12-18): a project's
+diagram authorizes against that project (**INV-7**), and the generic workflow has
+no project, so its drawing lives here, administrator-only. With one tracker and
+exactly one workflow selected, both matrices offer that diagram, or the project's
+own and, for a project with its own workflow and one role, its comparison; a
+selection of several workflows offers neither (measured in `docs/DECISIONS.md`). Reached from an
 `admin_menu` entry, so no Deface anchor is involved in getting there. The entry
 opens the transitions matrix with nothing selected, as core's *Workflow* entry
 opens `workflows/edit` (Jan, 2026-12-18); the summary is a contextual link.
@@ -838,7 +844,19 @@ rule is still in the table and still a difference, and there is no control
 anywhere on a project screen that can change it, so the page says so in a
 footnote rather than leaving the reader hunting for one.
 
-Every line says which side it is on, in words, with the class carrying nothing
+**Drawn as the edit screen's matrix** (Jan, 2026-12-18, "matrix met kleuren").
+`WorkflowComparison::Result` carries both sides as read (`project_side`,
+`generic_side`: per grid a set of `[old, new]` pairs, per `[status, field]` the
+sorted rules), so the matrix costs no query beyond the three above plus the
+edit screen's own status and field lists; the statuses are the edit screen's
+plus any a difference names. A cell's look is core's `.diff_in` (only here,
+or a changed field) or `.diff_out` (only in the generic workflow, struck through),
+a grey tick for both, nothing for neither; a field cell shows this project's
+value and the generic one struck through beside it. Never colour alone: every
+cell's title names its state and a legend says each look in words. The list
+below is the page as it was before, folded under *Differences as a list*.
+
+Every line of that list says which side it is on, in words, with the class carrying nothing
 but colour: *Only in this project*, *Only in the generic workflow*, *Different*.
 There is no "wins" column, because there is no contest: with a scope in place the
 generic rules do not apply at all, which is what the sentence above the table
@@ -852,7 +870,7 @@ Two states of the screen are not tables:
   (**INV-3**), so listing them as differences would name rules that are not in
   force.
 - An own workflow **identical** to the generic one says that in a sentence rather
-  than showing an empty table.
+  than drawing a matrix with nothing marked.
 
 The ordering is computed in Ruby — core's own order, "new issue" first and then
 by status position, with the ids as a tiebreaker — because CI runs on three
@@ -1372,7 +1390,7 @@ visible. Three consequences:
 | Object | What it is |
 | --- | --- |
 | `Services::WorkflowPopulations` | the two populations one project's roles resolve to, as **finished** relations. Shared with WP8's `TransitionMapQuery`, which is why it exists: **INV-4** written twice is INV-4 with two places to get it wrong. A relation cannot be built there without a `project_id` -- `nil` for the generic rows, an id for a project's own |
-| `Services::WorkflowGraphQuery` | nodes, edges and the per-role INV-3 state for one (project, tracker, role ids). A query object of its own rather than a mode on `TransitionMapQuery`, which reads the tracker, the status and the status list off one issue on purpose and has no issue here |
+| `Services::WorkflowGraphQuery` | nodes, edges and the per-role INV-3 state for one (project, tracker, role ids); with `generic: true` and no project, the generic workflow itself, every role in state `:generic`, read with `project_id IS NULL` (2026-12-18). A query object of its own rather than a mode on `TransitionMapQuery`, which reads the tracker, the status and the status list off one issue on purpose and has no issue here |
 | `Services::WorkflowGraphDrawing` | what the browser draws: each status's name fitted into a box (`WorkflowGraphText`), which statuses a new issue cannot reach (a dashed box, and the first diagnostic), and the moves with their kind, a two-way pair of the same kind merged into one line. Pure, no I18n |
 | `project_workflow_graph.js` + `elk.bundled.js` | the layout and the SVG, in the browser (UX-25) |
 

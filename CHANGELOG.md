@@ -16,6 +16,17 @@ The workflow as a drawing.
   per-tracker overview the tab used to be is its **Summary** link. The selection
   stays in the address, and the summary links open the edit screen with it filled
   in.
+- **The comparison with the generic workflow is drawn as the edit screen's
+  matrix**, for status transitions and for field permissions: a green ✓ where
+  only this project allows a move, a red struck-through ✓ where only the generic
+  workflow does, a grey ✓ where both do, an empty cell where neither does. A
+  field cell shows this project's value, and the generic value struck through
+  beside it where they differ. A legend says what each look means; the list of
+  differences stays below the matrix, folded.
+- **Administration → Project workflows offers *Workflow diagram* and *Compare
+  with the generic workflow*** when one tracker and one workflow are selected,
+  as a project's own matrix does, and the generic workflow has a diagram of its
+  own there.
 - **The workflow diagram is laid out by ELK, in the browser** (`elkjs` 0.12.2,
   shipped with the plugin, GPL-3.0-or-later; loaded on the diagram page only,
   never from a CDN). Every arrow has its own place on a box, a two-way move is one

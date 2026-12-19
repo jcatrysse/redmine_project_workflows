@@ -5,98 +5,96 @@
 > on are carried over from the previous state (`claude/dev`, 2026-08-29) because
 > they are still true; the one trap that UX-07 made false is marked so.
 
-## Current position (2026-12-18, branch `fix/edit-screen-first`)
+## Current position (2026-12-19, branch `feature/compare-matrix`)
 
-- **Both workflow areas now open on the edit screen**, as core's
-  *Administration → Workflow* does (Jan, 2026-12-18). Built on
-  `fix/edit-screen-first` from `redmine70-migration` 25970ff.
-  - *Administration → Project workflows* opens on Project, Role, Tracker (with
-    *Only display statuses…*) and Edit; the matrix and its tabs follow Edit.
-    Copy, Summary, Workflow inventory, diagnostics and *Redmine's own workflow*
-    are the contextual links. The summary keeps its content
-    (*Project workflows » Summary*); its counts open the edit screen with the
-    selection filled in. Menu item, core's cross-link and every crumb of the
-    area lead to the edit screen.
-  - A project's *Project-specific workflows* tab opens on the *Status
-    transitions* / *Fields permissions* tabs (Jan's option B, same day; the
-    second reopens the tab with `rule_type=permissions`), Role, Tracker and
-    Edit; the matrix head carries the same selection form above the state box.
-    The old per-tracker list is the tab's *Summary* link,
-    `/projects/:id/workflow/summary` (the one new route), content unchanged.
-  - The selection lives in the address: reload, bookmarks and the tabs keep it.
-- **No new permission, setting, migration or locale key.** `summary` was added
-  to both existing permissions' action lists; the words are core's own keys.
-- **Pushed to `fix/edit-screen-first` only.** Jan's rule of 2026-12-15 overrides
-  CLAUDE.md's pinned branch: the coordinator moves the work onward. No pull
-  request.
+- **The comparison is the edit screen's matrix with colours** (Jan,
+  2026-12-18, "matrix met kleuren"). Built on `feature/compare-matrix` from
+  `redmine70-migration` 3c3ac21.
+  - `projects/:id/workflow/compare` draws both tabs read-only, laid out as the
+    edit screen: green (core's `diff_in`) only in this project, red and struck
+    (`diff_out`) only in the generic workflow, grey in both, empty in neither;
+    a legend above; in the field grid the project's value with the generic value
+    struck through beside it where they differ. The old list is kept, folded, as
+    *Differences as a list*; the *inherits* and *identical* messages are
+    unchanged. Statuses: the tracker's own plus any a difference names.
+  - `WorkflowComparison::Result` carries `project_side` / `generic_side`; the
+    view helpers are `compare_state`, `compare_class`, `compare_mark`,
+    `compare_permission*` in `ProjectWorkflowsHelper`.
+- **Administration → Project workflows: option A** (Jan, after the stacked
+  variant was measured, 30 diagrams 1.9 s / 690 queries / 2.1 MB plus
+  ELK layout per diagram in the browser). With exactly one project or Generic
+  selected (one tracker), *Workflow diagram* is offered, and *Compare with the
+  generic workflow* for a project with its own workflow. Generic has its own
+  diagram: `GET /project_workflow_rules/graph`, admin only (`require_admin`),
+  drawn by `WorkflowGraphQuery(generic: true)` through the shared partial
+  `project_workflows/_graph_body`. Decision and numbers in `docs/DECISIONS.md`.
+- **One new route** (`project_workflow_rules/graph`): the generic workflow has
+  no project to authorize a project route against. No new permission, setting,
+  migration or gem. Three locale keys (`label_project_workflow_compare_both`,
+  `_neither`, `_list`) in all eight files.
+- **Pushed to `feature/compare-matrix` only.** The coordinator moves the work
+  onward. No pull request.
 
 ## What this session produced
 
-- The code commit (*Open both workflow areas on the edit screen…*): controller
-  action `ProjectWorkflowsController#summary`, view `project_workflows/summary`,
-  the partial `project_workflows/_selection_form`, the rewritten
-  `_settings_tab` and `_matrix_header`, the admin menu entry on `edit`, the
-  selection order Project → Role → Tracker on the administration screen, the
-  crumbs and the cross-link on `edit_project_workflow_rules_path`; specs for
-  the landings, the summary, the selection form and the route's authorization.
+- The code commit (*Compare as a coloured matrix; Diagram and Compare in the
+  admin area*): comparison sides, `load_comparison_matrix`, the partials
+  `_compare_transitions`, `_compare_permissions`, `_compare_list`,
+  `_compare_legend`, the generic graph mode and action, `_graph_body`
+  extracted from `graph.html.erb`, the admin links in `_action_menu`; specs
+  for the matrix (6), the generic graph query (3) and the admin links (12).
 - The docs commit: README, `docs/usage.md`, `docs/design.md`, CHANGELOG,
-  DECISIONS, three images regenerated (`project-workflow-tab`,
-  `project-matrix`, `admin-matrix`; the README now shows the matrix), the walk
-  `test/walkthrough/08_edit_first.mjs`, walks 01/02/04/06/07 taught to reach
-  the per-tracker overview through *Summary*, and the evidence in
-  `docs/audit/edit-first-2026-12-18/` with its report
-  `docs/audit/edit-first-2026-12-18.md`.
-- The tabs commit (Jan's option B): both matrices as tabs on the project tab's
-  landing, drawn by `project_workflow_rules/_tabs` (which now takes the project
-  screens' URLs as locals), and no selection carried by the administration
-  landing's tabs; four examples red on the previous head.
+  DECISIONS, `docs/images/compare.png` regenerated, the walk
+  `test/walkthrough/09_compare_matrix.mjs`, and the evidence in
+  `docs/audit/compare-matrix-2026-12-18/` with its report
+  `docs/audit/compare-matrix-2026-12-18.md`.
 
 ## Evidence
 
-See the report. In short: RSpec on PostgreSQL 16 and MySQL 8, base 1427/0/2
-pending, 1454/0/2 after the code commit, 1459/0/2 after the tabs commit, on both (the two pending need redmine_itil_priority);
-the head's specs over the base code fail 50 times; RuboCop 0 offences on base
-and head; `check-plugin-pr.sh` PASS; the plugin's CI steps exit 0 on
-PostgreSQL; the three JavaScript gates OK; walk 08 standalone and combined in
-Chromium and Firefox at 1366 and 1024, in English and Dutch.
+See the report. In short: RSpec on PostgreSQL 16 and MySQL 8, base 1459/0/2
+pending, head 1480/0/2 on both; 16 of the 21 new examples fail on 3c3ac21
+(the other 5 are guards that hold on both); RuboCop 0 offences on base and
+head; `check-plugin-pr.sh` PASS; the plugin's CI migration steps (up, `VERSION=0`,
+up) exit 0; walk 09 standalone and combined in Chromium and Firefox at 1366
+and 1024, before shots on 3c3ac21.
 
 ## Exact next step
 
-Jan reads `docs/audit/edit-first-2026-12-18.md`; the coordinator moves
-`fix/edit-screen-first` onward after his OK.
+Jan reads `docs/audit/compare-matrix-2026-12-18.md`; the coordinator moves
+`feature/compare-matrix` onward after his OK.
 
 ## Open choices
 
-None new: Jan answered the tabs on the landing (B) the same day. Still open from 2026-12-17: the six choices of UX fix round 1.
+None new. Still open from 2026-12-17: the six choices of UX fix round 1.
 And, carried: removing the *alpha* warning (A3, Jan's).
 
 ## Traps met this session
 
-- **Walk 08 needs a fresh seed.** It takes Bug × Developer of Alpha over;
-  walk 02 does the same first. Run it on its own after `seed.rb`
-  (`run.sh 08_edit_first`).
-- **The project tab's address is the edit screen now.** A browser script that
-  wants the per-tracker rows clicks *Summary* in the contextual area first, as
-  walks 01/02/04/06/07 now do.
-- **Combined host, default data:** `redmine:load_default_data` can print
-  "Default configuration data was not loaded" and still exit 0 (a neighbour's
-  query filter asks `allowed_to?` before the built-in groups exist). Check that
-  `roles` is not empty; load it with `User.current` set to the admin, and run
-  `GroupAnonymous.load_instance; GroupNonMember.load_instance` if every page
-  answers 500 with `undefined method 'id' for nil` in `User#roles`.
+- **Walk 09 changes the generic workflow.** P0 sets *Due date* Required in the
+  first status of Generic × Developer × Bug through the UI and P9 removes it;
+  a run stopped between the two leaves that rule behind. Reseed before a rerun.
+- **Role ids differ per host** (standalone Developer is 4, combined 12); the
+  walk picks roles and trackers by label. Only the refusal steps type fixed
+  ids, which is enough because the refusal comes before any lookup.
+- **Checkboxes in a matrix:** pin them by `input[type=checkbox][name=…]`
+  and exclude `:disabled`; core puts a hidden input of the same name in front
+  of each, and the combined host disables the diagonal.
+- **Measuring with a script against a development server:** set
+  `allow_forgery_protection = false` for the run, or every POST answers 422.
+- **Carried from 2026-12-18:** walk 08 needs a fresh seed; the project tab's
+  address is the edit screen; on the combined host `redmine:load_default_data`
+  can print "not loaded" and exit 0 (check `roles`, load the built-in groups).
 - **Carried from 2026-12-17, still true:** the diagram is drawn after `load`
   (wait for `svg.project-workflow-graph-svg`, open a folded `<details>` first);
   the Yes / No / (No change) row and column actions sit in a closed `.drdn`
-  menu (click the `…` trigger first); the walk and the e2e harness count every
-  accepted `confirm` as a "problem" line.
+  menu; the walk and the e2e harness count every accepted `confirm` as a
+  "problem" line.
 - **The development `db:drop` drops the test database too** (carried), and a
   copied host keeps `db/schema.rb` (carried): delete it before migrating a fresh
   database.
-- **Combined host:** `geoxyz-redmine-framework/harness/redmine7/kit` with
-  `H=/home/user/r70h`; write `config/database.yml` (own dev and test databases)
-  before `02_db.sh`, attach the private plugins first (agile, contacts,
-  contacts_helpdesk, tags, zenedit, people, checklists, ai_triage), and unset
-  bundler's `without development test` if a development server is wanted.
+- **Combined host:** `H=/home/user/r70h`; write `config/database.yml` (own dev
+  and test databases) before migrating, attach the private plugins first, and
+  unset bundler's `without development test` if a development server is wanted.
 
 ## Rebuilding the 45-plugin host (for a release check, not for ordinary work)
 

@@ -111,6 +111,14 @@ Top right are **Copy**, **Summary** (the tracker × role count grid, per project
 selection; a count opens the matrix with that selection), the **Workflow
 inventory**, **Diagnostics**, and a link to Redmine's own workflow screen.
 
+When the selection names one tracker and exactly one workflow, **Workflow
+diagram** comes first among them: for the generic workflow it draws that
+workflow on a page of this screen, for a project it opens the project's own
+diagram. For a project with its own workflow and one role, **Compare with the
+generic workflow** follows it. A selection of several workflows, trackers, or the
+generic workflow beside a project offers neither: drawing them one under the
+other was measured too slow to be useful (`docs/DECISIONS.md`, 2026-12-18).
+
 The inventory answers the question the summary grid cannot — which projects have
 taken a workflow over:
 
@@ -175,20 +183,32 @@ and restores the value each cell held before that action.
 
 ## Comparing with the generic workflow
 
-From the tab's *Summary*, from either project matrix, and from the inventory,
-**Compare with the generic workflow** lists exactly which rules differ for one
+From the tab's *Summary*, from either project matrix, from the inventory, and
+from *Administration → Project workflows* when one project is selected,
+**Compare with the generic workflow** shows exactly which rules differ for one
 tracker, one role and one kind of rule.
 
 ![The comparison screen](images/compare.png)
 
-Each line says which side it is on: *Only in this project*, *Only in the generic
-workflow*, or, for field permissions, *Different* with both values. There is no
-"wins" column, because there is no contest — an own workflow replaces the generic
-one entirely.
+The page is the edit screen's matrix, read-only, with every cell marked by the
+side its rule is on, and a legend above it:
+
+- **Status transitions:** a green ✓ is a move only this project allows, a red,
+  struck-through ✓ one only the generic workflow allows, a grey ✓ one both allow;
+  an empty cell is a move neither allows. The author and assignee grids are there
+  too, folded when neither side has a rule in them.
+- **Field permissions:** each cell shows this project's value. Where the generic
+  workflow says something else, its value is shown struck through beside it, so
+  the difference is readable without hovering.
+
+Hovering a cell names its state as well. Below the matrix, *Differences as a
+list* unfolds the same differences as lines, each saying which side it is on.
+There is no "wins" column, because there is no contest — an own workflow replaces
+the generic one entirely.
 
 A combination the project has not taken over says there is nothing to compare.
-One whose rules happen to match the generic ones says so rather than showing an
-empty table.
+One whose rules happen to match the generic ones says so rather than drawing a
+matrix with nothing marked.
 
 Beside the state, **Updated by … ago** says who last changed those rules. The
 date the decision was taken is kept separately from the date the rules last
@@ -197,7 +217,9 @@ changed, so re-saving a matrix does not look like a fresh decision.
 ## The workflow diagram
 
 **Workflow diagram**, from the tab's *Summary*, the top of both matrices and the
-issue-form panel, draws a project's status transitions for one tracker.
+issue-form panel, draws a project's status transitions for one tracker. The
+generic workflow's diagram is on *Administration → Project workflows*, for an
+administrator.
 
 ![The workflow diagram](images/workflow-diagram.png)
 

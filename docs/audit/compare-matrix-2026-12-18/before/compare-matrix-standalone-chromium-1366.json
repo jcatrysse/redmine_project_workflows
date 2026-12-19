@@ -1,0 +1,93 @@
+{
+  "walk": "compare-matrix",
+  "install": "standalone",
+  "browser": "chromium",
+  "width": 1366,
+  "base": "http://127.0.0.1:3000",
+  "steps": [
+    {
+      "id": "P0-generic-rule",
+      "user": "admin",
+      "did": "admin: Project workflows > Fields permissions, Generic, Developer, Bug, Edit; Due date Required in the first status; Save",
+      "expected": "Successful update",
+      "url": "/project_workflow_rules/permissions?project_id%5B%5D=global&role_id%5B%5D=4&tracker_id%5B%5D=1&used_statuses_only=1",
+      "title": "Fields permissions - Generic - Project workflows - Redmine",
+      "h2": "Project workflows » Generic » Fields permissions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Fields permissions",
+      "flash": "Successful update.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    },
+    {
+      "id": "C1-compare-transitions",
+      "user": "wt-manager",
+      "did": "wt-manager: Beta > Settings > Project-specific workflows; Developer, Bug, Edit; Compare",
+      "expected": "Before the change: the list of differences",
+      "url": "/projects/wt-beta/workflow/compare?role_id=4&rule_type=transitions&tracker_id=1",
+      "title": "Workflow comparison - Bug · Developer - Project-specific workflows - Settings - Beta - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Workflow comparison",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-compare-matrix-C1-compare-transitions-chromium-1366.png",
+      "matrix": {
+        "grids": [],
+        "onlyHere": 0,
+        "onlyGeneric": 0,
+        "both": 0,
+        "struckValues": 0,
+        "legend": null,
+        "listFolded": null,
+        "message": null
+      }
+    },
+    {
+      "id": "C3-compare-permissions",
+      "user": "wt-manager",
+      "did": "Fields permissions tab, Compare",
+      "expected": "Before the change: the list of differences",
+      "url": "/projects/wt-beta/workflow/compare?role_id=4&rule_type=permissions&tracker_id=1",
+      "title": "Workflow comparison - Bug · Developer - Project-specific workflows - Settings - Beta - Redmine",
+      "h2": "Settings » Project-specific workflows » Bug · Developer » Workflow comparison",
+      "mainMenuCurrent": "Settings",
+      "adminMenuCurrent": null,
+      "settingsTab": "Settings",
+      "flash": null,
+      "hScroll": false,
+      "problems": [],
+      "screenshot": "standalone-compare-matrix-C3-compare-permissions-chromium-1366.png",
+      "matrix": {
+        "grids": [],
+        "onlyHere": 0,
+        "onlyGeneric": 0,
+        "both": 0,
+        "struckValues": 0,
+        "legend": null,
+        "listFolded": null,
+        "message": null
+      }
+    },
+    {
+      "id": "P9-generic-rule-removed",
+      "user": "admin",
+      "did": "admin: the same cell back to blank, Save",
+      "expected": "Successful update",
+      "url": "/project_workflow_rules/permissions?project_id%5B%5D=global&role_id%5B%5D=4&tracker_id%5B%5D=1&used_statuses_only=1",
+      "title": "Fields permissions - Generic - Project workflows - Redmine",
+      "h2": "Project workflows » Generic » Fields permissions",
+      "mainMenuCurrent": null,
+      "adminMenuCurrent": "Project workflows",
+      "settingsTab": "Fields permissions",
+      "flash": "Successful update.",
+      "hScroll": false,
+      "problems": [],
+      "screenshot": null
+    }
+  ]
+}

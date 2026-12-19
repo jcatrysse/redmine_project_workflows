@@ -1149,3 +1149,40 @@ permissions tabs on the project tab's landing*; built first as A, none).
 | Date | Subject | Decision | Notes |
 | --- | --- | --- | --- |
 | 2026-12-18 | The two matrices as tabs before anything is chosen | **B: as core's `workflows/edit`, always shown, *Status transitions* selected on the landing; *Fields permissions* carries the current selection, none on the landing** | On the project tab *Fields permissions* reopens the tab with `rule_type=permissions` (no new route), and Edit opens that matrix. Both areas draw the tabs with `project_workflow_rules/_tabs`; the administration landing's tabs no longer carry the preselected *Generic*. Autonomous, class A: the tab's *Summary* link sits below the two tabs, because floated beside them it cut their rule short. |
+
+## Decided (Jan) — 2026-12-18, compare and admin links
+
+Built on branch `feature/compare-matrix`.
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-18 | How the comparison with the generic workflow is shown | **"Matrix met kleuren": the edit screen's matrix, read-only, for both tabs** | Same rows, columns and grouping as the edit screen, the author and assignee grids included (folded where neither side has a rule). Transition cell: only in this project green ✓, only in the generic workflow red and struck ✓, both grey ✓, neither empty. Field cell: this project's value; where the generic value differs, it is shown struck through beside it, visible without hover. A legend above the matrix. The old list of differences stays below, folded under *Differences as a list*. *Inherits* and *identical* keep their messages and draw no matrix. |
+| 2026-12-18 | Diagram and Compare in *Administration → Project workflows* | **Option A: with one tracker and exactly one workflow selected, the links the project's own matrix carries; Compare only for a project with its own workflow and one role. Generic gets a drawing of its own** | Jan preferred the stacked variant for a multi-selection "tenzij dat echt teveel werk is of te zwaar". Measured too heavy, see below. Several workflows, several trackers, or the generic workflow beside a project: neither link. |
+
+Why not stacked, measured 2026-12-18 on Redmine 7.0, PostgreSQL 16, in this
+container, with a 17-status Bug workflow (122 arrows) and one role, by
+rendering the existing project pages once per project:
+
+| Projects | Diagrams: server, queries, HTML | Comparisons: server, queries, HTML |
+| --- | --- | --- |
+| 1 | 141 ms, 29, 69 KB | 126 ms, 26, 110 KB |
+| 10 | 723 ms, 229, 685 KB | 910 ms, 259, 1.1 MB |
+| 30 | 1,948 ms, 690, 2.1 MB | 2,366 ms, 780, 3.3 MB |
+
+On top of that every drawing is laid out by ELK in the browser: 360-470 ms of
+main-thread time for one such diagram in Chromium, so about 4 s for 10 and
+12 s for 30 before the page responds. And all of it is per tracker and per
+role, while the admin selectors are multi-selects. A cap small enough to stay
+responsive (about 3 projects) would show a fraction of a typical selection, so
+A was built. A list of per-project links for a multi-selection (cheap: one
+scope query) is a possible follow-up, not built.
+
+## Decided (autonomous) — 2026-12-18, compare and admin links
+
+| Date | Subject | Decision | Notes |
+| --- | --- | --- | --- |
+| 2026-12-18 | Colours | **Core's own `.diff_in` (green) and `.diff_out` (red), the classes its repository diff draws with; the "both" tick in core's grey text colour** | Class A: no new palette, and the plugin still ships no stylesheet. Never colour alone: the generic side is struck through, every cell has a title naming its state, the legend says it in words. |
+| 2026-12-18 | Which statuses the comparison matrix shows | **The edit screen's (*Only display statuses…* as the matrix it came from), plus any status a difference names** | Class A: a difference outside the grid would be one nobody sees. |
+| 2026-12-18 | One new route, `GET project_workflow_rules/graph` | **Needed: the project drawing authorizes against a project (INV-7), and the generic workflow has none** | Class A. Administrator-only like the rest of the area, 404 for more than one tracker and with the drawing switched off, as the project drawing answers. `WorkflowGraphQuery` takes `generic: true` and reads `project_id IS NULL` only (INV-4); a nil project without it still draws nothing. The drawing's body is one partial shared by both pages. |
+| 2026-12-18 | Where the admin links sit | **First in the area's contextual menu, on both matrices, as icon links like the rest of that menu** | Class A. With a long selection name the heading wraps beside the menu at 1366; it already did with the five links the menu had. |
+| 2026-12-18 | Labels | **Three new keys in all eight locales: `label_project_workflow_compare_both`, `_neither`, `_list`; the English compare description says "shown below" instead of "listed below"** | Class A. Patterned on `label_project_workflow_compare_in_project` / `_in_generic` and `label_project_workflow_compare_difference`. The other seven descriptions already said "what follows". |
