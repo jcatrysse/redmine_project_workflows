@@ -141,6 +141,9 @@ it:
   text_project_workflow_graph_aria: 'Diagramma di questo flusso di lavoro: %{statuses} stati e %{transitions} transizioni. Le stesse informazioni si trovano nella tabella qui sotto.'
   text_project_workflow_graph_aria_fallback: 'Una freccia in più è il ripiego di Redmine stesso e non una transizione configurata: è da lì che parte una nuova segnalazione.'
   text_project_workflow_graph_no_roles: Nessuno dei ruoli selezionati partecipa a un flusso di lavoro, quindi non c'è nulla da disegnare.
+  text_project_workflow_admin_links_tracker_not_enabled: "%{tracker} non è attivo in %{project}, quindi non c'è alcun diagramma del flusso di lavoro né confronto."
+  text_project_workflow_admin_links_no_roles: "Nessuno dei ruoli selezionati è assegnato a un membro di %{project} o ha lì un flusso di lavoro proprio, quindi non c'è alcun diagramma del flusso di lavoro."
+  text_project_workflow_admin_links_roles_left_out: "Il diagramma del flusso di lavoro di %{project} tralascia %{roles}: nessun membro del progetto ha questi ruoli e il progetto non ha un flusso di lavoro proprio per loro."
   text_project_workflow_graph_empty: Almeno uno dei ruoli selezionati ha qui un flusso di lavoro proprio che non contiene alcuna regola, quindi per esso non è consentito alcun cambio di stato. È una configurazione voluta e non un errore.
   text_project_workflow_graph_nothing: 'Il flusso di lavoro che si applica qui non contiene alcuna transizione per i ruoli selezionati, quindi lo stato di una segnalazione esistente non può mai cambiare.'
   text_project_workflow_graph_no_diagnostics: Ogni stato di questo flusso di lavoro è raggiungibile da una nuova segnalazione e ha una via d'uscita.

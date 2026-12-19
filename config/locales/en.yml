@@ -141,6 +141,9 @@ en:
   text_project_workflow_graph_aria: 'Diagram of this workflow: %{statuses} statuses and %{transitions} transitions. The same information is in the table below.'
   text_project_workflow_graph_aria_fallback: 'One further arrow is Redmine''s own fallback rather than a configured transition: it is where a new issue starts.'
   text_project_workflow_graph_no_roles: None of the selected roles takes part in a workflow, so there is nothing to draw.
+  text_project_workflow_admin_links_tracker_not_enabled: "%{tracker} is not enabled in %{project}, so there is no workflow diagram or comparison for it."
+  text_project_workflow_admin_links_no_roles: "None of the selected roles is held by a member of %{project} or has a workflow of its own there, so there is no workflow diagram."
+  text_project_workflow_admin_links_roles_left_out: "The workflow diagram of %{project} leaves out %{roles}: no member of the project holds them and the project has no workflow of its own for them."
   text_project_workflow_graph_empty: At least one of the selected roles has a workflow of its own here that holds no rule at all, so no change of status is permitted for it. That is a deliberate configuration and not a fault.
   text_project_workflow_graph_nothing: 'The workflow that applies here holds no transition at all for the selected roles, so once an issue exists its status can never change.'
   text_project_workflow_graph_no_diagnostics: Every status in this workflow can be reached from a new issue and has a way out.

@@ -144,6 +144,9 @@ pl:
   text_project_workflow_graph_aria: 'Diagram tego przepływu pracy: %{statuses} statusów i %{transitions} przejść. Te same informacje znajdują się w tabeli poniżej.'
   text_project_workflow_graph_aria_fallback: 'Jedna dodatkowa strzałka to własne działanie awaryjne Redmine, a nie skonfigurowane przejście: tam zaczyna się nowe zagadnienie.'
   text_project_workflow_graph_no_roles: Żadna z wybranych ról nie bierze udziału w przepływie pracy, więc nie ma czego narysować.
+  text_project_workflow_admin_links_tracker_not_enabled: "%{tracker} nie jest włączony w %{project}, więc nie ma dla niego diagramu przepływu pracy ani porównania."
+  text_project_workflow_admin_links_no_roles: "Żadna z wybranych ról nie należy do członka %{project} ani nie ma tam własnego przepływu pracy, więc nie ma diagramu przepływu pracy."
+  text_project_workflow_admin_links_roles_left_out: "Diagram przepływu pracy %{project} pomija %{roles}: żaden członek projektu nie ma tych ról, a projekt nie ma dla nich własnego przepływu pracy."
   text_project_workflow_graph_empty: Co najmniej jedna z wybranych ról ma tutaj własny przepływ pracy, który nie zawiera żadnej reguły, więc nie jest dla niej dozwolona żadna zmiana statusu. Jest to celowa konfiguracja, a nie błąd.
   text_project_workflow_graph_nothing: 'Przepływ pracy obowiązujący w tym miejscu nie zawiera dla wybranych ról żadnego przejścia, więc status istniejącego zagadnienia nigdy nie może się zmienić.'
   text_project_workflow_graph_no_diagnostics: Każdy status w tym przepływie pracy jest osiągalny z nowego zagadnienia i ma wyjście.

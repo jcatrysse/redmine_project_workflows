@@ -9,6 +9,7 @@
 <p><%= l(:text_workflow_edit) %>:</p>
 
 <%= render partial: 'project_workflow_rules/selection_form' %>
+<%= project_workflow_admin_link_note %>
 
 <% if @trackers && @roles && @statuses.any? %>
   <%= render partial: 'project_workflow_rules/scope_panel',

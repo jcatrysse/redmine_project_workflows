@@ -23,9 +23,6 @@
   links of a selection that names one workflow (Jan, 2026-12-18).
 %>
 <div class="contextual">
-  <% if local_assigns[:rule_type] %>
-    <%= safe_join(project_workflow_admin_workflow_links(rule_type), ' ') %>
-  <% end %>
   <% unless current == :copy %>
     <%= project_workflows_icon_link('copy', l(:button_copy), copy_project_workflow_rules_path) %>
   <% end %>
@@ -43,3 +40,12 @@
   <%= project_workflows_icon_link('workflows', l(:label_project_workflow_generic_screens),
                                   edit_workflows_path) %>
 </div>
+<%# The workflow's own links in a second float rather than first in the one
+    above: core's .contextual does not wrap, and seven links in one row ran off
+    the left of the page at 1024 px, Workflow diagram first (walk 09,
+    2026-12-19). Two floats share the line where there is room and stack where
+    there is not; no stylesheet needed. %>
+<% workflow_links = local_assigns[:rule_type] ? project_workflow_admin_workflow_links(rule_type) : [] %>
+<% if workflow_links.any? %>
+  <div class="contextual"><%= safe_join(workflow_links, ' ') %></div>
+<% end %>

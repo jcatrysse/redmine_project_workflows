@@ -185,6 +185,10 @@ module ProjectWorkflowMatrixHelper
     end
   end
 
+  # What one project's own screens accept of the administration selection;
+  # see #project_workflow_admin_project_target.
+  ProjectLinkTarget = Struct.new(:project, :tracker, :tracker_enabled, :roles, :left_out, keyword_init: true)
+
   private
 
   # What the selector shows as chosen, in the order the option list is built.
@@ -245,13 +249,16 @@ module ProjectWorkflowMatrixHelper
   # to stack).
   def project_workflow_admin_workflow_links(rule_type)
     return [] unless @trackers && @roles && @trackers.one?
+    return project_workflow_generic_graph_links(@trackers.first) if project_workflow_admin_generic_only?
 
-    tracker = @trackers.first
-    projects = Array(@selected_projects)
-    return project_workflow_generic_graph_links(tracker) if @global_selected && !@all_selected && projects.empty?
-    return [] if @global_selected || !projects.one?
+    target = project_workflow_admin_project_target
+    return [] unless target
 
-    project_workflow_project_links(projects.first, tracker, rule_type)
+    project_workflow_project_links(target, rule_type)
+  end
+
+  def project_workflow_admin_generic_only?
+    @global_selected && !@all_selected && Array(@selected_projects).empty?
   end
 
   def project_workflow_generic_graph_links(tracker)
@@ -262,21 +269,81 @@ module ProjectWorkflowMatrixHelper
                                                                    role_id: @roles.map(&:id)))]
   end
 
-  def project_workflow_project_links(project, tracker, rule_type)
+  # What the selection may name on one project's own screens. This screen
+  # selects from every role and tracker of the installation (`all` included);
+  # the project screens accept only what the project offers and answer 404 for
+  # anything else (F05), so a link is built from the intersection and never from
+  # the selection itself. A link that leads to an error page is worse than none
+  # (2026-12-19: Role = all linked a diagram naming roles without a member).
+  def project_workflow_admin_project_target
+    return @project_workflow_admin_project_target if defined?(@project_workflow_admin_project_target)
+
+    @project_workflow_admin_project_target = build_project_workflow_admin_project_target
+  end
+
+  def build_project_workflow_admin_project_target
+    projects = Array(@selected_projects)
+    return nil unless @trackers && @roles && @trackers.one? && !@global_selected && projects.one?
+
+    project = projects.first
+    options = RedmineProjectWorkflows::Services::ProjectOptions
+    tracker = @trackers.first
+    enabled = options.trackers(project).include?(tracker)
+    offered = enabled ? options.visible_roles(project).to_set(&:id) : Set.new
+    roles, left_out = @roles.partition { |role| offered.include?(role.id) }
+    ProjectLinkTarget.new(project: project, tracker: tracker, tracker_enabled: enabled,
+                          roles: roles, left_out: left_out)
+  end
+
+  # The links are only as good as the screens they open: those authorize against
+  # the project, and an archived project or one without issue tracking answers
+  # 403 even to an administrator, so a link is offered only where the action is.
+  def project_workflow_project_links(target, rule_type)
+    return [] unless target.tracker_enabled && target.roles.any?
+
+    project = target.project
     links = []
     if project_workflow_graph_offered?(project)
       links << project_workflows_icon_link('workflows', l(:label_project_workflow_graph),
-                                           project_workflow_graph_path(project, tracker_id: tracker.id,
-                                                                                role_id: @roles.map(&:id)))
+                                           project_workflow_graph_path(project, tracker_id: target.tracker.id,
+                                                                                role_id: target.roles.map(&:id)))
     end
-    state = @project_workflow_scope_state
-    if @roles.one? && state && state.state != :inherits
-      links << project_workflows_icon_link('history', l(:label_project_workflow_compare),
-                                           project_workflow_compare_path(project, tracker_id: tracker.id,
-                                                                                  role_id: @roles.first.id,
-                                                                                  rule_type: rule_type))
-    end
+    links << project_workflow_admin_compare_link(target, rule_type) if project_workflow_admin_compare?(target)
     links
+  end
+
+  def project_workflow_admin_compare?(target)
+    state = @project_workflow_scope_state
+    target.roles.one? && @roles.one? && state && state.state != :inherits &&
+      User.current.allowed_to?({ controller: 'project_workflows', action: 'compare' }, target.project)
+  end
+
+  def project_workflow_admin_compare_link(target, rule_type)
+    project_workflows_icon_link('history', l(:label_project_workflow_compare),
+                                project_workflow_compare_path(target.project, tracker_id: target.tracker.id,
+                                                                              role_id: target.roles.first.id,
+                                                                              rule_type: rule_type))
+  end
+
+  # Why a link the screen would otherwise offer is missing or narrower than the
+  # selection: said beside the selection that caused it, because the page the
+  # link opens cannot know what was selected here.
+  def project_workflow_admin_link_note
+    target = project_workflow_admin_project_target
+    text = target && project_workflow_admin_link_note_text(target)
+    return unless text
+
+    content_tag(:p, content_tag(:em, text), class: 'project-workflow-admin-link-note')
+  end
+
+  def project_workflow_admin_link_note_text(target)
+    names = { project: target.project.name, tracker: target.tracker.name }
+    return l(:text_project_workflow_admin_links_tracker_not_enabled, **names) unless target.tracker_enabled
+    return nil unless project_workflow_graph_offered?(target.project)
+    return l(:text_project_workflow_admin_links_no_roles, **names) if target.roles.empty?
+    return nil if target.left_out.empty?
+
+    l(:text_project_workflow_admin_links_roles_left_out, **names, roles: target.left_out.map(&:name).to_sentence)
   end
 
   # The one workflow the selection names, or nil for several.

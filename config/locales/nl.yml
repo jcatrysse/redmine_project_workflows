@@ -141,6 +141,9 @@ nl:
   text_project_workflow_graph_aria: 'Diagram van deze workflow: %{statuses} statussen en %{transitions} overgangen. Dezelfde informatie staat in de tabel hieronder.'
   text_project_workflow_graph_aria_fallback: 'Eén extra pijl is de terugval van Redmine zelf en geen ingestelde overgang: daar begint een nieuw issue.'
   text_project_workflow_graph_no_roles: Geen van de geselecteerde rollen neemt deel aan een workflow, dus er valt niets te tekenen.
+  text_project_workflow_admin_links_tracker_not_enabled: "%{tracker} is niet geactiveerd in %{project}, dus er is geen workflowdiagram of vergelijking voor."
+  text_project_workflow_admin_links_no_roles: "Geen van de geselecteerde rollen is in handen van een lid van %{project} of heeft daar een eigen workflow, dus er is geen workflowdiagram."
+  text_project_workflow_admin_links_roles_left_out: "Het workflowdiagram van %{project} laat %{roles} weg: geen lid van het project heeft die rollen en het project heeft er geen eigen workflow voor."
   text_project_workflow_graph_empty: Minstens één van de geselecteerde rollen heeft hier een eigen workflow die geen enkele regel bevat, dus is er voor die rol geen statuswijziging toegestaan. Dat is een bewuste keuze en geen fout.
   text_project_workflow_graph_nothing: 'De workflow die hier geldt, bevat voor de geselecteerde rollen geen enkele overgang, dus kan de status van een bestaand issue nooit wijzigen.'
   text_project_workflow_graph_no_diagnostics: Elke status in deze workflow is bereikbaar vanaf een nieuw issue en heeft een uitweg.

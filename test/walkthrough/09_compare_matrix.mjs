@@ -4,6 +4,11 @@
 // person, through the menus and visible controls; typed addresses only to prove
 // a refusal.
 //
+// A10-A13 (2026-12-19): Role = all and a role or tracker the project does not
+// use, the selections whose links answered 404; every link the admin steps
+// follow records the HTTP status it got. Scenarios:
+// docs/audit/admin-graph-roles-2026-12-19.md.
+//
 // WT_PHASE=before records Beta's two comparison pages on the code before the
 // change, for the before/after pair; nothing else is walked then.
 import { walk } from './lib.mjs';
@@ -42,6 +47,16 @@ async function editPair(role, tracker, scope = TAB) {
   await p().locator(`${scope} select[name=tracker_id]`).selectOption({ label: tracker });
   await t.click(p().locator(`${scope} input[type=submit]`).first());
 }
+
+// Follows a link as a person does and answers the HTTP status of the page it
+// opened: an error page is a page too, and the walk has to say which it got.
+async function follow(loc) {
+  const nav = p().waitForResponse(r => r.request().isNavigationRequest() && r.request().frame() === p().mainFrame());
+  await t.click(loc);
+  return (await nav).status();
+}
+const graphLink = () => p().locator('#content .contextual a', { hasText: /^\s*Workflow diagram\s*$/ }).first();
+const linkNote = async () => t.text('#content p.project-workflow-admin-link-note');
 
 const compareLink = () => p().locator('#content .contextual a.project-workflow-compare-link, #content .contextual a',
   { hasText: /Compare with the generic workflow|Vergelijken met de algemene workflow/ }).first();
@@ -163,7 +178,7 @@ if (PHASE !== 'before') {
       if (labels.length > 1 && !(await select.evaluate(e => e.multiple))) {
         await t.click(select.locator('xpath=following-sibling::span[contains(@class,"toggle-multiselect")]').first());
       }
-      await select.selectOption(labels.map(label => ({ label })));
+      await select.selectOption(labels.map(label => (typeof label === 'string' ? { label } : label)));
     }
     await t.click(p().locator('#content input[type=submit][value="Edit"]').first());
   };
@@ -171,21 +186,46 @@ if (PHASE !== 'before') {
   await adminEdit(['Generic']);
   await t.step('A1-generic', 'Administration > Project workflows: Generic, Developer, Bug, Edit',
     'Workflow diagram top right, no Compare', { extra: { contextual: await contextual() } });
-  await t.clickLink('Workflow diagram', '#content .contextual');
+  let status = await follow(graphLink());
   await t.step('A2-generic-diagram', 'Workflow diagram', 'Project workflows » Generic » Workflow diagram: drawing, diagnostics, table; Open this workflow', {
-    extra: { svg: await p().locator('svg.project-workflow-graph-svg').count(), rows: await p().locator('table.project-workflow-graph-transitions tbody tr').count() } });
+    extra: { status, svg: await p().locator('svg.project-workflow-graph-svg').count(), rows: await p().locator('table.project-workflow-graph-transitions tbody tr').count() } });
   await t.clickLink('Open this workflow', '#content .contextual');
   await t.step('A2b-back', 'Open this workflow', 'The generic matrix, Developer and Bug selected', { shot: false });
 
   await adminEdit(['Beta']);
   await t.step('A3-beta', 'Beta, Developer, Bug, Edit', 'Workflow diagram and Compare top right', { shot: false, extra: { contextual: await contextual() } });
-  await t.click(compareLink());
-  await t.step('A4-beta-compare', 'Compare', 'Beta\'s comparison page', { shot: false, extra: { matrix: await matrix() } });
+  status = await follow(compareLink());
+  await t.step('A4-beta-compare', 'Compare', 'Beta\'s comparison page', { shot: false, extra: { status, matrix: await matrix() } });
   await p().goBack();
   await t.clickLink('Fields permissions', '#content .tabs');
-  await t.click(compareLink());
+  status = await follow(compareLink());
   await t.step('A5-beta-permissions-compare', 'Fields permissions tab, Compare', 'Beta\'s field comparison', {
-    shot: false, extra: { url: p().url().replace(t.BASE, ''), matrix: await matrix() } });
+    shot: false, extra: { status, url: p().url().replace(t.BASE, ''), matrix: await matrix() } });
+  await p().goBack();
+  status = await follow(graphLink());
+  await t.step('A5b-beta-diagram', 'Back, Workflow diagram', 'Beta\'s diagram for Developer', { shot: false, extra: { status } });
+
+  // 2026-12-19: the selection Jan's 404 came from. Role = all names WT reviewer,
+  // which has no member in Beta; WT Hub is a tracker Beta has not enabled.
+  await adminEdit(['Beta'], [{ value: 'all' }]);
+  await t.step('A10-all-roles', 'Beta, Role all, Bug, Edit',
+    'Workflow diagram top right; a note naming the roles the diagram leaves out, WT reviewer among them', {
+      extra: { contextual: await contextual(), note: await linkNote() } });
+  status = await follow(graphLink());
+  await t.step('A10b-all-roles-diagram', 'Workflow diagram', 'Beta\'s diagram for the roles Beta offers, HTTP 200', {
+    extra: { status, roles: await p().locator('#content select[name="role_id[]"] option:checked').allInnerTexts() } });
+  await adminEdit(['Beta'], ['WT reviewer']);
+  await t.step('A11-role-without-members', 'Beta, WT reviewer, Bug, Edit',
+    'No Workflow diagram, no Compare; a note that none of the selected roles is used in Beta', {
+      extra: { contextual: await contextual(), note: await linkNote() } });
+  await adminEdit(['Beta'], ['Developer'], ['WT Hub']);
+  await t.step('A12-tracker-not-enabled', 'Beta, Developer, WT Hub, Edit',
+    'No Workflow diagram, no Compare; a note that WT Hub is not enabled in Beta', {
+      extra: { contextual: await contextual(), note: await linkNote() } });
+  await adminEdit(['Generic'], [{ value: 'all' }]);
+  status = await follow(graphLink());
+  await t.step('A13-generic-all-roles', 'Generic, Role all, Bug, Edit, Workflow diagram', 'The generic diagram, HTTP 200', {
+    shot: false, extra: { status } });
 
   await adminEdit(['Alpha Sub']);
   await t.step('A6-inherits', 'Alpha Sub (follows generic), Developer, Bug, Edit', 'Workflow diagram only', {

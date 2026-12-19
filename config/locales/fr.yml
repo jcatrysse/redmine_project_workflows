@@ -141,6 +141,9 @@ fr:
   text_project_workflow_graph_aria: 'Diagramme de ce flux de travail : %{statuses} statuts et %{transitions} transitions. Les mêmes informations figurent dans le tableau ci-dessous.'
   text_project_workflow_graph_aria_fallback: 'Une flèche supplémentaire est le repli propre à Redmine et non une transition configurée : c''est là que démarre une nouvelle demande.'
   text_project_workflow_graph_no_roles: Aucun des rôles sélectionnés ne participe à un flux de travail ; il n'y a donc rien à dessiner.
+  text_project_workflow_admin_links_tracker_not_enabled: "%{tracker} n'est pas activé dans %{project} ; il n'y a donc ni diagramme du flux de travail ni comparaison pour lui."
+  text_project_workflow_admin_links_no_roles: "Aucun des rôles sélectionnés n'est détenu par un membre de %{project} ni n'y a de flux de travail propre ; il n'y a donc pas de diagramme du flux de travail."
+  text_project_workflow_admin_links_roles_left_out: "Le diagramme du flux de travail de %{project} omet %{roles} : aucun membre du projet ne détient ces rôles et le projet n'a pas de flux de travail propre pour eux."
   text_project_workflow_graph_empty: Au moins un des rôles sélectionnés dispose ici d'un flux de travail propre qui ne contient aucune règle ; aucun changement de statut ne lui est donc permis. C'est une configuration délibérée et non une anomalie.
   text_project_workflow_graph_nothing: 'Le flux de travail applicable ici ne contient aucune transition pour les rôles sélectionnés ; le statut d''une demande existante ne peut donc jamais changer.'
   text_project_workflow_graph_no_diagnostics: Chaque statut de ce flux de travail est accessible depuis une nouvelle demande et possède une sortie.

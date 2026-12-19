@@ -67,6 +67,10 @@ end
 
 wf_manager = wt_role('WT workflow manager', developer, %i[view_project_workflow_rules manage_project_workflow_rules])
 wf_viewer = wt_role('WT workflow viewer', reporter, %i[view_project_workflow_rules])
+# Walk 9: a role that takes part in a workflow and is nobody's in any walkthrough
+# project, so Role = all on the administration screen names a role the project
+# does not offer -- the selection that linked a 404 on 2026-12-19.
+wt_role('WT reviewer', developer, [])
 # On the combined installation redmine_view_issue_description puts opening an
 # issue behind a permission of its own; grant it where it exists, as production
 # roles have it.

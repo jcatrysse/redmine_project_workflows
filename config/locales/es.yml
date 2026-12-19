@@ -141,6 +141,9 @@ es:
   text_project_workflow_graph_aria: 'Diagrama de este flujo de trabajo: %{statuses} estados y %{transitions} transiciones. La misma información está en la tabla de abajo.'
   text_project_workflow_graph_aria_fallback: 'Una flecha más es el recurso propio de Redmine y no una transición configurada: es donde empieza una petición nueva.'
   text_project_workflow_graph_no_roles: Ninguno de los perfiles seleccionados participa en un flujo de trabajo, así que no hay nada que dibujar.
+  text_project_workflow_admin_links_tracker_not_enabled: "%{tracker} no está activado en %{project}, así que no hay diagrama del flujo de trabajo ni comparación para él."
+  text_project_workflow_admin_links_no_roles: "Ninguno de los perfiles seleccionados lo tiene un miembro de %{project} ni tiene allí un flujo de trabajo propio, así que no hay diagrama del flujo de trabajo."
+  text_project_workflow_admin_links_roles_left_out: "El diagrama del flujo de trabajo de %{project} omite %{roles}: ningún miembro del proyecto tiene esos perfiles y el proyecto no tiene un flujo de trabajo propio para ellos."
   text_project_workflow_graph_empty: Al menos uno de los perfiles seleccionados tiene aquí un flujo de trabajo propio que no contiene ninguna regla, así que para él no se permite ningún cambio de estado. Es una configuración deliberada y no un fallo.
   text_project_workflow_graph_nothing: 'El flujo de trabajo que se aplica aquí no contiene ninguna transición para los perfiles seleccionados, por lo que el estado de una petición existente nunca puede cambiar.'
   text_project_workflow_graph_no_diagnostics: Todos los estados de este flujo de trabajo se pueden alcanzar desde una petición nueva y tienen salida.
