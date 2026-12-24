@@ -67,6 +67,7 @@ module RedmineProjectWorkflows
         ['ProjectsHelperPatch', :helper, %w[ProjectsController]],
         ['RolePatch', :prepend, %w[Role]],
         ['TrackerPatch', :prepend, %w[Tracker]],
+        ['UserPatch', :prepend, %w[User]],
         ['WorkflowPermissionPatch', :singleton, %w[WorkflowPermission]],
         ['WorkflowRulePatch', :singleton, %w[WorkflowRule]],
         ['WorkflowTransitionPatch', :singleton, %w[WorkflowTransition]],

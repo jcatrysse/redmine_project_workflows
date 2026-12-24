@@ -136,8 +136,8 @@ dependencies:
 # Measured on 5.1-stable, 6.1-stable and 7.0-stable + PostgreSQL 16, through
 # dev/measure_compatibility.rb.
 #
-# 5.1 differs from 6.1 in four: Project#copy and three of WorkflowsController's
-# actions (permissions, update, update_permissions). 6.1 and 7.0 differ in
+# 5.1 differs from 6.1 in five: Project#copy, User#allowed_to? and three of
+# WorkflowsController's actions (permissions, update, update_permissions). 6.1 and 7.0 differ in
 # exactly one, and it is one the gate could not see until 2026-08-28:
 # WorkflowTransition.replace_transitions, which 7.0 rewrote to index the
 # existing records by [old status, new status, tracker, role] instead of
@@ -154,6 +154,10 @@ dependencies:
 # silently stop being honoured. 5.1's body differs from 6.1's in one character
 # -- `send "copy_#{name}"` against `send :"copy_#{name}"` -- which changes
 # nothing the plugin depends on.
+#
+# User#allowed_to? is a DELEGATE too: it asks core first and only adds the
+# project settings page for whoever sees the workflow tab there. 6.1 passes the
+# OAuth scope on to Role#allowed_to?, which 5.1 does not have.
 minors:
   '5.1':
     ruby: '3.2'
@@ -167,6 +171,7 @@ minors:
       'Project#rolled_up_statuses': 'ce884e465f2b2f9f3b771057be80b77385e5fce58eb2bfdf91e375acaf836161'
       'Role#copy_workflow_rules': '6ec45f130ed5ce4042388cb80c9dab967bcbd99e0232933fd2ace4884442b388'
       'Tracker#copy_workflow_rules': 'd9a89609612bc32b49c0d393eb75b8836d6e9dcf6f7565931a0944f467fbf28c'
+      'User#allowed_to?': 'b972d5e53fb11957ff26bd760d20d0f6d2d329f00ccaa7803ebe2d0736ab9564'
       'WorkflowPermission.replace_permissions': '37b737b17bd927803b390e4a0f82bf6f192176c5443dfcaf3e61819c115cbb5b'
       'WorkflowPermission.rules_by_status_id': 'd9c42f67134bbb78ebabd4afc9111e7afcd65d3a772c558d5a9d1e946aae2aed'
       'WorkflowRule.copy_one': '341e8c69b2560edf0cca26fb1d53e688d283ee4a963977b8e5682300373ee5c0'
@@ -198,6 +203,7 @@ minors:
       'Project#rolled_up_statuses': 'ce884e465f2b2f9f3b771057be80b77385e5fce58eb2bfdf91e375acaf836161'
       'Role#copy_workflow_rules': '6ec45f130ed5ce4042388cb80c9dab967bcbd99e0232933fd2ace4884442b388'
       'Tracker#copy_workflow_rules': 'd9a89609612bc32b49c0d393eb75b8836d6e9dcf6f7565931a0944f467fbf28c'
+      'User#allowed_to?': '3f38b0b7918b13a1a266de7f34065698d9253d1df00d6619fbfc2513fdc8dfdc'
       'WorkflowPermission.replace_permissions': '37b737b17bd927803b390e4a0f82bf6f192176c5443dfcaf3e61819c115cbb5b'
       'WorkflowPermission.rules_by_status_id': 'd9c42f67134bbb78ebabd4afc9111e7afcd65d3a772c558d5a9d1e946aae2aed'
       'WorkflowRule.copy_one': '341e8c69b2560edf0cca26fb1d53e688d283ee4a963977b8e5682300373ee5c0'
@@ -233,6 +239,7 @@ minors:
       'Project#rolled_up_statuses': 'ce884e465f2b2f9f3b771057be80b77385e5fce58eb2bfdf91e375acaf836161'
       'Role#copy_workflow_rules': '6ec45f130ed5ce4042388cb80c9dab967bcbd99e0232933fd2ace4884442b388'
       'Tracker#copy_workflow_rules': 'd9a89609612bc32b49c0d393eb75b8836d6e9dcf6f7565931a0944f467fbf28c'
+      'User#allowed_to?': '3f38b0b7918b13a1a266de7f34065698d9253d1df00d6619fbfc2513fdc8dfdc'
       'WorkflowPermission.replace_permissions': '37b737b17bd927803b390e4a0f82bf6f192176c5443dfcaf3e61819c115cbb5b'
       'WorkflowPermission.rules_by_status_id': 'd9c42f67134bbb78ebabd4afc9111e7afcd65d3a772c558d5a9d1e946aae2aed'
       'WorkflowRule.copy_one': '341e8c69b2560edf0cca26fb1d53e688d283ee4a963977b8e5682300373ee5c0'

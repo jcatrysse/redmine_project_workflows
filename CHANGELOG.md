@@ -73,6 +73,11 @@ The workflow as a drawing.
 
 ### Fixed
 
+- **A closed project no longer shows an empty Settings page to whoever may edit
+  the project.** *View project workflow rules* opened that page for every role.
+  It now opens for whoever sees the *Project-specific workflows* tab there, which
+  still works read-only in a closed project.
+
 - **The issue context menu and the bulk screens no longer cost a workflow query
   per selected issue.** Inside those actions the answers to "which statuses may
   this issue move to" and "which fields are read-only or required" are memoised

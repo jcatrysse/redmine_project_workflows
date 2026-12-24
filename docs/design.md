@@ -212,9 +212,11 @@ enabled in that project and the roles that actually have members there. Every
 action authorizes against the project it acts on, and no request parameter can
 widen that (**INV-7**).
 
-Both permissions live under the issue tracking module and both map
-`projects#settings` as well as the plugin's own actions, because the tab is
-rendered from that action. `manage_project_workflow_rules` requires membership;
+Both permissions live under the issue tracking module and map the plugin's own
+actions only. `Patches::UserPatch` opens `projects#settings`, the page the tab is
+rendered from, for whoever sees the tab: mapped in the permissions, the read one
+made it a read action for every role, and a closed project showed whoever may
+edit it a Settings page without a tab. `manage_project_workflow_rules` requires membership;
 `view_project_workflow_rules` is a read permission, so it keeps working in a
 closed project while managing does not.
 
@@ -297,14 +299,15 @@ own body for **every** method the plugin shadows on the host under test — via
 discovered rather than listed and a new copy cannot be added without
 appearing — normalises and digests it, and compares against the digests in
 `lib/redmine_project_workflows/compatibility.yml`, measured per Redmine minor.
-**Twenty-four** entries: twenty-two copies (two of them private in core), one
-delegate and one declared dependency. It was twenty-six before ADR-003:
+**Twenty-five** entries: twenty-two copies (two of them private in core), two
+delegates and one declared dependency. It was twenty-six before ADR-003:
 `WorkflowsHelper#options_for_workflow_select` is shadowed by nothing any more,
 and `WorkflowsController#find_trackers_roles_and_statuses_for_edit` was copied
 only to move work behind an authorization check the plugin's own controller
 simply declares first.
 
-The delegate is `Project#copy`: it remembers whether the copy form's workflow
+One delegate is `User#allowed_to?`, which opens the project settings page for
+whoever sees the workflow tab there. The other is `Project#copy`: it remembers whether the copy form's workflow
 checkbox was ticked and calls `super`. The gate covers the delegates too, and
 here that matters: core hands the `model_project_copy_before_save` hook no
 options, so if core changed how it reads `options[:only]` the checkbox would
@@ -324,8 +327,9 @@ agreeing once one has. No gem, no network, no CI change: the suite runs inside
 the host checkout, so core's source is already on disk in all nine cells.
 
 Measured, not assumed: within the supported window 5.1 differs from 6.1 in
-exactly four — `WorkflowsController#update`, `#permissions`,
-`#update_permissions` and `Project#copy`, the last by one character
+exactly five — `WorkflowsController#update`, `#permissions`,
+`#update_permissions`, `User#allowed_to?` (6.1 passes the OAuth scope on) and
+`Project#copy`, the last by one character
 (`send "copy_#{name}"` against `send :"copy_#{name}"`) — and 6.1 differs from
 7.0 in exactly one, `WorkflowTransition.replace_transitions`, which 7.0 rewrote
 to index the existing rows instead of scanning them. That one was invisible

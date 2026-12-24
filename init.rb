@@ -63,10 +63,10 @@ Redmine::Plugin.register :redmine_project_workflows do
                       'graph_edge_ceiling' => '2000' },
            partial: 'settings/redmine_project_workflows'
 
-  # WP4. Both permissions map projects#settings, because that is the action the
-  # settings tab is rendered from: without it a role that may read its own
-  # project's workflow could not open the page the tab lives on. Redmine's own
-  # :manage_categories is declared exactly this way.
+  # WP4. Neither permission maps projects#settings, the action the settings tab
+  # is rendered from: Patches::UserPatch opens that page for whoever sees the
+  # tab. Mapped here, the read permission made it a read action for every role,
+  # and a closed project showed an empty Settings page to whoever may edit it.
   #
   # The screens themselves are the plugin's, under /projects/:project_id/workflow,
   # and every one of them authorizes against the project in its own path
@@ -132,12 +132,10 @@ Redmine::Plugin.register :redmine_project_workflows do
 
   project_module :issue_tracking do
     permission :view_project_workflow_rules,
-               { projects: :settings,
-                 project_workflows: %i[transitions permissions compare graph summary] },
+               { project_workflows: %i[transitions permissions compare graph summary] },
                read: true
     permission :manage_project_workflow_rules,
-               { projects: :settings,
-                 project_workflows: %i[transitions permissions compare graph summary update_transitions
+               { project_workflows: %i[transitions permissions compare graph summary update_transitions
                                        update_permissions enable inherit clear] },
                require: :member
   end

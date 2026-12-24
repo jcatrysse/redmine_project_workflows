@@ -117,6 +117,7 @@ module RedmineProjectWorkflows
     prepend_once(IssueStatusesController, Patches::IssueStatusesControllerPatch)
     prepend_once(Role, Patches::RolePatch)
     prepend_once(Tracker, Patches::TrackerPatch)
+    prepend_once(User, Patches::UserPatch)
   end
 
   def self.prepend_once(target, patch)

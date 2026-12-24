@@ -78,6 +78,7 @@ module RedmineProjectWorkflows
         ['WorkflowsController', 'ProjectWorkflowRulesController', :instance],
         ['Role', 'RedmineProjectWorkflows::Patches::RolePatch', :instance],
         ['Tracker', 'RedmineProjectWorkflows::Patches::TrackerPatch', :instance],
+        ['User', 'RedmineProjectWorkflows::Patches::UserPatch', :instance],
         ['WorkflowTransition', 'RedmineProjectWorkflows::Patches::WorkflowTransitionPatch', :singleton],
         ['WorkflowPermission', 'RedmineProjectWorkflows::Patches::WorkflowPermissionPatch', :singleton],
         ['WorkflowRule', 'RedmineProjectWorkflows::Patches::WorkflowRulePatch', :singleton]

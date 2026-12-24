@@ -95,10 +95,10 @@ describe RedmineProjectWorkflows do
 
       expect(permission).not_to be_nil, "#{name} is not registered"
       expect(permission.project_module).to eq(:issue_tracking)
-      # Both have to reach projects#settings: that is the action the tab is
-      # rendered from, so without it a role holding only one of them could not
-      # open the page the tab lives on.
-      expect(permission.actions).to include('projects/settings')
+      # Not projects#settings: a read permission mapping it makes it a read
+      # action for every role in a closed project. Patches::UserPatch opens the
+      # page for whoever sees the tab (spec/integration/settings_page_access_spec.rb).
+      expect(permission.actions).not_to include('projects/settings')
       expect(permission.actions).to include('project_workflows/transitions')
     end
   end

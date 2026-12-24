@@ -343,7 +343,7 @@ describe 'living beside another plugin' do
 
       { Issue => 'IssuePatch', Project => 'ProjectPatch', Role => 'RolePatch',
         Tracker => 'TrackerPatch', IssueStatusesController => 'IssueStatusesControllerPatch',
-        WorkflowsController => 'WorkflowsControllerPatch' }.each do |klass, patch_name|
+        WorkflowsController => 'WorkflowsControllerPatch', User => 'UserPatch' }.each do |klass, patch_name|
         patch = "RedmineProjectWorkflows::Patches::#{patch_name}".constantize
         expect(klass.ancestors.count(patch)).to eq(1), "#{patch_name} is in #{klass}'s chain more than once"
       end
