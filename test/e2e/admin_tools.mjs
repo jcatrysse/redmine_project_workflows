@@ -30,9 +30,15 @@ await t.shot('inventory-bad-filter', 'Admin: the inventory filtered on a project
 // Diagnostics.
 await t.go('/project_workflow_diagnostics');
 const diag = await t.page.locator('#content').textContent();
-assert(t, diag.includes('7.0.1') && /tested against/i.test(diag), 'diagnostics reports Redmine 7.0.1 as a tested version');
+// The page names the Redmine it runs on and the minors the plugin is tested against.
+const host = rails('puts Redmine::VERSION.to_s');
+const minor = host.split('.').slice(0, 2).join('.');
+const testedRow = await t.page.locator('#content tr', { has: t.page.locator('td.name', { hasText: 'Tested against' }) }).innerText();
+assert(t, diag.includes(`Redmine ${host}`), `diagnostics names the running Redmine ${host}`);
+assert(t, testedRow.split(/[\s,]+/).includes(minor) && diag.includes(`Redmine ${minor} is a version this plugin is tested against`),
+  `diagnostics reports Redmine ${minor} as a tested version (${testedRow.replace(/\s+/g, ' ').trim()})`);
 assert(t, await t.page.locator('#content .icon-error, #content .icon-not-ok').count() === 0, 'and no failed check');
-await t.shot('diagnostics', 'Admin: diagnostics on Redmine 7.0.1, every patch and Deface anchor matched');
+await t.shot('diagnostics', `Admin: diagnostics on Redmine ${host}, every patch and Deface anchor matched`);
 
 // Settings: save new values, see them back; a non-number is not stored as one.
 await t.go('/settings/plugin/redmine_project_workflows');

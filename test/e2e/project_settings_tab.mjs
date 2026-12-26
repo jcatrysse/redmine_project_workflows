@@ -1,9 +1,10 @@
-// Project settings -> Project-specific workflows: the tab, and the three state actions behind it
+// Project settings -> Project-specific workflows: the tab (the start of the edit
+// screen), its Summary (the overview per tracker and role), and the three state actions behind it
 // (give own workflow as a copy, give own empty workflow, return to the generic
 // one, and empty an own workflow). As manager (manage permission), viewer
 // (view only), reporter (neither), outsider (no membership) and admin.
 import { e2e } from '../../.codex/e2e/lib.mjs';
-import { reset, scopes, ruleCount, acceptDialogs, assert, forge } from './support.mjs';
+import { reset, scopes, ruleCount, acceptDialogs, assert, forge, openSummary } from './support.mjs';
 
 const ids = reset();
 const P = ids.project, BUG = ids.trackers.Bug, FULL = ids.roles['E2E full'];
@@ -11,35 +12,40 @@ const tab = '/projects/e2e-project/settings?tab=project_workflows';
 const t = await e2e('project_settings_tab');
 
 // --- manager: every action ---------------------------------------------------
-// Since UX-13 (walk of 2026-12-16) the tab is an overview grouped by tracker,
-// and the three actions of INV-3 are in the head of the matrix each line opens.
+// The tab starts the edit screen, as core's Administration -> Workflow (2026-12-18).
+// Its Summary is the overview grouped by tracker (UX-13), and the three actions of
+// INV-3 are in the head of the matrix each line opens.
 await t.login('manager');
 let dialogs = acceptDialogs(t.page);
 await t.go(tab);
-const table = t.page.locator('table.project-workflow-settings');
-assert(t, await table.count() === 1, 'manager sees the Project-specific workflows tab with its table');
+const form = t.page.locator('#tab-content-project_workflows');
+assert(t, await form.locator('select[name="role_id"]').count() === 1 && await form.locator('select[name="tracker_id"]').count() === 1 &&
+  await form.locator('input[type=submit][value="Edit"]').count() === 1, 'manager sees the Project-specific workflows tab with a role, a tracker and Edit');
+await t.shot('manager-tab', 'Manager: the tab asks for a role and a tracker, as Administration -> Workflow does');
+const table = await openSummary(t, 'e2e-project');
+assert(t, await table.count() === 1, 'its Summary opens the overview');
 const rows = await table.locator('tbody tr.project-workflow-row').count();
 assert(t, rows === 9, `one line per enabled tracker x role held in the project (3 x 3), got ${rows}`);
 assert(t, (await table.locator('td', { hasText: 'Follows the generic workflow' }).count()) === rows * 2,
   'every combination, both kinds of rule, starts as "Follows the generic workflow"');
 assert(t, await t.page.getByText('Give own workflow (copy of the generic one)').count() === 0,
-  'the tab itself offers no action: they are in the matrix head');
-await t.shot('manager-inherits', 'Manager: the tab, every combination follows the generic workflow');
+  'the overview itself offers no action: they are in the matrix head');
+await t.shot('manager-inherits', 'Manager: the Summary, every combination follows the generic workflow');
 
 const bugFull = table.locator('xpath=.//tr[contains(@class,"project-workflow-row")][td[contains(@class,"name")]//a[normalize-space()="E2E full"]][preceding-sibling::tr[contains(@class,"group")][1]//span[contains(@class,"name")][normalize-space()="Bug"]]').first();
 const transitionsCell = bugFull.locator('td.project-workflow-transitions');
 const permCell = bugFull.locator('td.project-workflow-permissions');
 // Opens the matrix from the line's state link, takes the action in its head,
-// and comes back to the tab the way a person does: Settings in the contextual menu.
+// and comes back the way a person does: the tab in the heading, then its Summary.
 async function act(cell, text) {
-  await t.go(tab);
+  await openSummary(t, 'e2e-project');
   await Promise.all([t.page.waitForURL(/workflow\/(transitions|permissions)/), cell.locator('a').first().click()]);
   await t.settle();
   await Promise.all([t.page.waitForLoadState('load'),
                      t.page.locator('.project-workflow-scope a', { hasText: text }).first().click()]);
   await t.settle();
-  await Promise.all([t.page.waitForURL(/settings/), t.page.locator('#content .contextual a', { hasText: 'Settings' }).first().click()]);
-  await t.settle();
+  await Promise.all([t.page.waitForURL(/settings/), t.page.locator('#content h2 a', { hasText: 'Project-specific workflows' }).click()]);
+  await openSummary(t, 'e2e-project');
 }
 
 await act(transitionsCell, 'Give own workflow (copy of the generic one)');
@@ -79,10 +85,9 @@ assert(t, scopes(P).length === 1, 'and writes nothing');
 
 // --- viewer: reads, cannot change --------------------------------------------
 await t.login('viewer');
-await t.go(tab);
-assert(t, await t.page.locator('table.project-workflow-settings').count() === 1, 'viewer sees the tab');
+assert(t, await (await openSummary(t, 'e2e-project')).count() === 1, 'viewer sees the tab and its Summary');
 assert(t, await t.page.getByText('Give own workflow (copy of the generic one)').count() === 0, 'but is offered no action');
-await t.shot('viewer-readonly', 'Viewer (view permission only): the tab is shown read-only, no actions');
+await t.shot('viewer-readonly', 'Viewer (view permission only): the Summary is shown read-only, no actions');
 const viewerPost = await forge(t, 'POST', `/projects/e2e-project/workflow/scope?tracker_id=${BUG}&role_id=${FULL}&rule_type=transitions&source=copy`);
 assert(t, viewerPost === 403, `a viewer posting the enable action directly gets 403 (got ${viewerPost})`);
 assert(t, scopes(P).length === 1, 'and nothing is written');
@@ -102,8 +107,7 @@ await t.shot('outsider-private-403', 'Outsider: the private project and its work
 
 // --- admin: sees the tab on every project ------------------------------------
 await t.login('admin');
-await t.go('/projects/e2e-private/settings?tab=project_workflows');
-assert(t, await t.page.locator('table.project-workflow-settings').count() === 1, 'admin sees the tab on the private project');
-await t.shot('admin-private-tab', 'Admin: the Workflow tab of the private project');
+assert(t, await (await openSummary(t, 'e2e-private')).count() === 1, 'admin sees the tab and its Summary on the private project');
+await t.shot('admin-private-tab', 'Admin: the workflow Summary of the private project');
 
 await t.done();

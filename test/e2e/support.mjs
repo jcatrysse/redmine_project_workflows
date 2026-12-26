@@ -54,6 +54,16 @@ export function scopes(project) {
   return rails(`puts ProjectWorkflowScope.where(project_id: ${project}).map { |s| [s.tracker_id, s.role_id, s.rule_type] }.to_json`);
 }
 
+// The overview per tracker and role the way a person reaches it: the Settings
+// tab opens the edit screen (since 2026-12-18), the overview is its Summary link.
+export async function openSummary(t, project) {
+  await t.go(`/projects/${project}/settings/project_workflows`);
+  await Promise.all([t.page.waitForURL(/workflow\/summary/),
+                     t.page.locator('#tab-content-project_workflows .contextual a', { hasText: 'Summary' }).click()]);
+  await t.settle();
+  return t.page.locator('table.project-workflow-settings');
+}
+
 // Accept every confirm() the page raises, and count them.
 export function acceptDialogs(page) {
   const seen = [];

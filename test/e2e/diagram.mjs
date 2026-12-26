@@ -3,7 +3,7 @@
 // plugin setting; folded away above the arrow ceiling; a role the project does
 // not offer is refused.
 import { e2e } from '../../.codex/e2e/lib.mjs';
-import { reset, rails, assert, forge } from './support.mjs';
+import { reset, rails, assert, forge, openSummary } from './support.mjs';
 
 const ids = reset();
 const BUG = ids.trackers.Bug, FULL = ids.roles['E2E full'], VIEW = ids.roles['E2E workflow viewer'];
@@ -45,13 +45,13 @@ assert(t, await t.page.locator('#content svg text').count() === 0, 'and draws no
 await t.shot('over-ceiling', 'Manager: with graph_edge_ceiling = 3 the 5-arrow workflow is not drawn; the table remains');
 
 // Switched off: the screen is gone, and so is the link to it.
-await t.go('/projects/e2e-project/settings/project_workflows');
-assert(t, await t.page.locator('a.project-workflow-graph-link').count() > 0, 'while the diagram is on, the settings tab links to it');
+await openSummary(t, 'e2e-project');
+assert(t, await t.page.locator('a.project-workflow-graph-link').count() > 0, 'while the diagram is on, the summary of the settings tab links to it');
 rails(`Setting.plugin_redmine_project_workflows = Setting.plugin_redmine_project_workflows.merge('graph_edge_ceiling' => '2000', 'graph_enabled' => '0')`);
 await t.go(url, { status: 404 });
 await t.shot('disabled-404', 'Manager: with the diagram switched off in the plugin settings, the page answers 404');
-await t.go('/projects/e2e-project/settings/project_workflows');
-assert(t, await t.page.locator('a.project-workflow-graph-link').count() === 0, 'and the settings tab no longer offers it');
+const summary = await openSummary(t, 'e2e-project');
+assert(t, await summary.count() === 1 && await t.page.locator('a.project-workflow-graph-link').count() === 0, 'and the summary no longer offers it');
 rails(`Setting.plugin_redmine_project_workflows = Setting.plugin_redmine_project_workflows.merge('graph_enabled' => '1')`);
 
 // Invalid input: a role this project does not offer, a tracker that does not exist.

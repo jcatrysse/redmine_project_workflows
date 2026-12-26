@@ -16,11 +16,11 @@ let dialogs = acceptDialogs(t.page);
 
 // Entry points.
 await t.go('/admin');
-assert(t, await t.page.locator('#admin-menu a[href="/project_workflow_rules"], a.project-workflow-rules[href="/project_workflow_rules"], #main-menu a[href="/project_workflow_rules"], #sidebar a[href="/project_workflow_rules"], #content a[href="/project_workflow_rules"]').count() >= 1,
+assert(t, await t.page.locator('#admin-menu a[href="/project_workflow_rules/edit"]', { hasText: 'Project workflows' }).count() === 1,
   'Administration lists "Project workflows"');
 await t.shot('admin-menu', 'Admin: "Project workflows" in the administration menu');
 await t.go('/workflows/edit');
-assert(t, await t.page.locator('div.contextual a[href="/project_workflow_rules"]').count() === 1, "Redmine's own Workflow screen links across to Project workflows");
+assert(t, await t.page.locator('div.contextual a[href="/project_workflow_rules/edit"]').count() === 1, "Redmine's own Workflow screen links across to Project workflows");
 
 // Summary.
 await t.go('/project_workflow_rules');
