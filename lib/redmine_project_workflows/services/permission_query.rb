@@ -19,16 +19,15 @@ module RedmineProjectWorkflows
         return [] if roles.empty?
 
         # Memoised inside WorkflowMemo.during, for the reason TransitionQuery
-        # gives.
-        role_ids = roles.map(&:id).sort
+        # gives: the rules of every status are read once.
+        key = [issue.project_id, issue.tracker_id, roles.map(&:id).sort]
         cache = RedmineProjectWorkflows::Current.permission_rules
-        return query(issue.project_id, issue.tracker_id, role_ids, old_status_id) unless cache
+        return query(*key, old_status_id: old_status_id) unless cache
 
-        key = [issue.project_id, issue.tracker_id, role_ids, old_status_id]
-        (cache[key] ||= query(issue.project_id, issue.tracker_id, role_ids, old_status_id)).dup
+        (cache[key] ||= query(*key).group_by(&:old_status_id)).fetch(old_status_id, []).dup
       end
 
-      def self.query(project_id, tracker_id, role_ids, old_status_id)
+      def self.query(project_id, tracker_id, role_ids, **conditions)
         combined = WorkflowPopulations.combined(
           model: WorkflowPermission, project_id: project_id,
           tracker_id: tracker_id, role_ids: role_ids
@@ -37,7 +36,7 @@ module RedmineProjectWorkflows
 
         # Added to what comes back, never to the halves: .or refuses a relation
         # that has already been narrowed differently on the two sides.
-        combined.where(old_status_id: old_status_id).to_a
+        combined.where(conditions).to_a
       end
       private_class_method :query
 

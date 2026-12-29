@@ -30,20 +30,46 @@ module RedmineProjectWorkflows
         return [] if roles.empty?
 
         # Inside WorkflowMemo.during -- the context menu and the bulk screens,
-        # which ask once per selected issue -- the answer is memoised on
-        # everything the statement below reads, so N issues of one project,
-        # tracker and status cost one statement. A copy is returned because the
-        # caller appends to it.
+        # which ask once per selected issue -- the transitions of one project,
+        # tracker and set of roles are read once, whatever the status of the
+        # issue and whether the user is its author or assignee.
         flags = [author ? true : false, assignee ? true : false]
-        key = [issue.project_id, tracker.id, roles.map(&:id).sort, initial_status&.id || 0, *flags]
+        key = [issue.project_id, tracker.id, roles.map(&:id).sort]
+        old_status_id = initial_status&.id || 0
         cache = RedmineProjectWorkflows::Current.allowed_statuses
-        return query(key) unless cache
+        return query(key, old_status_id, *flags) unless cache
 
-        (cache[key] ||= query(key)).dup
+        from_memo(cache, key, old_status_id, *flags)
       end
 
-      def self.query(key)
-        project_id, tracker_id, role_ids, old_status_id, author, assignee = key
+      # The answer of +query+, taken from the transitions of every status.
+      def self.from_memo(cache, key, old_status_id, author, assignee)
+        by_status = (cache[key] ||= transitions(*key))
+        rows = by_status.fetch(old_status_id, []).select do |_old, _new, for_author, for_assignee|
+          if author || assignee
+            (author && assignee) || for_author == author || for_assignee == assignee
+          else
+            for_author == false && for_assignee == false
+          end
+        end
+        statuses = (cache[:statuses] ||= IssueStatus.all.index_by(&:id))
+        statuses.values_at(*rows.map(&:second).uniq).compact.sort
+      end
+      private_class_method :from_memo
+
+      def self.transitions(project_id, tracker_id, role_ids)
+        combined_scope = WorkflowPopulations.combined(
+          model: WorkflowTransition, project_id: project_id,
+          tracker_id: tracker_id, role_ids: role_ids
+        )
+        return {} if combined_scope.nil?
+
+        combined_scope.pluck(:old_status_id, :new_status_id, :author, :assignee).group_by(&:first)
+      end
+      private_class_method :transitions
+
+      def self.query(key, old_status_id, author, assignee)
+        project_id, tracker_id, role_ids = key
         combined_scope = WorkflowPopulations.combined(
           model: WorkflowTransition, project_id: project_id,
           tracker_id: tracker_id, role_ids: role_ids

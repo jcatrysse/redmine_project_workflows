@@ -81,8 +81,9 @@ The workflow as a drawing.
 - **The issue context menu and the bulk screens no longer cost a workflow query
   per selected issue.** Inside those actions the answers to "which statuses may
   this issue move to" and "which fields are read-only or required" are memoised
-  for issues of the same project, tracker, roles and status. Measured with 10 and
-  20 selected issues: 22 and 42 workflow statements before, 4 and 4 after.
+  for issues of the same project, tracker and roles, whatever their status.
+  Measured with 10 and 20 selected issues: 22 and 42 workflow statements before,
+  4 and 4 after.
   Nowhere else is anything memoised, and a rule saved inside such a request still
   clears the memo.
 

@@ -31,9 +31,9 @@ module RedmineProjectWorkflows
     # from ScopeWriter.
     attribute :effective_status_ids
 
-    # {[project_id, tracker_id, role_ids, old_status_id, author, assignee] =>
-    # [IssueStatus, ...]} -- the answer of Services::TransitionQuery for one
-    # combination -- and the same for Services::PermissionQuery.rules_for. Nil,
+    # {[project_id, tracker_id, role_ids] => {old_status_id => rules}} -- what
+    # Services::TransitionQuery and Services::PermissionQuery.rules_for answer
+    # from, the first with every IssueStatus by id under :statuses beside it. Nil,
     # and so not used, except inside Services::WorkflowMemo.during, which wraps
     # only the actions that ask once per selected issue (the context menu, bulk
     # edit, bulk update). Not request-wide: a rule written with plain
