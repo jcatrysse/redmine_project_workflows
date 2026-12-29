@@ -33,6 +33,13 @@ describe 'the locale files' do
     expect(files).to include(reference)
   end
 
+  # "Anomalie" is another word for an issue in French, and Redmine says "demande"
+  it 'does not call a configuration an "anomalie" in French' do
+    table = YAML.unsafe_load_file(File.join(locales_dir, 'fr.yml'))['fr']
+
+    expect(table.select { |_, text| text.to_s.match?(/anomalie/i) }).to eq({})
+  end
+
   files.each do |path|
     context File.basename(path) do
       it 'parses' do
