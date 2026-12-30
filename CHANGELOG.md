@@ -73,6 +73,10 @@ The workflow as a drawing.
 
 ### Fixed
 
+- **A long project name no longer pushes the project list under the sidebar** on
+  the edit screens of *Administration → Project workflows* and in the inventory.
+  The list is at most as wide as the page.
+
 - **A closed project no longer shows an empty Settings page to whoever may edit
   the project.** *View project workflow rules* opened that page for every role.
   It now opens for whoever sees the *Project-specific workflows* tab there, which

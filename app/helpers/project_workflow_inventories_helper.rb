@@ -20,7 +20,8 @@ module ProjectWorkflowInventoriesHelper
     options = content_tag('option', l(:label_all), value: '', selected: selected_ids.empty?)
     options += options_from_collection_for_select(records, 'id', 'name', selected_ids)
 
-    select_tag(name, options, multiple: selected_ids.size > 1, id: id, class: 'expandable') +
+    select_tag(name, options, multiple: selected_ids.size > 1, id: id, class: 'expandable',
+                              style: 'max-width: 100%;') +
       project_workflows_toggle_multiselect_tag
   end
 

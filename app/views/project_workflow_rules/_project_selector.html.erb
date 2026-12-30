@@ -7,5 +7,6 @@
 %>
 <% selector_id = local_assigns[:selector_id] || 'project_id' %>
 <label for="<%= selector_id %>"><%= l(:label_project) %>:</label>
-<%= project_workflow_project_select_tag('project_id[]', id: selector_id, class: 'expandable') %>
+<%= project_workflow_project_select_tag('project_id[]', id: selector_id, class: 'expandable',
+                                                               style: 'max-width: 100%;') %>
 <%= project_workflows_toggle_multiselect_tag %>

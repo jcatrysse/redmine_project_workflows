@@ -164,6 +164,14 @@ describe ProjectWorkflowInventoriesController, type: :controller do
         expect(response.body).to include(ERB::Util.html_escape(I18n.t(:label_project_workflow_state_own_empty)))
       end
 
+      it 'keeps the filters inside the page when a project has a long name' do
+        get :index
+
+        %w[project_id tracker_id role_id].each do |id|
+          expect(css_select("select##{id}").first['style']).to include('max-width: 100%')
+        end
+      end
+
       # The other half of finding F01 of 2026-08-29-claude-browser. The finding
       # named the settings tab; this screen had the same construction, so it had
       # the same defect -- the audit sentence and the comparison link emitted

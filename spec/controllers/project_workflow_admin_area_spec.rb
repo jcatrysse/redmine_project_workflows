@@ -189,6 +189,14 @@ describe ProjectWorkflowRulesController, type: :controller do
     end
   end
 
+  %i[edit permissions].each do |action|
+    it "keeps the project list inside the page on #{action} when a project has a long name" do
+      get action
+
+      expect(css_select('select#project_id').first['style']).to include('max-width: 100%')
+    end
+  end
+
   describe 'the summary' do
     it 'is headed as a page of the area, leading back to the edit screen' do
       get :index
